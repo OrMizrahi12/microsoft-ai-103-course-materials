@@ -1,0 +1,10 @@
+[project]
+name = "meridian-fieldops"
+version = "0.1.0"
+description = "Meridian FieldOps AI — Microsoft AI-103 course capstone starter workspace"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.1",
+]
