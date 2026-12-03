@@ -1,0 +1,46 @@
+{
+  "model": "gpt-image-1.5",
+  "step1_diagram": {
+    "file": "01_pump_p14_diagram.png",
+    "size": "1024x1024",
+    "mode": "RGB",
+    "kb": 627.4,
+    "tokens": 1589,
+    "sec": 21.9
+  },
+  "step2_badge": {
+    "file": "02_loto_badge_transparent.png",
+    "size": "1024x1024",
+    "mode": "RGBA",
+    "transparent_pct": 81.0,
+    "kb": 1563.8,
+    "sec": 16.7
+  },
+  "step3_mask": {
+    "mask_file": "03_banner_mask.png",
+    "box": [
+      80,
+      775,
+      944,
+      980
+    ],
+    "edit_pct": 16.9,
+    "preserved_pct": 83.1
+  },
+  "step3_inpaint": {
+    "file": "04_pump_p14_inpainted.png",
+    "size": "1024x1024",
+    "inside_diff": 92.6,
+    "outside_diff": 25.8,
+    "kb": 1238.3,
+    "sec": 16.3
+  },
+  "step4_reference": {
+    "file": "05_control_room_placard.jpg",
+    "size": "1536x1024",
+    "format": "JPEG",
+    "kb": 248.7,
+    "savings_vs_png_pct": 79.9,
+    "sec": 19.5
+  }
+}
