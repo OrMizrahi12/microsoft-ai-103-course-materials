@@ -1,0 +1,84 @@
+name: Meridian Foundry CI/CD & Evaluation Gate
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "prompts/**"
+      - "agents/**"
+      - "infra/**"
+      - "evals/**"
+  push:
+    branches: [main]
+
+# Required for passwordless Microsoft Entra ID OIDC token exchange
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
+  FOUNDRY_RESOURCE_NAME: ${{ vars.FOUNDRY_RESOURCE_NAME }}
+
+jobs:
+  bicep-validate:
+    name: Validate Bicep IaC (dev & prod)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Bicep template & parameter files
+        run: |
+          az bicep build --file infra/foundry.bicep
+          az bicep build-params --file infra/params/dev.bicepparam
+          az bicep build-params --file infra/params/prod.bicepparam
+
+  eval-gate:
+    name: Automated Foundry Quality & Safety Gate
+    runs-on: ubuntu-latest
+    needs: [bicep-validate]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Passwordless Azure Login via Entra ID OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Run Microsoft Foundry Agent Evals
+        uses: microsoft/ai-agent-evals@v3-beta
+        with:
+          azure-aiproject-connection-string: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
+          agent-ids: ${{ vars.FOUNDRY_AGENT_ID }}
+          data-path: evals/golden_dataset.jsonl
+          deployment-name: gpt-4.1
+
+      - name: Enforce Deterministic Regression Gate (Baseline vs PR)
+        run: |
+          uv sync --frozen
+          uv run python agents/cicd_eval_gate.py \
+            --candidate prompts/triage_v3_fixed.prompty --ci
+
+  deploy-prod:
+    name: Promote Approved Prompt & Infra to Production
+    runs-on: ubuntu-latest
+    needs: [bicep-validate, eval-gate]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Passwordless Prod Azure Login (environment:production OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: What-If & Promote Production Foundry Infrastructure
+        run: |
+          az deployment group what-if \
+            --resource-group ${{ vars.PROD_RESOURCE_GROUP }} \
+            --template-file infra/foundry.bicep \
+            --parameters infra/params/prod.bicepparam
