@@ -1,0 +1,65 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Meridian Plant Site Weather & Dispatch Safety API",
+    "version": "1.0.0",
+    "description": "Live ambient temperature, wind speed, and humidity lookup for outdoor plant maintenance safety checks."
+  },
+  "servers": [
+    {
+      "url": "https://api.open-meteo.com"
+    }
+  ],
+  "paths": {
+    "/v1/forecast": {
+      "get": {
+        "operationId": "getSiteWeather",
+        "summary": "Retrieve live ambient temperature, wind speed, and humidity for a Meridian plant site.",
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "description": "Plant latitude in decimal degrees (North Plant Gulf Coast: 29.76).",
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "description": "Plant longitude in decimal degrees (North Plant Gulf Coast: -95.37).",
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "current",
+            "in": "query",
+            "required": true,
+            "description": "Comma-separated current weather telemetry fields.",
+            "schema": {
+              "type": "string",
+              "enum": ["temperature_2m,wind_speed_10m,relative_humidity_2m"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live JSON weather telemetry for the requested plant coordinates.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "latitude": { "type": "number" },
+                    "longitude": { "type": "number" },
+                    "current": { "type": "object" },
+                    "current_units": { "type": "object" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
