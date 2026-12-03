@@ -1,0 +1,11 @@
+Meridian FieldOps SOP-104: Pump P-14 Cavitation & Suction Pressure Recovery
+Equipment ID: Pump P-14 (East Manifold Booster)
+Critical Thresholds:
+- Minimum suction pressure: 2.8 bar (warning at 3.1 bar).
+- Maximum bearing temperature: 78 C (auto-trip at 85 C).
+- Vibration ceiling: 4.5 mm/s RMS.
+Immediate Technician Action:
+1. Verify inlet strainer differential pressure is below 0.6 bar.
+2. Throttle discharge valve by 15 percent to stabilize NPSH margin.
+3. Log lockout/tagout verification before opening strainer housing.
+4. Confirm suction pressure returns above 3.2 bar for 10 continuous minutes.

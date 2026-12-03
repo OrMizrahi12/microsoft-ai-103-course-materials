@@ -1,0 +1,10 @@
+Meridian FieldOps SOP-317: Valve V-09 Pneumatic Actuator Calibration
+Equipment ID: Valve V-09 (Bypass Header)
+Critical Thresholds:
+- Control loop signal: 4 to 20 mA (fail-closed safety position at 0 mA).
+- Instrument air supply pressure: 6.0 bar +/- 0.2 bar.
+- Full-stroke travel time: 4.2 seconds max.
+Immediate Technician Action:
+1. Isolate loop controller and inject 4 mA, 12 mA, and 20 mA test points.
+2. Confirm positioner zero and span deviation stays within 1.5 percent.
+3. Record weekly stroke test verification in Meridian FieldOps ledger.

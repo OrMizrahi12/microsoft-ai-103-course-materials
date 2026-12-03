@@ -1,0 +1,10 @@
+Meridian FieldOps SOP-209: Compressor C-05 Thermal Shutdown & Oil Check
+Equipment ID: Compressor C-05 (North Utility Bay)
+Critical Thresholds:
+- Intake filter differential pressure limit: 1.4 kPa.
+- Discharge air temperature ceiling: 102 C.
+- Mandatory restart cooldown window: 15 minutes after thermal trip.
+Immediate Technician Action:
+1. Inspect cooler fins for debris blockage and verify fan amperage.
+2. Check synthetic lubricant level and viscosity grade ISO VG 46.
+3. Reset thermal interlock only after discharge temperature drops below 65 C.

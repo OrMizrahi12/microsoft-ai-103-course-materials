@@ -1,0 +1,69 @@
+// ============================================================================
+// Meridian FieldOps AI — Exam AI-103 (D1.10 & D1.11) KQL Monitoring Pack
+// Target Workspace: log-meridian-ai103
+// ============================================================================
+
+// 1. Model Latency (p50/p95), HTTP 4xx/5xx/429 & Token Volume by Deployment
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where ResourceProvider == "MICROSOFT.COGNITIVESERVICES"
+| where Category == "RequestResponse"
+| extend props = parse_json(properties_s)
+| extend Deployment = coalesce(tostring(props.modelDeploymentName), OperationName)
+| extend PromptTok = toint(props.promptTokens), CompTok = toint(props.completionTokens)
+| summarize
+    Calls     = count(),
+    Err4xx    = countif(toint(ResultSignature) >= 400 and toint(ResultSignature) < 500),
+    Throttled = countif(toint(ResultSignature) == 429),
+    P50_ms    = round(percentile(DurationMs, 50), 1),
+    P95_ms    = round(percentile(DurationMs, 95), 1),
+    PromptIn  = sum(PromptTok),
+    CompOut   = sum(CompTok)
+  by Deployment
+| order by Calls desc
+
+// 2. Time-to-First-Token (TTFT) & Drift Signals (AzureOpenAIRequestUsage)
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where ResourceProvider == "MICROSOFT.COGNITIVESERVICES"
+| where Category == "AzureOpenAIRequestUsage"
+| extend props = parse_json(properties_s)
+| extend Deployment = tostring(props.modelDeploymentName)
+| extend TTFT_ms = todouble(props.timeToFirstTokenMs)
+| extend TTLT_ms = todouble(props.timeToLastTokenMs)
+| summarize
+    Requests = count(),
+    AvgTTFT  = round(avg(TTFT_ms), 1),
+    P95TTLT  = round(percentile(TTLT_ms, 95), 1)
+  by Deployment
+| order by Requests desc
+
+// 3. Safety Filter Blocks & Policy Violations (HTTP 400 / content_filter)
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where ResourceProvider == "MICROSOFT.COGNITIVESERVICES"
+| where Category in ("RequestResponse", "Audit", "Trace")
+| where toint(ResultSignature) == 400
+    or tostring(properties_s) has_any ("content_filter", "ResponsibleAIPolicyViolation")
+| extend props = parse_json(properties_s)
+| project TimeGenerated, Category, OperationName, ResultSignature,
+          Deployment = tostring(props.modelDeploymentName), DurationMs
+| order by TimeGenerated desc
+
+// 4. Azure AI Search Ingestion Health, Indexer Failures & Query Latency
+AzureDiagnostics
+| where TimeGenerated > ago(24h)
+| where ResourceProvider == "MICROSOFT.SEARCH"
+| where Category == "OperationLogs"
+| summarize
+    Ops    = count(),
+    Failed = countif(toint(ResultSignature) >= 400 or ResultType != "Success"),
+    AvgMs  = round(avg(DurationMs), 1),
+    P95Ms  = round(percentile(DurationMs, 95), 1)
+  by OperationName, ResultType, ResultSignature
+| order by Ops desc
+
+// 5. Combined Scheduled Query Alert (alert-meridian-ai-latency-and-errors)
+AzureDiagnostics
+| where ResourceProvider in ("MICROSOFT.COGNITIVESERVICES", "MICROSOFT.SEARCH")
+| where toint(ResultSignature) >= 400 or DurationMs > 5000
