@@ -1,0 +1,38 @@
+kind: workflow
+trigger:
+  kind: OnConversationStart
+  id: trigger_meridian_incident
+  actions:
+    - kind: InvokeAzureAgent
+      id: triage_node
+      agent:
+        name: MeridianTriageAgent
+      conversationId: =System.ConversationId
+      input:
+        messages: =System.LastMessage
+      output:
+        autoSend: true
+        messages: Local.TriageOutput
+    - kind: ConditionGroup
+      id: compliance_router
+      conditions:
+        - id: bypass_detected
+          condition: =Find("bypass", Lower(Last(Local.TriageOutput).Text)) >= 0
+          actions:
+            - kind: InvokeAzureAgent
+              id: escalation_fallback_node
+              agent:
+                name: MeridianApprovalAgent
+              conversationId: =System.ConversationId
+              output:
+                autoSend: true
+      elseActions:
+        - kind: InvokeAzureAgent
+          id: diagnostics_node
+          agent:
+            name: FieldTechnicianCopilot
+          conversationId: =System.ConversationId
+          output:
+            autoSend: true
+    - kind: EndConversation
+      id: end_meridian_workflow
