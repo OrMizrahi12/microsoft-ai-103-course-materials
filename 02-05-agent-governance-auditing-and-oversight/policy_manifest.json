@@ -1,0 +1,42 @@
+{
+  "agent_name": "meridian-fieldops-dispatch-agent",
+  "agent_identity": "id-meridian-agent-worker",
+  "model_deployment": "gpt-4.1-mini",
+  "prompt_template_version": "fieldops-dispatch-v2.5",
+  "constraints": {
+    "max_tool_calls_per_run": 4,
+    "max_autonomous_spend_usd": 0.0,
+    "max_hotl_spend_usd": 500.0,
+    "hitl_approval_threshold_usd": 1000.0,
+    "allowed_domains": ["east-manifold", "north-chiller"]
+  },
+  "tools": {
+    "lookup_sop": {
+      "scope": "read_only",
+      "oversight": "autonomous",
+      "max_impact_usd": 0.0
+    },
+    "get_sensor_telemetry": {
+      "scope": "read_only",
+      "oversight": "autonomous",
+      "max_impact_usd": 0.0
+    },
+    "create_draft_work_order": {
+      "scope": "write_bounded",
+      "oversight": "human_on_the_loop",
+      "max_impact_usd": 500.0,
+      "rollback_supported": true
+    },
+    "dispatch_emergency_parts": {
+      "scope": "write_privileged",
+      "oversight": "human_in_the_loop",
+      "min_approver_role": "FieldOps-ShiftLead",
+      "requires_approval": true
+    },
+    "disable_safety_interlock": {
+      "scope": "denied",
+      "oversight": "denied",
+      "reason": "Safety-critical actuator lockout forbidden for AI agents"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+// Meridian FieldOps AI - Agent Governance & Audit Trail KQL (Exam AI-103 D1.15 / D1.16)
+// Application Insights Logs schema (in Log Analytics workspace, use AppDependencies + Properties)
+dependencies
+| where timestamp > ago(24h)
+| where name startswith "invoke_agent" or name startswith "execute_tool" or name startswith "chat "
+| extend
+    OversightMode  = tostring(customDimensions["meridian.oversight_mode"]),
+    PolicyDecision = tostring(customDimensions["meridian.policy.decision"]),
+    CallerId       = tostring(customDimensions["meridian.caller_id"]),
+    ApprovalId     = tostring(customDimensions["meridian.approval_id"]),
+    SourceDocs     = tostring(customDimensions["meridian.provenance.source_ids"])
+| project timestamp, name, success, OversightMode, PolicyDecision, CallerId, ApprovalId, SourceDocs
+| order by timestamp desc
+| take 15
