@@ -1,0 +1,43 @@
+{
+  "elapsed_s": 15.3,
+  "posture": {
+    "resource": "aif-meridian-ai103-2rnjgv",
+    "kind": "AIServices",
+    "sku": "S0",
+    "region": "eastus2",
+    "disable_local_auth": true,
+    "blob_container": "stmeridianai2rnjgv/speech-audio",
+    "blob_files": [
+      "dispatch_alert.wav",
+      "field_radio_call.wav"
+    ]
+  },
+  "stt_benchmark": {
+    "audio_duration_s": 28.48,
+    "realtime_ms": 11886,
+    "realtime_words": 48,
+    "fast_live_ms": 3313,
+    "fast_speakers": 2,
+    "fast_speedup": 3.59,
+    "batch_api_status": 200,
+    "batch_probe_ms": 1717
+  },
+  "ssml_benchmark": {
+    "plain_ms": 1515,
+    "plain_duration_s": 12.62,
+    "plain_bytes": 404046,
+    "ssml_ms": 453,
+    "ssml_duration_s": 15.12,
+    "ssml_bytes": 483814,
+    "duration_delta_pct": 19.8
+  },
+  "mcp_discovery": {
+    "server_name": "Microsoft.Speech.McpService",
+    "server_version": "1.0.0.0",
+    "api_version": "2026-04-03-preview",
+    "tools": [
+      "speech_to_text"
+    ],
+    "handshake_ms": 4234
+  }
+}

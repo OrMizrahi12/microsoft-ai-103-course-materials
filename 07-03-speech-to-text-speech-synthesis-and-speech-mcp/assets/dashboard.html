@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian FieldOps AI — Speech-to-Text, SSML Synthesis &amp; Azure Speech MCP</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1018; color: #f0f6fc;
+    font-family: "Ubuntu Sans", system-ui, sans-serif;
+    width: 100vw; height: 100vh; overflow: hidden;
+    padding: 8px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid #1f2937; padding-bottom: 5px; flex-shrink: 0;
+  }
+  header h1 { font-size: 12.6px; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  header .pill {
+    background: #132a1e; border: 1px solid #3fb950; color: #56d364;
+    font-size: 9px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 8px; flex: 1; min-height: 0;
+  }
+  .card {
+    background: #111824; border: 1px solid #263244; border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .card.blue { border-color: #58a6ff; }
+  .card.ok { border-color: #3fb950; }
+  .card.purple { border-color: #bc8cff; }
+  .card.amber { border-color: #d29922; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card h2 { font-size: 11.4px; font-weight: 700; color: #f0f6fc; white-space: nowrap; }
+  .tag {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 8.4px; font-weight: 700;
+    padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+  }
+  .tag.green { color: #56d364; background: #132a1e; }
+  .tag.amber { color: #e3b341; background: #2b220f; }
+  .tag.blue { color: #79c0ff; background: #172438; }
+  .tag.purple { color: #d2a8ff; background: #251936; }
+  .meta-row {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    font-size: 9.4px; color: #9fb1c8; font-family: "Ubuntu Sans Mono", monospace;
+  }
+  .turn {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px;
+    padding: 3.5px 6px; display: flex; align-items: baseline; gap: 6px;
+    font-size: 9.2px; line-height: 1.28; color: #e6edf3;
+  }
+  .ts {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 8.6px; color: #7d8590;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pills { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+  .pill-sm {
+    background: #172438; border: 1px solid #2b4469; color: #79c0ff;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 8.5px;
+    padding: 1.5px 5px; border-radius: 4px;
+  }
+  .kv-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+  }
+  .kv {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px;
+    padding: 4px 6px;
+  }
+  .kv .k { font-size: 8px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.4px; }
+  .kv .v { font-size: 10.5px; font-weight: 700; color: #f0f6fc; font-family: "Ubuntu Sans Mono", monospace; margin-top: 1px; }
+  .kv .v.green { color: #56d364; }
+  .kv .v.amber { color: #e3b341; }
+  .kv .v.blue { color: #79c0ff; }
+  pre.ssml {
+    background: #080c14; border: 1px solid #2b4469; border-radius: 5px;
+    padding: 5px 7px; font-family: "Ubuntu Sans Mono", monospace;
+    font-size: 8.1px; line-height: 1.24; color: #c9f7d5;
+    white-space: pre-wrap; word-break: break-word; overflow: hidden; flex: 1;
+  }
+  .box {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px;
+    padding: 5px 7px; font-size: 9.2px; line-height: 1.3; color: #d0d7de;
+  }
+  .box.ok { border-color: #238636; color: #c9f7d5; font-family: "Ubuntu Sans Mono", monospace; font-size: 8.7px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9px; }
+  th, td { text-align: left; padding: 3.5px 5px; border-bottom: 1px solid #1f2937; }
+  th { color: #8b949e; font-size: 8.4px; text-transform: uppercase; }
+  td.svc { color: #79c0ff; font-weight: 700; font-family: "Ubuntu Sans Mono", monospace; }
+  td.win { color: #56d364; font-family: "Ubuntu Sans Mono", monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meridian FieldOps AI — Speech-to-Text, SSML Synthesis &amp; Speech MCP (D4.5)</h1>
+  <span class="pill">KEYLESS ENTRA ID · 38.3s LIVE · $0.00/DAY</span>
+</header>
+
+<div class="grid">
+  <!-- CARD 1 -->
+  <section class="card blue">
+    <div class="card-head">
+      <h2>1. Diarized Speech-to-Text &amp; Word Timestamps</h2>
+      <span class="tag blue">FAST 4578ms (2.6x RT)</span>
+    </div>
+    <div class="meta-row">
+      <span>WAV: field_radio_call.wav (28.48s · 16000Hz mono · 911,258B)</span>
+      <span>|</span>
+      <span>2 Speakers · 48 Word Timestamps · Conf 0.853</span>
+    </div>
+    <div class="turn"><span class="tag blue">Speaker-1</span><span class="ts">@110ms (0.853)</span><span class="txt">Dispatch, Technician Marcus at North Plant.</span></div>
+<div class="turn"><span class="tag blue">Speaker-1</span><span class="ts">@3390ms (0.853)</span><span class="txt">Pressure on P14 hit 138 PSI on the mechanical seal.</span></div>
+<div class="turn"><span class="tag purple">Speaker-2</span><span class="ts">@10030ms (0.853)</span><span class="txt">Copy Marcus, safety lead Elena here.</span></div>
+<div class="turn"><span class="tag purple">Speaker-2</span><span class="ts">@13550ms (0.853)</span><span class="txt">Hold repair until breaker MCC-4B-P14 lockout tagout clears OSHA 1910.147 Understood Elena.</span></div>
+<div class="turn"><span class="tag blue">Speaker-1</span><span class="ts">@24110ms (0.853)</span><span class="txt">Isolating valve E14 now and standing by for clearance.</span></div>
+    <div class="pills">
+      <span class="tag green">Word Offsets</span>
+      <span class="pill-sm">psi @6510ms</span><span class="pill-sm">lockout @15350ms</span><span class="pill-sm">OSHA @19270ms</span>
+    </div>
+  </section>
+
+  <!-- CARD 2 -->
+  <section class="card ok">
+    <div class="card-head">
+      <h2>2. Cascaded Foundry Agent &amp; SSML Speech Alert</h2>
+      <span class="tag green">gpt-4.1-mini · SSML 2454ms</span>
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><div class="k">Asset / Valve</div><div class="v blue">PUMP-P14 / V14</div></div>
+      <div class="kv"><div class="k">LOTO Breaker</div><div class="v amber">MCC-4B-P14</div></div>
+      <div class="kv"><div class="k">Pressure / Tier</div><div class="v amber">138 PSI · HIGH</div></div>
+    </div>
+    <div class="meta-row">
+      <span>Output: dispatch_alert.wav (13.42s · 429,516B)</span>
+      <span>|</span>
+      <span>Plain 12.62s vs SSML 15.12s (+19.8% cadence)</span>
+    </div>
+    <pre class="ssml">&lt;speak version=&quot;1.0&quot; xmlns=&quot;http://www.w3.org/2001/10/synthesis&quot; xml:lang=&quot;en-US&quot;&gt;
+  &lt;voice name=&quot;en-US-AndrewMultilingualNeural&quot;&gt;
+    &lt;prosody rate=&quot;-8%&quot; pitch=&quot;-2%&quot;&gt;
+      &lt;emphasis level=&quot;strong&quot;&gt;Meridian HIGH dispatch alert.&lt;/emphasis&gt;
+      &lt;break time=&quot;350ms&quot;/&gt;
+      pump &lt;say-as interpret-as=&quot;characters&quot;&gt;P14&lt;/say-as&gt; pressure high at 138 PSI. Lockout tagout &lt;say-as interpret-as=&quot;characters&quot;&gt;MCC&lt;/say-as&gt; 4B &lt;say-as interpret-as=&quot;characters&quot;&gt;P14&lt;/say-as&gt; before repair.
+    &lt;/prosody&gt;
+  &lt;/voice&gt;
+&lt;/speak&gt;</pre>
+  </section>
+
+  <!-- CARD 3 -->
+  <section class="card purple">
+    <div class="card-head">
+      <h2>3. Hosted Azure Speech MCP &amp; Blob Storage</h2>
+      <span class="tag purple">Speech MCP v1.0.0.0</span>
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><div class="k">API Version</div><div class="v blue">2026-04-03-preview</div></div>
+      <div class="kv"><div class="k">Discovered Tool</div><div class="v green">speech_to_text</div></div>
+      <div class="kv"><div class="k">Live MCP Latency</div><div class="v green">2685ms (Err=False)</div></div>
+    </div>
+    <div class="box">
+      <strong>Keyless Storage Flow:</strong> stmeridianai2rnjgv/speech-audio uploaded via <strong>Entra ID RBAC</strong> (2 WAVs in 2340ms) -&gt; 15-min read-only <strong>User Delegation SAS</strong> -&gt; hosted <code>speech_to_text</code> with domain phrase hints.
+    </div>
+    <div class="box ok">
+      <strong>Live MCP Transcript (MCC-4B-P14=True | 138 PSI=True):</strong><br>
+      Dispatch, Technician Marcus at North Plant. Pressure on P14 hit 138 PSI on the mechanical seal. Copy Marcus, safety lead Elena here. Hold repair until breaker MCC-4B-P14 lockout ta...
+    </div>
+  </section>
+
+  <!-- CARD 4 -->
+  <section class="card amber">
+    <div class="card-head">
+      <h2>4. Exam AI-103 D4.5 Speech Decision Matrix</h2>
+      <span class="tag amber">AUDIT PASS · HTTP 200</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Workload Requirement</th><th>Azure Speech Mode (D4.5)</th><th>Live Metric</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Live mic &amp; streaming captions</td><td class="svc">Real-Time SpeechRecognizer</td><td class="win">11886ms · 48 words</td></tr>
+        <tr><td>Fast sync file + diarization</td><td class="svc">Fast Transcription REST</td><td class="win">3313ms (3.59x)</td></tr>
+        <tr><td>Multi-hour Blob archive files</td><td class="svc">Batch Transcription v3.2</td><td class="win">HTTP 200 async</td></tr>
+        <tr><td>Jargon pacing &amp; voice alerts</td><td class="svc">SpeechSynthesizer + SSML</td><td class="win">+19.8% cadence</td></tr>
+        <tr><td>Agent dynamic audio tools</td><td class="svc">Hosted Azure Speech MCP</td><td class="win">2685ms over Blob</td></tr>
+      </tbody>
+    </table>
+    <div class="meta-row" style="margin-top:auto;">
+      <span>Keyless SDK Auth: aad#&lt;resource_id&gt;#&lt;entra_token&gt;</span>
+      <span>|</span>
+      <span>Zero API Keys · Zero Storage Keys</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

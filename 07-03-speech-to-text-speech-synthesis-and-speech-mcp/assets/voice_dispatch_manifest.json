@@ -1,0 +1,137 @@
+{
+  "resource": "aif-meridian-ai103-2rnjgv",
+  "region": "eastus2",
+  "elapsed_s": 38.3,
+  "stage1_speech_to_text": {
+    "radio_wav": {
+      "file": "field_radio_call.wav",
+      "bytes": 911258,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "duration_s": 28.48,
+      "synth_ms": 2038
+    },
+    "realtime_ms": 11886,
+    "realtime_segments": 3,
+    "realtime_words": 48,
+    "sample_word_timestamps": [
+      {
+        "word": "psi",
+        "offset_ms": 6510,
+        "duration_ms": 480
+      },
+      {
+        "word": "lockout",
+        "offset_ms": 15350,
+        "duration_ms": 2680
+      },
+      {
+        "word": "OSHA",
+        "offset_ms": 19270,
+        "duration_ms": 160
+      }
+    ],
+    "fast_ms": 4578,
+    "speedup_vs_realtime": 2.6,
+    "audio_duration_ms": 28475,
+    "distinct_speakers": 2,
+    "avg_confidence": 0.853,
+    "diarized_turns": [
+      {
+        "speaker": "Speaker-1",
+        "offset_ms": 110,
+        "duration_ms": 2960,
+        "confidence": 0.853,
+        "text": "Dispatch, Technician Marcus at North Plant."
+      },
+      {
+        "speaker": "Speaker-1",
+        "offset_ms": 3390,
+        "duration_ms": 5920,
+        "confidence": 0.853,
+        "text": "Pressure on P14 hit 138 PSI on the mechanical seal."
+      },
+      {
+        "speaker": "Speaker-2",
+        "offset_ms": 10030,
+        "duration_ms": 3200,
+        "confidence": 0.853,
+        "text": "Copy Marcus, safety lead Elena here."
+      },
+      {
+        "speaker": "Speaker-2",
+        "offset_ms": 13550,
+        "duration_ms": 10160,
+        "confidence": 0.853,
+        "text": "Hold repair until breaker MCC-4B-P14 lockout tagout clears OSHA 1910.147 Understood Elena."
+      },
+      {
+        "speaker": "Speaker-1",
+        "offset_ms": 24110,
+        "duration_ms": 4080,
+        "confidence": 0.853,
+        "text": "Isolating valve E14 now and standing by for clearance."
+      }
+    ]
+  },
+  "stage2_agent_and_ssml": {
+    "llm_ms": 5337,
+    "model": "gpt-4.1-mini",
+    "tokens": {
+      "input": 460,
+      "output": 87,
+      "total": 547
+    },
+    "action": {
+      "asset_id": "PUMP-P14",
+      "breaker_id": "MCC-4B-P14",
+      "isolation_valve": "V14",
+      "pressure_psi": 138,
+      "urgency": "HIGH",
+      "loto_required": true,
+      "regulatory_standard": "OSHA 1910.147",
+      "spoken_alert_script": "PUMP-P14 pressure high at 138 PSI. Lockout tagout MCC-4B-P14 before repair."
+    },
+    "alert_ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"en-US\">\n  <voice name=\"en-US-AndrewMultilingualNeural\">\n    <prosody rate=\"-8%\" pitch=\"-2%\">\n      <emphasis level=\"strong\">Meridian HIGH dispatch alert.</emphasis>\n      <break time=\"350ms\"/>\n      pump <say-as interpret-as=\"characters\">P14</say-as> pressure high at 138 PSI. Lockout tagout <say-as interpret-as=\"characters\">MCC</say-as> 4B <say-as interpret-as=\"characters\">P14</say-as> before repair.\n    </prosody>\n  </voice>\n</speak>",
+    "alert_wav": {
+      "file": "dispatch_alert.wav",
+      "bytes": 429516,
+      "sample_rate_hz": 16000,
+      "channels": 1,
+      "duration_s": 13.42,
+      "synth_ms": 2454
+    }
+  },
+  "stage3_blob_and_speech_mcp": {
+    "storage_account": "stmeridianai2rnjgv",
+    "container": "speech-audio",
+    "auth_mode": "Entra ID RBAC + 15m User Delegation SAS",
+    "blob_upload_ms": 2340,
+    "uploaded_blobs": [
+      {
+        "blob": "field_radio_call.wav",
+        "bytes": 911258
+      },
+      {
+        "blob": "dispatch_alert.wav",
+        "bytes": 429516
+      }
+    ],
+    "mcp": {
+      "server_name": "Microsoft.Speech.McpService",
+      "server_version": "1.0.0.0",
+      "api_version": "2026-04-03-preview",
+      "discovered_tools": [
+        "speech_to_text"
+      ],
+      "is_error": false,
+      "call_ms": 2685,
+      "total_mcp_ms": 7808,
+      "recognizer_type": 1,
+      "transcript_excerpt": "Dispatch, Technician Marcus at North Plant. Pressure on P14 hit 138 PSI on the mechanical seal. Copy Marcus, safety lead Elena here. Hold repair until breaker MCC-4B-P14 lockout ta",
+      "full_transcript": "Dispatch, Technician Marcus at North Plant. Pressure on P14 hit 138 PSI on the mechanical seal. Copy Marcus, safety lead Elena here. Hold repair until breaker MCC-4B-P14 lockout tagout clears OSHA 1910.147 Understood Elena. Isolating valve E14 now and standing by for clearance.",
+      "breaker_exact_match": true,
+      "pressure_exact_match": true
+    }
+  }
+}
