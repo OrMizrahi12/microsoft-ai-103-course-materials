@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian FieldOps AI — Speech Translation &amp; Live Interpreter (D4.8)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1018; color: #f0f6fc;
+    font-family: "Ubuntu Sans", system-ui, sans-serif;
+    width: 100vw; height: 100vh; overflow: hidden;
+    padding: 8px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid #1f2937; padding-bottom: 5px; flex-shrink: 0;
+  }
+  header h1 { font-size: 12.6px; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  header .pill {
+    background: #132a1e; border: 1px solid #3fb950; color: #56d364;
+    font-size: 9px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 8px; flex: 1; min-height: 0;
+  }
+  .card {
+    background: #111824; border: 1px solid #263244; border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .card.blue { border-color: #58a6ff; }
+  .card.purple { border-color: #bc8cff; }
+  .card.amber { border-color: #d29922; }
+  .card.ok { border-color: #3fb950; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card h2 { font-size: 11.3px; font-weight: 700; color: #f0f6fc; white-space: nowrap; }
+  .tag {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 8.3px; font-weight: 700;
+    padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+  }
+  .tag.green { color: #56d364; background: #132a1e; }
+  .tag.amber { color: #e3b341; background: #2b220f; }
+  .tag.blue { color: #79c0ff; background: #172438; }
+  .tag.purple { color: #d2a8ff; background: #251936; }
+  .meta-row {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    font-size: 8.7px; color: #9fb1c8; font-family: "Ubuntu Sans Mono", monospace;
+  }
+  .bar-row { display: flex; flex-direction: column; gap: 2.5px; }
+  .bar-lbl {
+    display: flex; justify-content: space-between;
+    font-size: 8.5px; font-family: "Ubuntu Sans Mono", monospace; color: #c9d1d9;
+  }
+  .bar-track { background: #080c14; border: 1px solid #1f2937; border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-fill.blue { background: linear-gradient(90deg, #1f6feb, #58a6ff); }
+  .bar-fill.green { background: linear-gradient(90deg, #2ea043, #56d364); }
+  .bar-fill.amber { background: linear-gradient(90deg, #9e6a03, #e3b341); }
+  .bar-fill.purple { background: linear-gradient(90deg, #8957e5, #d2a8ff); }
+  .box {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px;
+    padding: 4px 7px; font-size: 8.4px; line-height: 1.26; color: #d0d7de;
+  }
+  .box.ok { border-color: #238636; color: #c9f7d5; }
+  .box.purple { border-color: #6e40c9; color: #e6d8ff; }
+  .box.amber { border-color: #9e6a03; color: #f6d38b; }
+  .kv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .kv { background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 4px 6px; }
+  .kv .k { font-size: 7.5px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.35px; }
+  .kv .v { font-size: 9.8px; font-weight: 700; color: #f0f6fc; font-family: "Ubuntu Sans Mono", monospace; margin-top: 1px; }
+  .kv .v.green { color: #56d364; }
+  .kv .v.blue { color: #79c0ff; }
+  .kv .v.purple { color: #d2a8ff; }
+  .kv .v.amber { color: #e3b341; }
+  .timeline-bar {
+    display: flex; width: 100%; height: 18px; border-radius: 4px; overflow: hidden;
+    border: 1px solid #263244; font-family: "Ubuntu Sans Mono", monospace; font-size: 8px; font-weight: 700;
+  }
+  .seg-de { background: #1f4b8e; color: #cfe2ff; width: 48%; display: flex; align-items: center; justify-content: center; }
+  .seg-gap { background: #161b22; color: #8b949e; width: 10%; display: flex; align-items: center; justify-content: center; }
+  .seg-es { background: #5a2e8a; color: #ecd9ff; width: 42%; display: flex; align-items: center; justify-content: center; }
+  .pills { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+  .pill-sm {
+    background: #172438; border: 1px solid #2b4469; color: #79c0ff;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 8px;
+    padding: 1.5px 5px; border-radius: 4px;
+  }
+  .pill-sm.amber { background: #2b220f; border-color: #9e6a03; color: #e3b341; }
+  .pill-sm.green { background: #132a1e; border-color: #238636; color: #56d364; }
+  .pill-sm.purple { background: #251936; border-color: #6e40c9; color: #d2a8ff; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5px; }
+  th, td { text-align: left; padding: 4px 5px; border-bottom: 1px solid #1f2937; }
+  th { color: #8b949e; font-size: 7.9px; text-transform: uppercase; }
+  td.svc { color: #79c0ff; font-weight: 700; font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap; }
+  td.win { color: #56d364; font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meridian FieldOps AI — Real-Time Speech Translation &amp; Live Interpreter (D4.8)</h1>
+  <span class="pill">KEYLESS ENTRA ID · 47.9s LIVE · $0.00/DAY IDLE</span>
+</header>
+
+<div class="grid">
+  <!-- CARD 1: MULTI-TARGET FAN-OUT -->
+  <section class="card blue">
+    <div class="card-head">
+      <h2>1. Multi-Target Fan-Out (TranslationRecognizer)</h2>
+      <span class="tag blue">1 STREAM -&gt; 3 LANGS (1.01x)</span>
+    </div>
+    <div class="meta-row">
+      <span>en-US -&gt; de, es, fr</span>
+      <span>|</span>
+      <span>Single-Pass 7229ms</span>
+      <span>|</span>
+      <span>PhraseList=7 hints (4/4 tags)</span>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl"><span>Audit: 1 Target Language (de only)</span><span>6103 ms</span></div>
+      <div class="bar-track"><div class="bar-fill blue" style="width:87.4%"></div></div>
+      <div class="bar-lbl"><span>Audit: 3 Simultaneous Targets (de, es, fr)</span><span>6147 ms (1.01x)</span></div>
+      <div class="bar-track"><div class="bar-fill green" style="width:88.0%"></div></div>
+    </div>
+    <div class="box">
+      <b>DE:</b> Steuerung, Pumpe P-14 im Nordwerk überschritt 138 PSI. Isolieren Sie den...<br>
+      <b>ES:</b> Control, la bomba P-14 en la planta norte superó los 138 PSI. Aislar el i...<br>
+      <b>FR:</b> Contrôle, pompe P-14 dans l’usine Nord a franchi 138 PSI. Isolez le disjo...
+    </div>
+    <div class="pills">
+      <span class="pill-sm green">DE Callback S2S: 493,244B (15.41s)</span>
+      <span class="pill-sm">ES WAV: 500,846B</span>
+      <span class="pill-sm">FR WAV: 403,646B</span>
+    </div>
+  </section>
+
+  <!-- CARD 2: LIVE INTERPRETER v2 -->
+  <section class="card purple">
+    <div class="card-head">
+      <h2>2. Live Interpreter API v2 (Mid-Session Switch)</h2>
+      <span class="tag purple">de-DE -&gt; es-ES LIVE</span>
+    </div>
+    <div class="meta-row">
+      <span>universal/v2 WebSocket</span>
+      <span>|</span>
+      <span>Continuous LID 9744ms</span>
+      <span>|</span>
+      <span>Open-Range 10041ms</span>
+    </div>
+    <div class="timeline-bar">
+      <div class="seg-de">de-DE @0.07s (Nordwerk)</div>
+      <div class="seg-gap">2.0s</div>
+      <div class="seg-es">es-ES @13.61s (Seguridad)</div>
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><div class="k">Stream File</div><div class="v purple">22.74s WAV</div></div>
+      <div class="kv"><div class="k">EN S2S Audio</div><div class="v green">705,332B</div></div>
+      <div class="kv"><div class="k">Open-Range Turns</div><div class="v blue">3 zero-list</div></div>
+    </div>
+    <div class="box purple">
+      <b>Turn 1 [de-DE]:</b> This is where the control center at Nordwerk speaks. Pump P. 14 shows 1...<br>
+      <b>Turn 2 [es-ES]:</b> Attention industrial safety control room confirms the lockout and label...
+    </div>
+    <div class="pills">
+      <span class="pill-sm amber">Personal Voice: Limited Access Gate -&gt; Neural Fallback</span>
+      <span class="pill-sm purple">Zero Source Languages Needed</span>
+    </div>
+  </section>
+
+  <!-- CARD 3: DIRECT LLM AUDIO TRANSLATION -->
+  <section class="card amber">
+    <div class="card-head">
+      <h2>3. Direct LLM Audio Translation (gpt-audio-mini)</h2>
+      <span class="tag amber">RAW WAV -&gt; JSON &amp; S2S</span>
+    </div>
+    <div class="meta-row">
+      <span>input_audio base64 WAV</span>
+      <span>|</span>
+      <span>JSON 5208ms (504 tok)</span>
+      <span>|</span>
+      <span>S2S DE 4699ms</span>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl"><span>Azure Speech Fan-Out (de, es, fr + DE callback)</span><span>7229 ms</span></div>
+      <div class="bar-track"><div class="bar-fill blue" style="width:90.0%"></div></div>
+      <div class="bar-lbl"><span>gpt-audio-mini Raw Audio -&gt; Idiomatic JSON (de, es, fr)</span><span>5208 ms</span></div>
+      <div class="bar-track"><div class="bar-fill amber" style="width:64.8%"></div></div>
+      <div class="bar-lbl"><span>gpt-audio-mini Direct Speech-to-Speech DE WAV</span><span>4699 ms</span></div>
+      <div class="bar-track"><div class="bar-fill green" style="width:58.5%"></div></div>
+    </div>
+    <div class="box amber">
+      <b>Register Lift (DE):</b> Azure Speech literal "Steuerung" vs LLM idiomatic "Zur Kontrolle, Pumpe P-14 im Nordwerk hat 138 PSI überschritten..."<br>
+      <b>Direct S2S WAV:</b> llm_audio_de.wav (669,644B, 13.95s) · 4/4 safety tags intact
+    </div>
+    <div class="pills">
+      <span class="pill-sm green">Pay-Per-Use GlobalStandard ($0.00/day idle)</span>
+      <span class="pill-sm amber">Zero Intermediate Transcription</span>
+    </div>
+  </section>
+
+  <!-- CARD 4: EXAM AI-103 D4.8 DECISION MATRIX -->
+  <section class="card ok">
+    <div class="card-head">
+      <h2>4. Exam AI-103 Objective D4.8 Decision Matrix</h2>
+      <span class="tag green">SECTION 7 FINALE · PASS</span>
+    </div>
+    <div class="meta-row">
+      <span>disableLocalAuth=True</span>
+      <span>|</span>
+      <span>Zero Paid Hourly Endpoints</span>
+      <span>|</span>
+      <span>Audit 18.8s PASS</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Approach</th><th>Core Strength</th><th>Best Fit (Exam AI-103 D4.8)</th></tr>
+      </thead>
+      <tbody>
+      <tr><td class="svc">TranslationRecognizer</td><td class="win">1 stream -&gt; N targets</td><td>Single-pass broadcast captions + PhraseList + 1 built-in S2S voice</td></tr>
+      <tr><td class="svc">Live Interpreter v2</td><td class="win">Open-range + mid-switch</td><td>Multilingual meetings switching languages live; Personal Voice (LA)</td></tr>
+      <tr><td class="svc">gpt-audio-mini Audio</td><td class="win">Idiomatic + JSON/S2S</td><td>Tone/register adaptation, structured extraction, agent tool workflows</td></tr>
+      <tr><td class="svc">Voice Live + Tools</td><td class="win">Full-duplex barge-in</td><td>Interactive multilingual voice agents with sub-second turn-taking</td></tr>
+      </tbody>
+    </table>
+    <div class="pills">
+      <span class="pill-sm green">Domain 4 Complete (D4.1–D4.8)</span>
+      <span class="pill-sm">Keyless DefaultAzureCredential</span>
+      <span class="pill-sm blue">Next: Section 8 Foundry IQ</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

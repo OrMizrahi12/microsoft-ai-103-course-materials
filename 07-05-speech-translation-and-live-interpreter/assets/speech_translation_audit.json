@@ -1,0 +1,85 @@
+{
+  "lesson": "07-05-speech-translation-and-live-interpreter",
+  "resource": "aif-meridian-ai103-2rnjgv",
+  "region": "eastus2",
+  "elapsed_s": 18.8,
+  "posture": {
+    "account": {
+      "disableLocalAuth": true,
+      "kind": "AIServices",
+      "location": "eastus2",
+      "sku": "S0"
+    },
+    "audio_deployment": {
+      "model": "gpt-audio-mini",
+      "name": "gpt-audio-mini",
+      "sku": "GlobalStandard",
+      "version": "2025-12-15"
+    },
+    "idle_cost_per_day_usd": 0.0
+  },
+  "fanout_scaling": {
+    "one_target": {
+      "targets": [
+        "de"
+      ],
+      "target_count": 1,
+      "latency_ms": 6103,
+      "returned_languages": [
+        "de"
+      ]
+    },
+    "three_targets": {
+      "targets": [
+        "de",
+        "es",
+        "fr"
+      ],
+      "target_count": 3,
+      "latency_ms": 6147,
+      "returned_languages": [
+        "de",
+        "es",
+        "fr"
+      ]
+    },
+    "latency_ratio_3_vs_1": 1.01
+  },
+  "comparison": {
+    "speech_fanout_ms": 7229,
+    "live_interpreter_ms": 9744,
+    "live_interpreter_sequence": [
+      "de-DE",
+      "de-DE",
+      "es-ES"
+    ],
+    "open_range_turns": 3,
+    "personal_voice_gate": "LIMITED_ACCESS_GATED (fallback: Neural)",
+    "llm_json_ms": 5208,
+    "llm_s2s_ms": 4699,
+    "llm_tokens": 504
+  },
+  "decision_matrix": [
+    {
+      "approach": "TranslationRecognizer",
+      "strength": "1 stream -> N targets",
+      "when_to_choose": "Single-pass broadcast captions + PhraseList + 1 built-in S2S voice"
+    },
+    {
+      "approach": "Live Interpreter v2",
+      "strength": "Open-range + mid-switch",
+      "when_to_choose": "Multilingual meetings switching languages live; Personal Voice (LA)"
+    },
+    {
+      "approach": "gpt-audio-mini Audio",
+      "strength": "Idiomatic + JSON/S2S",
+      "when_to_choose": "Tone/register adaptation, structured extraction, agent tool workflows"
+    },
+    {
+      "approach": "Voice Live + Tools",
+      "strength": "Full-duplex barge-in",
+      "when_to_choose": "Interactive multilingual voice agents with sub-second turn-taking"
+    }
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,190 @@
+{
+  "lesson": "07-05-speech-translation-and-live-interpreter",
+  "resource": "aif-meridian-ai103-2rnjgv",
+  "region": "eastus2",
+  "elapsed_s": 47.9,
+  "idle_cost_per_day_usd": 0.0,
+  "stage1_multitarget": {
+    "source_wav": {
+      "file": "en_dispatch_brief.wav",
+      "bytes": 527772,
+      "duration_s": 16.49,
+      "synth_ms": 1520
+    },
+    "source_transcript": "Control, Pump P-14 in North Plant crossed 138 PSI. Isolate breaker MCC-4B-P14 and verify lockout tagout under OSHA 1910.147.",
+    "target_languages": [
+      "de",
+      "es",
+      "fr"
+    ],
+    "single_pass_fanout_ms": 7229,
+    "parallel_es_fr_synth_ms": 1562,
+    "phrase_hints_count": 7,
+    "translations": {
+      "de": "Steuerung, Pumpe P-14 im Nordwerk \u00fcberschritt 138 PSI. Isolieren Sie den Schutzschalter MCC-4B-P14 und \u00fcberpr\u00fcfen Sie den Lockout-Tagout gem\u00e4\u00df OSHA 1910.147.",
+      "es": "Control, la bomba P-14 en la planta norte super\u00f3 los 138 PSI. Aislar el interruptor MCC-4B-P14 y verificar el etiquetado de bloqueo conforme a OSHA 1910.147.",
+      "fr": "Contr\u00f4le, pompe P-14 dans l\u2019usine Nord a franchi 138 PSI. Isolez le disjoncteur MCC-4B-P14 et v\u00e9rifiez le blocage de verrouillage selon OSHA 1910.147."
+    },
+    "safety_token_hits": {
+      "de": 4,
+      "es": 4,
+      "fr": 4
+    },
+    "outputs": {
+      "de_callback_s2s": {
+        "file": "dispatch_de_s2s.wav",
+        "bytes": 493244,
+        "duration_s": 15.41,
+        "voice": "de-DE-ConradNeural",
+        "callback_chunks": 1
+      },
+      "es_parallel_synth": {
+        "file": "dispatch_es.wav",
+        "voice": "es-ES-ElviraNeural",
+        "bytes": 500846,
+        "duration_s": 15.65,
+        "synth_ms": 1404
+      },
+      "fr_parallel_synth": {
+        "file": "dispatch_fr.wav",
+        "voice": "fr-FR-HenriNeural",
+        "bytes": 403646,
+        "duration_s": 12.61,
+        "synth_ms": 1392
+      }
+    }
+  },
+  "stage2_live_interpreter": {
+    "endpoint": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+    "bilingual_wav": {
+      "file": "bilingual_de_es_switch.wav",
+      "bytes": 727644,
+      "duration_s": 22.74,
+      "gap_s": 2.0
+    },
+    "turn_wavs": {
+      "de": {
+        "file": "turn_de_north_plant.wav",
+        "bytes": 370846,
+        "duration_s": 11.59,
+        "synth_ms": 1421
+      },
+      "es": {
+        "file": "turn_es_safety_lead.wav",
+        "bytes": 292846,
+        "duration_s": 9.15,
+        "synth_ms": 1255
+      }
+    },
+    "continuous_switch": {
+      "endpoint": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+      "voice_name": "en-US-AndrewMultilingualNeural",
+      "latency_ms": 9744,
+      "turns": [
+        {
+          "offset_s": 0.07,
+          "duration_s": 2.16,
+          "detected_language": "de-DE",
+          "source_text": "Hier spricht die Leitstelle im Nordwerk.",
+          "en_translation": "This is where the control center at Nordwerk speaks."
+        },
+        {
+          "offset_s": 2.95,
+          "duration_s": 7.96,
+          "detected_language": "de-DE",
+          "source_text": "Pumpe P. 14 zeigt 138 Pfund pro Quadratzoll und Schalter, MCC 4 BP 4 ist jetzt sicher getrennt.",
+          "en_translation": "Pump P. 14 shows 138 pounds per square inch and switch, MCC 4 BP 4 is now securely disconnected."
+        },
+        {
+          "offset_s": 13.61,
+          "duration_s": 8.4,
+          "detected_language": "es-ES",
+          "source_text": "Atenci\u00f3n sala de control seguridad industrial confirma el bloqueo y etiquetado bajo osa 1910 147 en la v\u00e1lvula principal.",
+          "en_translation": "Attention industrial safety control room confirms the lockout and labeling under OSA 1910 147 on the main valve."
+        }
+      ],
+      "detected_sequence": [
+        "de-DE",
+        "de-DE",
+        "es-ES"
+      ],
+      "synth_bytes": 705332,
+      "saved_wav": {
+        "file": "live_interpreter_en.wav",
+        "bytes": 705332,
+        "duration_s": 2.89
+      },
+      "errors": []
+    },
+    "open_range_lid": {
+      "endpoint": "wss://eastus2.stt.speech.microsoft.com/speech/universal/v2",
+      "voice_name": "en-US-AndrewMultilingualNeural",
+      "latency_ms": 10041,
+      "turns": [
+        {
+          "offset_s": 0.19,
+          "duration_s": 1.8,
+          "detected_language": "de",
+          "source_text": ".",
+          "en_translation": "This is where the control center in Nordwerk"
+        },
+        {
+          "offset_s": 4.0,
+          "duration_s": 9.0,
+          "detected_language": "de",
+          "source_text": ".",
+          "en_translation": "P fourteen shows one hundred and thirty-eight pounds per square inch and switches MCC four BP one four is now safely separated."
+        },
+        {
+          "offset_s": 13.0,
+          "duration_s": 8.84,
+          "detected_language": "other",
+          "source_text": ".",
+          "en_translation": "Attention, control room, industrial safety confirms the blocking and labeling low to one thousand nine hundred and ten one hundred and forty-seven on the main valve."
+        }
+      ],
+      "detected_sequence": [
+        "de",
+        "de",
+        "other"
+      ],
+      "synth_bytes": 712132,
+      "saved_wav": null,
+      "errors": []
+    },
+    "mid_session_switched": true,
+    "personal_voice_probe": {
+      "requested_voice": "personal-voice",
+      "status": "LIMITED_ACCESS_GATED (fallback: Neural)",
+      "latency_ms": 1917,
+      "errors": [
+        "Translation request failed with status code: BadRequest Reason: Bad Request SessionId: 35c2b1a9aa524b189096c4ca260e5a15"
+      ]
+    }
+  },
+  "stage3_llm_audio": {
+    "audio_deployment": "gpt-audio-mini",
+    "structured_fanout_ms": 5208,
+    "structured_tokens": 504,
+    "result": {
+      "source_transcript": "Control, Pump P-14 in North Plant crossed 138 PSI. Isolate breaker MCC-4B-P14 and verify lockout/tagout under OSHA 1910.147.",
+      "de": "Zur Kontrolle, Pumpe P-14 im Nordwerk hat 138 PSI \u00fcberschritten. Isolieren Sie den Schalter MCC-4B-P14 und \u00fcberpr\u00fcfen Sie Sperrkennzeichnung nach OSHA 1910.147.",
+      "es": "Control, la bomba P-14 en la Planta Norte excedi\u00f3 138 PSI. A\u00edsle el interruptor MCC-4B-P14 y verifique el bloqueo/etiquetado seg\u00fan OSHA 1910.147.",
+      "fr": "Contr\u00f4le, la pompe P-14 dans l\u2019usine nord a d\u00e9pass\u00e9 138 PSI. Isoler le disjoncteur MCC-4B-P14 et v\u00e9rifier le verrouillage/\u00e9tiquetage selon OSHA 1910.147.",
+      "register_notes": "Use concise, imperative tone suitable for North Plant floor crews, respect safety protocol terminology."
+    },
+    "safety_token_hits": {
+      "de": 4,
+      "es": 4,
+      "fr": 4
+    },
+    "direct_s2s_de": {
+      "latency_ms": 4699,
+      "tokens": 589,
+      "file": "llm_audio_de.wav",
+      "bytes": 669644,
+      "duration_s": 13.95,
+      "transcript": "Verstanden. Pumpe P-14 im Nordwerk \u00fcberschritt 138 PSI. Isolieren Sie den Schutzschalter MCC-4B-P14 und verifizieren Sie Lockout/Tagout gem\u00e4\u00df OSHA 1910.147. Ende der Nachricht."
+    }
+  }
+}
