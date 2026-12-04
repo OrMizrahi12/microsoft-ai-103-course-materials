@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam AI-103 Simulation #1 — Core Architecture, Agents & Multimodal Foundations (50 Questions)</title>
+<style>
+  :root {
+    --bg: #0b1018;
+    --panel: #111824;
+    --panel-deep: #090e17;
+    --border: #253348;
+    --text: #f0f6fc;
+    --muted: #9fb0c7;
+    --blue: #58a6ff;
+    --blue-bg: #142847;
+    --green: #3fb950;
+    --green-bright: #56d364;
+    --green-bg: #0e291b;
+    --red: #f85149;
+    --red-bg: #2e1418;
+    --amber: #e3b341;
+    --amber-bg: #2c220c;
+    --purple: #bc8cff;
+    --purple-bg: #221738;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: "Ubuntu Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  .screen { display: none; width: 100%; height: 100%; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ============ START SCREEN ============ */
+  #screen-start {
+    justify-content: center; align-items: center; padding: 40px 64px;
+    background: radial-gradient(circle at 20% 20%, #13223a 0%, #0b1018 55%);
+  }
+  .start-card {
+    width: 100%; max-width: 1460px; background: var(--panel);
+    border: 1.5px solid #2b3d59; border-radius: 18px; padding: 44px 52px;
+    display: flex; flex-direction: column; gap: 26px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; }
+  .brand-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--green-bg); border: 1px solid var(--green); color: var(--green-bright);
+    padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 18px;
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+  }
+  .exam-tag {
+    background: var(--blue-bg); border: 1px solid var(--blue); color: #8cc4ff;
+    padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 18px;
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+  }
+  .start-title { font-size: 46px; font-weight: 800; line-height: 1.15; color: #ffffff; }
+  .start-title span { color: var(--blue); }
+  .start-sub { font-size: 22px; color: var(--muted); line-height: 1.45; max-width: 1180px; }
+  .start-kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .start-kpi {
+    background: var(--panel-deep); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px;
+  }
+  .start-kpi .kv {
+    font-size: 30px; font-weight: 800; color: var(--green-bright);
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+  }
+  .start-kpi .kl { font-size: 17px; color: var(--muted); margin-top: 4px; }
+  .blueprint-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+  }
+  .bp-tile {
+    background: var(--panel-deep); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .bp-tile .bd { font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace; font-size: 17px; font-weight: 800; color: var(--blue); }
+  .bp-tile .bn { font-size: 16px; color: #e2eaf4; font-weight: 600; line-height: 1.3; }
+  .bp-tile .bw { font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace; font-size: 16px; color: var(--green-bright); margin-top: auto; }
+  .start-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .start-note { font-size: 18px; color: var(--muted); }
+  .btn-primary {
+    background: linear-gradient(135deg, #2ea043, #238636); color: #ffffff;
+    border: 1.5px solid #56d364; border-radius: 12px; padding: 16px 36px;
+    font-size: 22px; font-weight: 800; letter-spacing: 0.2px;
+    transition: transform 0.1s, filter 0.15s;
+  }
+  .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+  /* ============ EXAM SCREEN ============ */
+  #screen-exam { padding: 14px 24px 16px; gap: 10px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    padding-bottom: 10px; border-bottom: 1.5px solid #1f2b3d; flex-shrink: 0;
+  }
+  .tb-left { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; min-width: 0; }
+  .tb-brand { font-size: 21px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+  .pill {
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 16px; font-weight: 700; padding: 5px 12px; border-radius: 8px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .pill-q { background: var(--green-bg); border: 1px solid var(--green); color: var(--green-bright); }
+  .pill-dom { background: var(--blue-bg); border: 1px solid var(--blue); color: #9cd0ff; }
+  .pill-obj { background: var(--purple-bg); border: 1px solid var(--purple); color: #d9b8ff; }
+  .pill-type { background: var(--amber-bg); border: 1px solid var(--amber); color: #f4cc6a; }
+  .tb-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .timer-box {
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 18px; font-weight: 800; color: #f0f6fc;
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 5px 14px; border-radius: 8px;
+  }
+  .tb-btn {
+    background: var(--panel); border: 1px solid #354762; color: #dce6f2;
+    font-size: 16px; font-weight: 700; padding: 6px 14px; border-radius: 8px;
+  }
+  .tb-btn:hover { border-color: var(--blue); color: #ffffff; }
+  .tb-btn.flagged { background: var(--amber-bg); border-color: var(--amber); color: #f4cc6a; }
+
+  .progress-wrap {
+    width: 100%; height: 7px; background: #161f2f; border-radius: 999px;
+    overflow: hidden; flex-shrink: 0;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #58a6ff, #3fb950);
+    transition: width 0.25s ease;
+  }
+
+  .case-banner {
+    display: none; background: #131c33; border: 1.5px solid #4d78cc;
+    border-left: 6px solid var(--blue); border-radius: 10px;
+    padding: 9px 16px; font-size: 16.5px; line-height: 1.32; color: #dceaff;
+    flex-shrink: 0;
+  }
+  .case-banner.show { display: block; }
+  .case-banner strong { color: #79c0ff; }
+
+  .main-grid {
+    display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 18px;
+    flex: 1; min-height: 0;
+  }
+
+  .q-col {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 18px 22px; display: flex; flex-direction: column; gap: 11px;
+    min-height: 0; overflow: hidden;
+  }
+  .q-prompt {
+    font-size: 21px; font-weight: 600; line-height: 1.34; color: #ffffff;
+    flex-shrink: 0;
+  }
+  .q-prompt.compact { font-size: 19.5px; line-height: 1.3; }
+  .constraints-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .c-lbl {
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 14.5px; font-weight: 800; color: var(--amber); letter-spacing: 0.4px;
+  }
+  .c-chip {
+    background: var(--amber-bg); border: 1px solid #8a691e; color: #f5d073;
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 15px; font-weight: 700; padding: 3px 10px; border-radius: 6px;
+  }
+
+  .code-box {
+    display: none; background: #070b12; border: 1.5px solid #2b4266;
+    border-left: 5px solid var(--blue); border-radius: 10px;
+    padding: 11px 16px; flex-shrink: 0;
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 16.5px; line-height: 1.38; color: #e6edf3;
+    white-space: pre; overflow: hidden;
+  }
+  .code-box.show { display: block; }
+  .code-blank {
+    background: #3d2c09; color: #ffd66b; border: 1px solid #d29922;
+    padding: 0 5px; border-radius: 4px; font-weight: 800;
+  }
+
+  .options-list {
+    display: flex; flex-direction: column; gap: 9px;
+    flex: 1; min-height: 0; justify-content: center;
+  }
+  .opt-card {
+    width: 100%; text-align: left;
+    background: var(--panel-deep); border: 1.5px solid #29384e; border-radius: 11px;
+    padding: 12px 16px; display: flex; align-items: center; gap: 14px;
+    color: #e6edf3; transition: border-color 0.14s, background 0.14s, opacity 0.18s;
+  }
+  .opt-card.dense { padding: 9px 14px; gap: 12px; }
+  .opt-card:hover:not(:disabled) { border-color: var(--blue); background: #111d30; }
+  .opt-card.selected {
+    background: var(--blue-bg); border: 2px solid var(--blue); color: #ffffff;
+  }
+  .opt-card.correct {
+    background: var(--green-bg); border: 2px solid var(--green-bright); color: #ffffff;
+  }
+  .opt-card.wrong-picked {
+    background: var(--red-bg); border: 2px solid var(--red); color: #ffd7d5;
+  }
+  .opt-card.eliminated {
+    opacity: 0.46; border-color: #3a2328; background: #0c0f16;
+  }
+  .opt-key {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #1a2436; border: 1px solid #384c6b; color: #a9c7ea;
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 19px; font-weight: 800;
+  }
+  .opt-card.selected .opt-key { background: var(--blue); border-color: #9cd0ff; color: #061120; }
+  .opt-card.correct .opt-key { background: var(--green-bright); border-color: #8df09b; color: #051c0d; }
+  .opt-card.wrong-picked .opt-key { background: var(--red); border-color: #ff9a95; color: #240606; }
+  .opt-text {
+    font-size: 18.5px; line-height: 1.3; font-weight: 500; flex: 1;
+  }
+  .opt-card.dense .opt-text { font-size: 17px; line-height: 1.25; }
+  .opt-badge {
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 13.5px; font-weight: 800; padding: 4px 10px; border-radius: 6px;
+    white-space: nowrap; flex-shrink: 0; display: none;
+  }
+  .opt-card.selected .opt-badge { display: inline-block; background: #1e3f6e; color: #9cd0ff; }
+  .opt-card.correct .opt-badge { display: inline-block; background: #1b5e2e; color: #8df09b; }
+  .opt-card.wrong-picked .opt-badge { display: inline-block; background: #6b1d20; color: #ffb3b0; }
+  .opt-card.eliminated .opt-badge { display: inline-block; background: #26181c; color: #d68582; }
+
+  .action-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 8px; border-top: 1px solid #1f2b3d; flex-shrink: 0;
+  }
+  .act-left { display: flex; align-items: center; gap: 12px; }
+  .select-hint { font-size: 16.5px; color: var(--muted); font-weight: 600; }
+  .act-right { display: flex; align-items: center; gap: 12px; }
+  .btn-sec {
+    background: #162030; border: 1.5px solid #32445e; color: #dce6f2;
+    border-radius: 10px; padding: 10px 20px; font-size: 18px; font-weight: 700;
+  }
+  .btn-sec:hover:not(:disabled) { border-color: var(--blue); color: #ffffff; }
+  .btn-sec:disabled { opacity: 0.4; cursor: default; }
+  .btn-check {
+    background: linear-gradient(135deg, #2f81f7, #1f6feb); border: 1.5px solid #79c0ff;
+    color: #ffffff; border-radius: 10px; padding: 10px 26px; font-size: 19px; font-weight: 800;
+  }
+  .btn-check:disabled { opacity: 0.4; cursor: default; }
+  .btn-next {
+    background: linear-gradient(135deg, #2ea043, #238636); border: 1.5px solid #56d364;
+    color: #ffffff; border-radius: 10px; padding: 10px 26px; font-size: 19px; font-weight: 800;
+    display: none;
+  }
+  .btn-next.show { display: inline-block; }
+
+  /* ============ RIGHT PANEL (COACH / RATIONALE) ============ */
+  .r-col {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+    min-height: 0; overflow: hidden;
+  }
+  .r-panel { display: none; flex-direction: column; gap: 12px; height: 100%; }
+  .r-panel.active { display: flex; }
+  .r-head {
+    font-size: 20px; font-weight: 800; color: var(--blue);
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 8px; border-bottom: 1px solid #1f2b3d;
+  }
+  .r-card {
+    background: var(--panel-deep); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 15px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .r-card.win { border-left: 5px solid var(--green-bright); background: #0c1d15; }
+  .r-card.elim { border-left: 5px solid var(--red); background: #191015; flex: 1; min-height: 0; }
+  .r-card.info { border-left: 5px solid var(--blue); }
+  .r-card.purple { border-left: 5px solid var(--purple); }
+  .r-lbl {
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 15px; font-weight: 800; letter-spacing: 0.4px;
+  }
+  .r-lbl.green { color: var(--green-bright); }
+  .r-lbl.red { color: #ff8c86; }
+  .r-lbl.blue { color: #79c0ff; }
+  .r-lbl.purple { color: #d2a8ff; }
+  .r-body { font-size: 17.5px; line-height: 1.38; color: #e8f0fa; }
+  .elim-list { display: flex; flex-direction: column; gap: 8px; }
+  .elim-item { font-size: 16.5px; line-height: 1.32; color: #e2d8dc; }
+  .elim-item strong {
+    color: #ff948f; font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+  }
+  .verdict-banner {
+    padding: 12px 16px; border-radius: 10px; font-size: 20px; font-weight: 800;
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .verdict-banner.pass { background: var(--green-bg); border: 1.5px solid var(--green-bright); color: var(--green-bright); }
+  .verdict-banner.miss { background: var(--red-bg); border: 1.5px solid var(--red); color: #ff9c97; }
+  .coach-steps { display: flex; flex-direction: column; gap: 9px; font-size: 17.5px; color: #dce6f2; line-height: 1.35; }
+  .coach-step { display: flex; gap: 10px; align-items: flex-start; }
+  .coach-num {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--blue-bg);
+    color: #79c0ff; font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: auto; }
+  .mkpi {
+    background: var(--panel-deep); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; text-align: center;
+  }
+  .mkpi .mv { font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace; font-size: 22px; font-weight: 800; color: var(--green-bright); }
+  .mkpi .ml { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .learn-foot {
+    margin-top: auto; background: #0d1626; border: 1px solid #263956; border-radius: 9px;
+    padding: 10px 14px; font-size: 15.5px; color: #a7c6ea;
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+  }
+
+  /* ============ NAVIGATOR MODAL ============ */
+  #nav-modal {
+    display: none; position: fixed; inset: 0; background: rgba(5, 9, 16, 0.84);
+    z-index: 50; justify-content: center; align-items: center; padding: 40px;
+  }
+  #nav-modal.open { display: flex; }
+  .nav-box {
+    background: var(--panel); border: 1.5px solid var(--blue); border-radius: 16px;
+    padding: 26px 30px; width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 18px;
+  }
+  .nav-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; }
+  .nav-cell {
+    background: var(--panel-deep); border: 1.5px solid var(--border); color: #dce6f2;
+    border-radius: 8px; padding: 12px 6px; font-weight: 800; font-size: 17px;
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+  }
+  .nav-cell.done-ok { background: var(--green-bg); border-color: var(--green); color: var(--green-bright); }
+  .nav-cell.done-bad { background: var(--red-bg); border-color: var(--red); color: #ff9c97; }
+  .nav-cell.curr { border-color: var(--blue); box-shadow: 0 0 0 2px #58a6ff; }
+  .nav-cell.flagged { border-color: var(--amber); }
+
+  /* ============ FINAL SCORE REPORT SCREEN ============ */
+  #screen-report {
+    padding: 26px 40px 28px; gap: 18px;
+    background: radial-gradient(circle at 80% 15%, #112922 0%, #0b1018 55%);
+  }
+  .rep-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 14px; border-bottom: 1.5px solid #223247;
+  }
+  .rep-title { font-size: 36px; font-weight: 800; color: #ffffff; }
+  .rep-title span { color: var(--green-bright); }
+  .rep-sub { font-size: 19px; color: var(--muted); margin-top: 4px; }
+  .pass-badge {
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 26px; font-weight: 900; padding: 12px 28px; border-radius: 12px;
+    background: var(--green-bg); border: 2px solid var(--green-bright); color: var(--green-bright);
+    box-shadow: 0 0 28px rgba(63, 185, 80, 0.28);
+  }
+  .pass-badge.fail {
+    background: var(--red-bg); border-color: var(--red); color: #ff948f; box-shadow: none;
+  }
+  .rep-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .rep-kpi {
+    background: var(--panel); border: 1.5px solid #263850; border-radius: 14px;
+    padding: 18px 22px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .rep-kpi.hl { border-color: var(--green); background: #0e1e19; }
+  .rep-kpi .rv {
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 36px; font-weight: 900; color: var(--green-bright);
+  }
+  .rep-kpi .rl { font-size: 17px; color: var(--muted); font-weight: 600; }
+  .rep-body { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 20px; flex: 1; min-height: 0; }
+  .rep-card {
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 22px 26px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .rep-card h2 { font-size: 23px; font-weight: 800; color: var(--blue); }
+  .dom-rows { display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+  .dom-row {
+    background: var(--panel-deep); border: 1px solid #223045; border-radius: 10px;
+    padding: 13px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .dom-top { display: flex; justify-content: space-between; align-items: center; }
+  .dom-name { font-size: 18.5px; font-weight: 700; color: #f0f6fc; }
+  .dom-score {
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 18px; font-weight: 800; color: var(--green-bright);
+  }
+  .dom-track { width: 100%; height: 12px; background: #192436; border-radius: 999px; overflow: hidden; }
+  .dom-fill { height: 100%; background: linear-gradient(90deg, #58a6ff, #3fb950); border-radius: 999px; }
+  .habit-list { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: center; }
+  .habit-item {
+    background: var(--panel-deep); border: 1px solid #233349; border-left: 4px solid var(--green);
+    border-radius: 10px; padding: 12px 15px; font-size: 17.5px; line-height: 1.35; color: #e2ecf8;
+  }
+  .habit-item strong { color: #79c0ff; }
+  .rep-footer { display: flex; justify-content: space-between; align-items: center; }
+  .rep-foot-note {
+    font-family: "JetBrains Mono", "Ubuntu Sans Mono", monospace;
+    font-size: 17px; color: var(--green-bright); font-weight: 700;
+  }
+  .rep-btns { display: flex; gap: 14px; }
+
+  /* Responsive compact density for 135% DPI (1422x800 CSS viewport -> 1920x1080 physical) & laptops */
+  @media (max-height: 860px), (max-width: 1520px) {
+    #screen-start { padding: 20px 36px; }
+    .start-card { padding: 26px 34px; gap: 16px; }
+    .brand-pill, .exam-tag { font-size: 14px; padding: 6px 14px; }
+    .start-title { font-size: 34px; }
+    .start-sub { font-size: 16px; }
+    .start-kpis { gap: 12px; }
+    .start-kpi { padding: 12px 16px; }
+    .start-kpi .kv { font-size: 24px; }
+    .start-kpi .kl { font-size: 13.5px; }
+    .blueprint-grid { gap: 10px; }
+    .bp-tile { padding: 11px 13px; gap: 4px; }
+    .bp-tile .bd, .bp-tile .bw { font-size: 13.5px; }
+    .bp-tile .bn { font-size: 13.5px; }
+    .start-note { font-size: 14.5px; }
+    .btn-primary { font-size: 17px; padding: 12px 26px; }
+
+    #screen-exam { padding: 10px 18px 11px; gap: 7px; }
+    .topbar { padding-bottom: 7px; gap: 8px; }
+    .tb-brand { font-size: 16.5px; }
+    .pill { font-size: 13px; padding: 4px 9px; }
+    .timer-box { font-size: 14.5px; padding: 4px 11px; }
+    .tb-btn { font-size: 13px; padding: 4px 11px; }
+    .progress-wrap { height: 5px; }
+    .case-banner { padding: 6px 12px; font-size: 13px; line-height: 1.26; }
+    .main-grid { gap: 13px; }
+    .q-col { padding: 12px 16px; gap: 8px; }
+    .q-prompt { font-size: 16.5px; line-height: 1.3; }
+    .q-prompt.compact { font-size: 15.2px; line-height: 1.25; }
+    .c-lbl { font-size: 12px; }
+    .c-chip { font-size: 12.2px; padding: 2px 8px; }
+    .code-box { padding: 8px 12px; font-size: 13.2px; line-height: 1.32; }
+    .options-list { gap: 7px; }
+    .opt-card { padding: 9px 12px; gap: 11px; border-radius: 9px; }
+    .opt-card.dense { padding: 6.5px 11px; gap: 10px; }
+    .opt-key { width: 28px; height: 28px; font-size: 15px; border-radius: 6px; }
+    .opt-text { font-size: 14.8px; line-height: 1.25; }
+    .opt-card.dense .opt-text { font-size: 13.4px; line-height: 1.22; }
+    .opt-badge { font-size: 11px; padding: 3px 7px; }
+    .action-bar { padding-top: 6px; }
+    .select-hint { font-size: 13.5px; }
+    .btn-sec, .btn-check, .btn-next { font-size: 14.5px; padding: 7px 18px; border-radius: 8px; }
+
+    .r-col { padding: 12px 15px; gap: 9px; }
+    .r-panel { gap: 9px; }
+    .r-head { font-size: 16px; padding-bottom: 6px; }
+    .r-card { padding: 9px 12px; gap: 5px; }
+    .r-lbl { font-size: 12px; }
+    .r-body { font-size: 13.8px; line-height: 1.32; }
+    .elim-list { gap: 5px; }
+    .elim-item { font-size: 13px; line-height: 1.27; }
+    .verdict-banner { padding: 8px 12px; font-size: 15.5px; }
+    .coach-steps { gap: 7px; font-size: 13.8px; }
+    .coach-num { width: 22px; height: 22px; font-size: 12.5px; }
+    .mkpi { padding: 7px 9px; }
+    .mkpi .mv { font-size: 17px; }
+    .mkpi .ml { font-size: 11.5px; }
+    .learn-foot { padding: 7px 10px; font-size: 12.2px; }
+
+    #screen-report { padding: 16px 26px 18px; gap: 12px; }
+    .rep-header { padding-bottom: 10px; }
+    .rep-title { font-size: 27px; }
+    .rep-sub { font-size: 14.5px; }
+    .pass-badge { font-size: 20px; padding: 9px 20px; }
+    .rep-kpis { gap: 12px; }
+    .rep-kpi { padding: 12px 16px; }
+    .rep-kpi .rv { font-size: 27px; }
+    .rep-kpi .rl { font-size: 13.5px; }
+    .rep-body { gap: 14px; }
+    .rep-card { padding: 15px 18px; gap: 10px; }
+    .rep-card h2 { font-size: 18px; }
+    .dom-rows { gap: 9px; }
+    .dom-row { padding: 9px 12px; gap: 6px; }
+    .dom-name { font-size: 14.5px; }
+    .dom-score { font-size: 14px; }
+    .dom-track { height: 9px; }
+    .habit-list { gap: 8px; }
+    .habit-item { padding: 8px 11px; font-size: 13.4px; line-height: 1.28; }
+    .rep-foot-note { font-size: 13.5px; }
+  }
+
+  /* High-DPI 2.025x viewport (949x533 CSS -> 1920x1080 physical; 1 CSS px = 2.025 physical px!) */
+  @media (max-height: 620px), (max-width: 1050px) {
+    #screen-start { padding: 12px 18px; }
+    .start-card { padding: 18px 24px; gap: 11px; border-radius: 10px; }
+    .brand-pill, .exam-tag { font-size: 10.5px; padding: 3.5px 10px; }
+    .start-title { font-size: 24px; line-height: 1.15; }
+    .start-sub { font-size: 11.8px; line-height: 1.35; }
+    .start-kpis { gap: 9px; }
+    .start-kpi { padding: 8px 11px; border-radius: 7px; }
+    .start-kpi .kv { font-size: 18px; }
+    .start-kpi .kl { font-size: 9.8px; margin-top: 2px; }
+    .blueprint-grid { gap: 8px; }
+    .bp-tile { padding: 8px 10px; gap: 3px; border-radius: 7px; }
+    .bp-tile .bd, .bp-tile .bw { font-size: 10px; }
+    .bp-tile .bn { font-size: 10px; line-height: 1.24; }
+    .start-actions { margin-top: 2px; }
+    .start-note { font-size: 10.5px; }
+    .btn-primary { font-size: 12.5px; padding: 9px 20px; border-radius: 7px; }
+
+    #screen-exam { padding: 6px 10px 7px; gap: 4.5px; }
+    .topbar { padding-bottom: 4px; gap: 6px; border-bottom-width: 1px; }
+    .tb-left { gap: 5px; }
+    .tb-brand { font-size: 12px; }
+    .pill { font-size: 9px; padding: 2.5px 6.5px; border-radius: 5px; }
+    .tb-right { gap: 5px; }
+    .timer-box { font-size: 10px; padding: 2.5px 7px; border-radius: 5px; }
+    .tb-btn { font-size: 9px; padding: 2.5px 7px; border-radius: 5px; }
+    .progress-wrap { height: 3.5px; }
+    .case-banner { padding: 4px 8px; font-size: 9px; line-height: 1.24; border-radius: 6px; border-left-width: 4px; }
+    .main-grid { grid-template-columns: 1.22fr 0.78fr; gap: 8px; }
+
+    .q-col { padding: 8px 10px; gap: 5px; border-radius: 8px; border-width: 1px; }
+    .q-prompt { font-size: 11.6px; line-height: 1.26; }
+    .q-prompt.compact { font-size: 10.5px; line-height: 1.22; }
+    .constraints-row { gap: 4px; }
+    .c-lbl { font-size: 8.4px; }
+    .c-chip { font-size: 8.8px; padding: 1.5px 6px; border-radius: 4px; }
+    .code-box { padding: 5.5px 8px; font-size: 9.2px; line-height: 1.26; border-radius: 6px; border-left-width: 3px; }
+    .options-list { gap: 5px; justify-content: flex-start; }
+    .opt-card { padding: 6px 8.5px; gap: 7.5px; border-radius: 6px; border-width: 1px; }
+    .opt-card.dense { padding: 4.5px 7.5px; gap: 6.5px; }
+    .opt-key { width: 20px; height: 20px; font-size: 10.5px; border-radius: 4px; }
+    .opt-text { font-size: 10.4px; line-height: 1.24; }
+    .opt-card.dense .opt-text { font-size: 9.4px; line-height: 1.2; }
+    .opt-badge { font-size: 7.8px; padding: 1.5px 5px; border-radius: 4px; }
+    .action-bar { padding-top: 4px; margin-top: auto; }
+    .act-left, .act-right { gap: 6px; }
+    .select-hint { font-size: 9.2px; }
+    .btn-sec, .btn-check, .btn-next { font-size: 10.2px; padding: 4.5px 12px; border-radius: 6px; border-width: 1px; }
+
+    .r-col { padding: 8px 9.5px; gap: 6px; border-radius: 8px; border-width: 1px; }
+    .r-panel { gap: 6px; }
+    .r-head { font-size: 11.5px; padding-bottom: 4px; }
+    .r-card { padding: 6.5px 8.5px; gap: 3.5px; border-radius: 6px; }
+    .r-card.win, .r-card.elim, .r-card.info, .r-card.purple { border-left-width: 3px; }
+    .r-lbl { font-size: 8.5px; }
+    .r-body { font-size: 9.8px; line-height: 1.28; }
+    .elim-list { gap: 4.5px; }
+    .elim-item { font-size: 9.2px; line-height: 1.24; }
+    .verdict-banner { padding: 5.5px 9px; font-size: 10.8px; border-radius: 6px; border-width: 1px; }
+    .coach-steps { gap: 5.5px; font-size: 9.8px; line-height: 1.28; }
+    .coach-step { gap: 6px; }
+    .coach-num { width: 16px; height: 16px; font-size: 8.8px; border-radius: 4px; }
+    .mini-kpis { gap: 6px; }
+    .mkpi { padding: 6px 7px; border-radius: 6px; }
+    .mkpi .mv { font-size: 13px; }
+    .mkpi .ml { font-size: 8.4px; }
+    .learn-foot { padding: 5.5px 8px; font-size: 8.6px; border-radius: 5px; }
+
+    #screen-report { padding: 11px 16px 12px; gap: 8px; }
+    .rep-header { padding-bottom: 7px; border-bottom-width: 1px; }
+    .rep-title { font-size: 20px; }
+    .rep-sub { font-size: 10.5px; margin-top: 2px; }
+    .pass-badge { font-size: 14.5px; padding: 6px 15px; border-radius: 8px; border-width: 1.5px; }
+    .rep-kpis { gap: 8px; }
+    .rep-kpi { padding: 8px 12px; border-radius: 8px; border-width: 1px; }
+    .rep-kpi .rv { font-size: 20px; }
+    .rep-kpi .rl { font-size: 9.6px; }
+    .rep-body { gap: 10px; }
+    .rep-card { padding: 10px 13px; gap: 7px; border-radius: 8px; border-width: 1px; }
+    .rep-card h2 { font-size: 13.5px; }
+    .dom-rows { gap: 7px; }
+    .dom-row { padding: 7px 10px; gap: 4.5px; border-radius: 6px; }
+    .dom-name { font-size: 10.5px; }
+    .dom-score { font-size: 10.2px; }
+    .dom-track { height: 7px; }
+    .habit-list { gap: 6px; }
+    .habit-item { padding: 6px 9px; font-size: 9.5px; line-height: 1.25; border-radius: 6px; border-left-width: 3px; }
+    .rep-foot-note { font-size: 10px; }
+    .rep-btns { gap: 8px; }
+    #btn-retake { padding: 5.5px 13px !important; font-size: 10.2px !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 0: TITLE / LAUNCH -->
+<section id="screen-start" class="screen active">
+  <div class="start-card">
+    <div class="brand-row">
+      <div class="brand-pill">SUPERPOSITION · EXAM AI-103 SIMULATOR</div>
+      <div class="exam-tag">BLUEPRINT EFFECTIVE APRIL 16, 2026</div>
+    </div>
+    <div class="start-title">Full Exam AI-103 Simulation #1:<br><span>Core Architecture, Agents &amp; Multimodal Foundations</span></div>
+    <div class="start-sub">50 original, exam-calibrated questions covering Microsoft Foundry architecture, Case Study NorthStar GridWorks, Python SDK v2 &amp; Responses API code completions, multi-agent governance, multimodal safety, speech, and Foundry IQ extraction.</div>
+    <div class="start-kpis">
+      <div class="start-kpi"><div class="kv">50 Qs</div><div class="kl">Exact Official Domain Weights</div></div>
+      <div class="start-kpi"><div class="kv">100 Min</div><div class="kl">Pearson VUE Exam Timer</div></div>
+      <div class="start-kpi"><div class="kv">&gt;= 700</div><div class="kl">Scaled Passing Threshold / 1000</div></div>
+      <div class="start-kpi"><div class="kv">5 Modes</div><div class="kl">Case Study · Code · Multi · Order</div></div>
+    </div>
+    <div class="blueprint-grid">
+      <div class="bp-tile"><div class="bd">DOMAIN 1</div><div class="bn">Plan &amp; Manage Azure AI</div><div class="bw">14 Qs · 25–30%</div></div>
+      <div class="bp-tile"><div class="bd">DOMAIN 2</div><div class="bn">Generative AI &amp; Agents</div><div class="bw">16 Qs · 30–35%</div></div>
+      <div class="bp-tile"><div class="bd">DOMAIN 3</div><div class="bn">Vision &amp; Multimodal</div><div class="bw">7 Qs · 10–15%</div></div>
+      <div class="bp-tile"><div class="bd">DOMAIN 4</div><div class="bn">NLP &amp; Speech Agents</div><div class="bw">6 Qs · 10–15%</div></div>
+      <div class="bp-tile"><div class="bd">DOMAIN 5</div><div class="bn">Information Extraction</div><div class="bw">7 Qs · 10–15%</div></div>
+    </div>
+    <div class="start-actions">
+      <div class="start-note">Self-Test Mode: Pause, pick your answer, click Check Answer to inspect why it wins and why every distractor fails.</div>
+      <button id="btn-start" class="btn-primary" type="button">Start Exam Simulation #1 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 1: ACTIVE EXAM QUESTION -->
+<section id="screen-exam" class="screen">
+  <header class="topbar">
+    <div class="tb-left">
+      <span class="tb-brand">Exam AI-103 Simulation #1</span>
+      <span id="pill-q" class="pill pill-q">Q01 / 50</span>
+      <span id="pill-dom" class="pill pill-dom">D1 · Plan &amp; Manage</span>
+      <span id="pill-obj" class="pill pill-obj">Obj D1.5</span>
+      <span id="pill-type" class="pill pill-type">CASE STUDY</span>
+    </div>
+    <div class="tb-right">
+      <div id="timer-display" class="timer-box">100:00</div>
+      <button id="btn-flag" class="tb-btn" type="button">Flag</button>
+      <button id="btn-nav" class="tb-btn" type="button">Navigator (50)</button>
+    </div>
+  </header>
+
+  <div class="progress-wrap"><div id="progress-fill" class="progress-fill" style="width:2%"></div></div>
+
+  <div id="case-banner" class="case-banner"></div>
+
+  <main class="main-grid">
+    <section class="q-col">
+      <div id="q-prompt" class="q-prompt"></div>
+      <div class="constraints-row">
+        <span class="c-lbl">KEY CONSTRAINTS:</span>
+        <div id="constraints-chips" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
+      <pre id="code-box" class="code-box"></pre>
+      <div id="options-list" class="options-list"></div>
+      <div class="action-bar">
+        <div class="act-left">
+          <button id="btn-prev" class="btn-sec" type="button">← Prev</button>
+          <span id="select-hint" class="select-hint">Select 1 answer</span>
+        </div>
+        <div class="act-right">
+          <button id="btn-check" class="btn-check" type="button" disabled>Check Answer</button>
+          <button id="btn-next" class="btn-next" type="button">Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="r-col">
+      <!-- PRE-CHECK PANEL -->
+      <div id="panel-coach" class="r-panel active">
+        <div class="r-head">
+          <span>Exam Dissection Coach</span>
+          <span id="coach-weight" style="font-size:15px;color:#8cc4ff;font-family:monospace;">25–30% Weight</span>
+        </div>
+        <div class="r-card info">
+          <div class="r-lbl blue">BLUEPRINT OBJECTIVE</div>
+          <div id="coach-topic" class="r-body"></div>
+        </div>
+        <div class="r-card purple">
+          <div class="r-lbl purple">3-STEP DISSECTION METHOD</div>
+          <div class="coach-steps">
+            <div class="coach-step"><span class="coach-num">1</span><span>Lock onto the amber <strong>constraint keywords</strong> before scanning choices.</span></div>
+            <div class="coach-step"><span class="coach-num">2</span><span>Match the exact Azure AI service, deployment SKU, or Python SDK symbol.</span></div>
+            <div class="coach-step"><span class="coach-num">3</span><span>Eliminate distractors that violate residency, least privilege, or latency SLAs.</span></div>
+          </div>
+        </div>
+        <div class="r-card">
+          <div class="r-lbl green">FORMAT TIP</div>
+          <div id="coach-tip" class="r-body"></div>
+        </div>
+        <div class="mini-kpis">
+          <div class="mkpi"><div id="kpi-answered" class="mv">0 / 50</div><div class="ml">Checked</div></div>
+          <div class="mkpi"><div id="kpi-correct" class="mv">0</div><div class="ml">Correct</div></div>
+          <div class="mkpi"><div id="kpi-pct" class="mv">—</div><div class="ml">Live Score</div></div>
+        </div>
+      </div>
+
+      <!-- POST-CHECK RATIONALE PANEL -->
+      <div id="panel-rationale" class="r-panel">
+        <div id="verdict-banner" class="verdict-banner pass">
+          <span id="verdict-text">✓ CORRECT · Answer: A</span>
+          <span id="verdict-obj">D1.5</span>
+        </div>
+        <div class="r-card win">
+          <div class="r-lbl green">WHY IT WINS</div>
+          <div id="rat-win" class="r-body"></div>
+        </div>
+        <div class="r-card elim">
+          <div class="r-lbl red">WHY DISTRACTORS FAIL</div>
+          <div id="rat-elim" class="elim-list"></div>
+        </div>
+        <div id="rat-topic" class="learn-foot"></div>
+      </div>
+    </aside>
+  </main>
+</section>
+
+<!-- SCREEN 2: FINAL SCORE REPORT -->
+<section id="screen-report" class="screen">
+  <header class="rep-header">
+    <div>
+      <div class="rep-title">Exam AI-103 Simulation #1 — <span>Final Mastery Report</span></div>
+      <div class="rep-sub">Microsoft Certified: Azure AI Apps and Agents Developer Associate · All 5 Official Blueprint Domains Verified</div>
+    </div>
+    <div id="rep-pass-badge" class="pass-badge">PASS · 1000 / 1000</div>
+  </header>
+
+  <div class="rep-kpis">
+    <div class="rep-kpi hl"><div id="rep-raw" class="rv">50 / 50</div><div class="rl">Raw Questions Correct</div></div>
+    <div class="rep-kpi hl"><div id="rep-pct" class="rv">100%</div><div class="rl">Overall Exam Accuracy</div></div>
+    <div class="rep-kpi hl"><div id="rep-scaled" class="rv">1000 / 1000</div><div class="rl">Scaled Score (Pass &gt;= 700)</div></div>
+    <div class="rep-kpi"><div id="rep-domains" class="rv">5 / 5</div><div class="rl">Blueprint Domains Mastered</div></div>
+  </div>
+
+  <div class="rep-body">
+    <div class="rep-card">
+      <h2>Official 5-Domain Score Breakdown</h2>
+      <div id="rep-dom-rows" class="dom-rows"></div>
+    </div>
+    <div class="rep-card">
+      <h2>5 High-Yield Exam AI-103 Habits Confirmed</h2>
+      <div class="habit-list">
+        <div class="habit-item"><strong>1. Security &amp; Residency First:</strong> DefaultAzureCredential + disableLocalAuth=true + Private Endpoints; Data Zone PTU + Spillover for steady SLA load vs Data Zone Standard for bursty EU traffic.</div>
+        <div class="habit-item"><strong>2. Foundry SDK v2 &amp; Agent Boundaries:</strong> AIProjectClient.get_openai_client(), responses.parse(..., text_format=...), Prompt vs Hosted Agents, MCP (tools) vs A2A (remote agents), HITL per-tool approvals.</div>
+        <div class="habit-item"><strong>3. Multimodal Precision &amp; Visual XPIA:</strong> gpt-image-1.5 alpha=0 masks, Content Understanding generate/classify (never extract) on video, and Content Safety + OCR + Prompt Shields Document Attack defense.</div>
+        <div class="habit-item"><strong>4. Deterministic NLP &amp; Full-Duplex Voice:</strong> Azure AI Language recognize_pii_entities before LLMs, Translator glossaries for bulk docs, Voice Live API barge-in + Custom Speech, Live Interpreter v2 mid-call switching.</div>
+        <div class="habit-item"><strong>5. Foundry IQ &amp; Extraction Grounding:</strong> OcrSkill -&gt; MergeSkill -&gt; SplitSkill -&gt; indexProjections (keyword chunk_id), VECTOR_SEMANTIC_HYBRID, PRE_FILTER, and Content Understanding estimateFieldSourceAndConfidence=True.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rep-footer">
+    <div class="rep-foot-note">NEXT UP: Simulation #2 (Production Multi-Agent, Security, RAG &amp; Edge Cases — 50 Harder Questions)</div>
+    <div class="rep-btns">
+      <button id="btn-review-any" class="btn-sec" type="button">Review Any Question (Q01–Q50)</button>
+      <button id="btn-retake" class="btn-primary" type="button" style="padding:11px 24px;font-size:18px;">Retake Timed Exam</button>
+    </div>
+  </footer>
+</section>
+
+<!-- NAVIGATOR MODAL -->
+<div id="nav-modal">
+  <div class="nav-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="font-size:24px;color:#58a6ff;">Question Navigator (Q01–Q50)</h2>
+      <button id="btn-nav-close" class="tb-btn" type="button">Close</button>
+    </div>
+    <div id="nav-grid" class="nav-grid"></div>
+  </div>
+</div>
+
+<script id="exam-data" type="application/json">{"exam": "Microsoft Exam AI-103: Developing AI Apps and Agents on Azure", "simulation": "Simulation #1: Core Architecture, Agents & Multimodal Foundations", "version": "2026-04-16", "passing_score": 700, "max_score": 1000, "time_limit_minutes": 100, "total_questions": 50, "domain_weights": [{"domain": "D1", "name": "Plan & Manage an Azure AI Solution", "weight": "25–30%", "count": 14}, {"domain": "D2", "name": "Implement Generative AI & Agent Solutions", "weight": "30–35%", "count": 16}, {"domain": "D3", "name": "Implement Computer Vision & Multimodal Solutions", "weight": "10–15%", "count": 7}, {"domain": "D4", "name": "Implement Natural Language Processing & Speech Solutions", "weight": "10–15%", "count": 6}, {"domain": "D5", "name": "Implement Information Extraction Solutions", "weight": "10–15%", "count": 7}], "questions": [{"id": "Q01", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.5", "type": "case_study", "case_study_brief": "CASE STUDY — NorthStar GridWorks: Regional electric utility deploying Substation Copilot & Outage Dispatch Agents on Microsoft Foundry. Requirements: (1) Separate Dev/Prod isolation without shared secrets; (2) Zero API keys, Entra ID least privilege, Private Endpoints; (3) 82% steady 24/7 EU triage load with strict p99 latency SLA plus storm spikes; (4) Defense against indirect prompt injections inside vendor PDFs; (5) Auditable human approval before automated breaker commands.", "prompt": "NorthStar GridWorks needs separate Development and Production workspaces for its Substation Copilot while sharing one centralized governance boundary and connecting each environment cleanly to its own Key Vault, Storage, and Foundry IQ search service without embedding credentials in code. Which Microsoft Foundry architecture should you provision?", "code_snippet": null, "constraint_keywords": ["separate Development and Production", "centralized governance boundary", "without embedding credentials"], "options": [{"key": "A", "text": "Provision dedicated Microsoft Foundry projects for Dev and Prod under a governed Foundry resource, using project-scoped connections with Entra ID auth to each environment's Storage, Key Vault, and Foundry IQ."}, {"key": "B", "text": "Deploy a single shared Foundry project for both Dev and Prod and store separate API keys in a shared .env file committed to the repository."}, {"key": "C", "text": "Create an Azure Automation Account per environment and call raw REST model endpoints with SAS tokens embedded in application config."}, {"key": "D", "text": "Host both Dev and Prod workloads inside one Azure Function App pointing to one global Foundry project connection without RBAC scoping."}], "correct_answers": ["A"], "why_correct": "Microsoft Foundry separates environment workspaces using distinct Foundry projects with project-scoped connections to Azure Storage, Key Vault, Application Insights, and Foundry IQ, enabling clean Dev/Prod isolation and keyless resource discovery under centralized governance.", "distractor_eliminations": {"B": "Sharing one project blurs Dev/Prod RBAC and committing API keys in .env violates zero-secret security requirements.", "C": "Azure Automation Accounts with embedded SAS tokens bypass Foundry project governance, connections, and Entra ID security.", "D": "A single shared project connection without RBAC scoping fails environment isolation and least-privilege separation."}, "learn_topic": "Microsoft Foundry resource hierarchy and project connections (D1.5)"}, {"id": "Q02", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.12", "type": "case_study", "case_study_brief": "CASE STUDY — NorthStar GridWorks: Regional electric utility deploying Substation Copilot & Outage Dispatch Agents on Microsoft Foundry. Requirements: (1) Separate Dev/Prod isolation without shared secrets; (2) Zero API keys, Entra ID least privilege, Private Endpoints; (3) 82% steady 24/7 EU triage load with strict p99 latency SLA plus storm spikes; (4) Defense against indirect prompt injections inside vendor PDFs; (5) Auditable human approval before automated breaker commands.", "prompt": "NorthStar's security team requires zero API keys in production, strict least privilege for the Substation Copilot web app hosted on Azure App Service, and private-only network traffic to Microsoft Foundry. Which configuration satisfies every requirement?", "code_snippet": null, "constraint_keywords": ["zero API keys", "strict least privilege", "private-only network traffic"], "options": [{"key": "A", "text": "Assign the Owner role to the App Service Managed Identity and keep public network access enabled with IP allowlists."}, {"key": "B", "text": "Enable Managed Identity with Azure AI User / Cognitive Services OpenAI User RBAC, set disableLocalAuth to true on the Foundry resource, and route traffic over Private Endpoints with Private DNS."}, {"key": "C", "text": "Rotate Foundry API keys every 24 hours in Azure Key Vault and authenticate using AzureKeyCredential over the public endpoint."}, {"key": "D", "text": "Disable Entra ID authentication, attach a Service Endpoint to the subnet, and grant Contributor at the subscription scope."}], "correct_answers": ["B"], "why_correct": "Managed Identity paired with least-privilege RBAC (Azure AI User / Cognitive Services OpenAI User), disableLocalAuth=true (blocking all API keys), and Private Endpoints with Private DNS enforces keyless auth, least privilege, and full network isolation.", "distractor_eliminations": {"A": "Owner violates least privilege and public network access with IP allowlists is still public-internet ingress, not private-only.", "C": "API keys with AzureKeyCredential violate the zero-API-key requirement even when rotated in Key Vault.", "D": "Disabling Entra ID and granting subscription Contributor violates both keyless authentication and least privilege."}, "learn_topic": "Configure keyless Entra ID RBAC, disableLocalAuth, and Private Endpoints (D1.12)"}, {"id": "Q03", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.6", "type": "case_study", "case_study_brief": "CASE STUDY — NorthStar GridWorks: Regional electric utility deploying Substation Copilot & Outage Dispatch Agents on Microsoft Foundry. Requirements: (1) Separate Dev/Prod isolation without shared secrets; (2) Zero API keys, Entra ID least privilege, Private Endpoints; (3) 82% steady 24/7 EU triage load with strict p99 latency SLA plus storm spikes; (4) Defense against indirect prompt injections inside vendor PDFs; (5) Auditable human approval before automated breaker commands.", "prompt": "NorthStar's substation triage agent runs at 82% steady 24/7 utilization with a strict p99 latency SLA, must keep all prompt processing inside the European Union, and experiences occasional 3x traffic surges during severe winter storms. Which model deployment strategy should you choose?", "code_snippet": null, "constraint_keywords": ["82% steady 24/7 utilization", "strict p99 latency SLA", "inside the European Union", "3x traffic surges"], "options": [{"key": "A", "text": "Global Standard pay-as-you-go deployment with client-side retry loops."}, {"key": "B", "text": "Data Zone Provisioned Throughput Units (EU PTU) for baseline steady traffic with Spillover configured to a Data Zone Standard (EU) deployment for storm surges."}, {"key": "C", "text": "Regional Standard deployment with manual quota increase requests filed whenever a storm begins."}, {"key": "D", "text": "Provision 3x peak capacity on Global PTUs year-round so storm spikes never overflow."}], "correct_answers": ["B"], "why_correct": "Steady utilization above 70-80% with a strict p99 latency SLA is the exact profile for Provisioned Throughput Units (PTU), Data Zone (EU) guarantees EU processing residency, and Spillover to Data Zone Standard absorbs rare 3x storm spikes without paying 24/7 for idle peak PTUs.", "distractor_eliminations": {"A": "Global Standard may process traffic outside the EU and offers no reserved latency SLA.", "C": "Regional Standard has no guaranteed p99 latency reservation and manual quota tickets cannot react in real time to storms.", "D": "Global PTUs violate EU data residency and provisioning 3x peak year-round wastes two-thirds of hourly PTU spend."}, "learn_topic": "Choose deployment types: PTU, Data Zone Standard, Global Standard, and Spillover (D1.6)"}, {"id": "Q04", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.13", "type": "case_study", "case_study_brief": "CASE STUDY — NorthStar GridWorks: Regional electric utility deploying Substation Copilot & Outage Dispatch Agents on Microsoft Foundry. Requirements: (1) Separate Dev/Prod isolation without shared secrets; (2) Zero API keys, Entra ID least privilege, Private Endpoints; (3) 82% steady 24/7 EU triage load with strict p99 latency SLA plus storm spikes; (4) Defense against indirect prompt injections inside vendor PDFs; (5) Auditable human approval before automated breaker commands.", "prompt": "During a red-team drill, an external vendor maintenance PDF contains hidden white-on-white instructions telling NorthStar's RAG copilot to ignore safety interlocks and exfiltrate substation topology. Direct user jailbreaks are already blocked. Which Foundry Guardrails control directly mitigates this attack?", "code_snippet": null, "constraint_keywords": ["vendor maintenance PDF", "hidden white-on-white instructions", "RAG copilot"], "options": [{"key": "A", "text": "Increase the Violence and Hate severity thresholds on output content filters from Medium to Low."}, {"key": "B", "text": "Enable Prompt Shields for Document attacks (indirect prompt injection / XPIA) on the Foundry guardrail policy alongside Groundedness Detection."}, {"key": "C", "text": "Enable Prompt Shields for User Prompt attacks only, because all model inputs pass through the user turn."}, {"key": "D", "text": "Lower model temperature to 0.0 and shorten max_output_tokens to 256."}], "correct_answers": ["B"], "why_correct": "Malicious instructions embedded inside retrieved third-party PDFs are indirect prompt injections (XPIA). Prompt Shields for Document attacks specifically inspects grounding documents for hijacking instructions, while Groundedness Detection flags ungrounded claims.", "distractor_eliminations": {"A": "Harm category filters (Hate/Violence) do not detect benign-worded command hijacking or data exfiltration instructions.", "C": "User Prompt shields only protect against direct user jailbreaks; retrieved document payloads require Document attack shields.", "D": "Temperature 0.0 makes sampling deterministic but does not prevent a model from obeying injected instructions."}, "learn_topic": "Responsible AI guardrails and Prompt Shields for Document attacks (D1.13)"}, {"id": "Q05", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.16", "type": "case_study", "case_study_brief": "CASE STUDY — NorthStar GridWorks: Regional electric utility deploying Substation Copilot & Outage Dispatch Agents on Microsoft Foundry. Requirements: (1) Separate Dev/Prod isolation without shared secrets; (2) Zero API keys, Entra ID least privilege, Private Endpoints; (3) 82% steady 24/7 EU triage load with strict p99 latency SLA plus storm spikes; (4) Defense against indirect prompt injections inside vendor PDFs; (5) Auditable human approval before automated breaker commands.", "prompt": "NorthStar's Outage Dispatch Agent can read live telemetry autonomously, but regulatory policy prohibits any automated circuit-breaker switching without recorded human operator sign-off and a tamper-evident trace of the agent's reasoning. Which governance design meets this requirement?", "code_snippet": null, "constraint_keywords": ["read live telemetry autonomously", "prohibits automated breaker switching", "recorded human sign-off", "tamper-evident trace"], "options": [{"key": "A", "text": "Give the agent full autonomous write permissions and instruct it in the system prompt to ask politely before switching breakers."}, {"key": "B", "text": "Enforce scoped least-privilege tool policies (autonomous read-only telemetry tools, mandatory human-in-the-loop approval gate on mutating breaker tools) and export OpenTelemetry traces with operator provenance metadata to Application Insights."}, {"key": "C", "text": "Disable all agent tools and require operators to copy-paste raw JSON into the Azure Portal manually."}, {"key": "D", "text": "Run the agent with a nightly batch cron job and inspect console stdout logs only when an outage occurs."}], "correct_answers": ["B"], "why_correct": "Strong agent governance combines tool-level access controls (allowing safe autonomous read tools while enforcing a hard HITL approval gate before mutating actions) with OpenTelemetry audit traces capturing user identity, tool arguments, and approval provenance.", "distractor_eliminations": {"A": "System-prompt instructions are probabilistic and cannot serve as a hard security or regulatory enforcement boundary.", "C": "Disabling all tools eliminates the autonomous read-only telemetry workflow NorthStar explicitly wants.", "D": "Nightly batch execution and local stdout logs fail real-time dispatch and tamper-evident audit requirements."}, "learn_topic": "Agent governance, oversight modes, and audit provenance (D1.15, D1.16)"}, {"id": "Q06", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.1", "type": "single", "case_study_brief": null, "prompt": "An enterprise support platform must classify 60,000 short incoming ticket titles per hour into 8 fixed categories with under 250 ms latency and the lowest possible per-token cost. No complex multi-step reasoning or image analysis is needed. Which model choice is most appropriate?", "code_snippet": null, "constraint_keywords": ["60,000 short titles per hour", "under 250 ms latency", "lowest possible per-token cost", "8 fixed categories"], "options": [{"key": "A", "text": "A frontier reasoning model configured with high reasoning effort."}, {"key": "B", "text": "A Small Language Model (SLM) or mini-class deployment (such as Phi-4-mini or gpt-4o-mini) deployed with structured output constraints."}, {"key": "C", "text": "A multimodal video generation model paired with high-resolution visual embeddings."}, {"key": "D", "text": "A dedicated custom neural Document Intelligence model trained on 500 PDFs."}], "correct_answers": ["B"], "why_correct": "High-volume, fixed-taxonomy text classification with strict sub-250ms latency and minimal cost is the textbook use case for an SLM or mini-class model, delivering rapid inference at a fraction of frontier reasoning model spend.", "distractor_eliminations": {"A": "Reasoning models generate hidden thinking tokens that increase both latency and per-request cost dramatically.", "C": "Video generation models do not perform fast text classification.", "D": "Document Intelligence is designed for OCR, layout, and form extraction from documents, not short ticket text routing."}, "learn_topic": "Choose an appropriate model for each task: LLMs vs SLMs (D1.1)"}, {"id": "Q07", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.9", "type": "multi", "case_study_brief": null, "prompt": "Your Python service calling Microsoft Foundry Standard deployments hits intermittent HTTP 429 Too Many Requests errors during peak business hours while monthly token costs are climbing faster than forecasted. Choose TWO actions that directly address both rate limits and token cost.", "code_snippet": null, "constraint_keywords": ["HTTP 429 Too Many Requests", "monthly token costs climbing", "Choose TWO"], "options": [{"key": "A", "text": "Implement exponential backoff with jitter honoring the Retry-After response header instead of immediate retry loops."}, {"key": "B", "text": "Route simple classification and formatting turns to an SLM / mini deployment, cap max_output_tokens, and keep shared system prefixes stable for prompt caching."}, {"key": "C", "text": "Increase temperature to 1.5 so the model responds faster with fewer retries."}, {"key": "D", "text": "Disable HTTPS TLS verification in the Python SDK to reduce handshake overhead."}, {"key": "E", "text": "Replace Entra ID authentication with hardcoded API keys to double TPM quotas."}], "correct_answers": ["A", "B"], "why_correct": "Exponential backoff with jitter honoring Retry-After eliminates retry storms that worsen HTTP 429 errors, while model right-sizing to SLMs, output token caps, and stable prefixes for prompt caching reduce both TPM pressure and token billing.", "distractor_eliminations": {"C": "Temperature controls output randomness, not latency, TPM usage, or retry behavior.", "D": "Disabling TLS breaks security without changing Azure TPM/RPM quotas or token cost.", "E": "Authentication method does not change deployment TPM quotas and hardcoded keys violate security best practices."}, "learn_topic": "Manage quotas, rate limits, HTTP 429 backoff, and cost footprints (D1.9)"}, {"id": "Q08", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.6", "type": "single", "case_study_brief": null, "prompt": "A European fintech team is launching a new internal research assistant with unpredictable, bursty weekday usage and zero traffic overnight or on weekends. Compliance mandates all inference stays within the European Union, and finance refuses any fixed hourly capacity charges. Which deployment type should you select?", "code_snippet": null, "constraint_keywords": ["unpredictable, bursty", "zero traffic overnight", "within the European Union", "zero fixed hourly charges"], "options": [{"key": "A", "text": "Data Zone Standard (EU) pay-as-you-go deployment."}, {"key": "B", "text": "Global Standard pay-as-you-go deployment."}, {"key": "C", "text": "Data Zone Provisioned Throughput Units (EU PTU)."}, {"key": "D", "text": "Managed Compute GPU cluster running 24/7 in West Europe."}], "correct_answers": ["A"], "why_correct": "Data Zone Standard (EU) bills strictly per token with zero idle hourly cost while guaranteeing that all inference stays within the EU data boundary—ideal for bursty workloads with strict regional compliance.", "distractor_eliminations": {"B": "Global Standard can route inference globally outside the EU, violating data residency rules.", "C": "PTUs incur fixed hourly reservation charges even when traffic is zero overnight and on weekends.", "D": "A 24/7 Managed Compute GPU cluster incurs continuous hourly VM billing during idle nights and weekends."}, "learn_topic": "Compare Data Zone Standard, Global Standard, and PTU deployments (D1.6)"}, {"id": "Q09", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.12", "type": "code", "case_study_brief": null, "prompt": "Your Foundry resource has disableLocalAuth set to true. Complete the Python code so it authenticates seamlessly using Azure CLI locally and Managed Identity in Azure Container Apps without changing code between environments.", "code_snippet": "from azure.identity import <BLANK_1>\nfrom azure.ai.projects import AIProjectClient\n\nclient = AIProjectClient(\n    endpoint=os.environ[\"PROJECT_ENDPOINT\"],\n    credential=<BLANK_2>(),\n)", "constraint_keywords": ["disableLocalAuth set to true", "Azure CLI locally and Managed Identity in Azure", "without changing code"], "options": [{"key": "A", "text": "<BLANK_1>: AzureKeyCredential   |   <BLANK_2>: AzureKeyCredential"}, {"key": "B", "text": "<BLANK_1>: DefaultAzureCredential   |   <BLANK_2>: DefaultAzureCredential"}, {"key": "C", "text": "<BLANK_1>: SharedAccessKeyCredential   |   <BLANK_2>: SharedAccessKeyCredential"}, {"key": "D", "text": "<BLANK_1>: InteractiveBrowserCredential   |   <BLANK_2>: InteractiveBrowserCredential"}], "correct_answers": ["B"], "why_correct": "DefaultAzureCredential from azure.identity automatically chains developer credentials (such as Azure CLI locally) and Managed Identity in Azure Container Apps with zero code changes and full compatibility when disableLocalAuth is true.", "distractor_eliminations": {"A": "AzureKeyCredential uses API keys, which fail immediately when disableLocalAuth is enabled.", "C": "SharedAccessKeyCredential is not an Entra ID keyless credential and fails when local auth is disabled.", "D": "InteractiveBrowserCredential requires a human browser login and fails in headless Azure Container Apps."}, "learn_topic": "Keyless authentication with DefaultAzureCredential in azure-ai-projects (D1.12)"}, {"id": "Q10", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.10", "type": "single", "case_study_brief": null, "prompt": "After rolling out a new prompt template to production, your operations team needs automated alerts whenever p95 model latency exceeds 4 seconds, safety filter block rates double, or grounding scores drop over a rolling 24-hour window. What should you configure?", "code_snippet": null, "constraint_keywords": ["p95 model latency", "safety filter block rates", "grounding scores drop", "automated alerts"], "options": [{"key": "A", "text": "Store prompt text in Azure Blob Archive tier and inspect CSV exports once a month."}, {"key": "B", "text": "Enable Azure Monitor diagnostic settings to Log Analytics, wire Foundry continuous evaluation & tracing into Application Insights, and create KQL alert rules on latency, safety events, and grounding drift."}, {"key": "C", "text": "Increase the Foundry deployment TPM quota to maximum so alerts are never triggered."}, {"key": "D", "text": "Enable browser developer tools in the Foundry Playground and watch manual test prompts."}], "correct_answers": ["B"], "why_correct": "Combining Azure Monitor diagnostic logs, Foundry Application Insights telemetry/continuous evaluation, and Log Analytics KQL alert rules provides automated real-time detection of latency spikes, safety blocks, and grounding drift.", "distractor_eliminations": {"A": "Archive Blob exports reviewed monthly provide no real-time alerting or drift detection.", "C": "Raising TPM quota does not monitor safety block rates or prompt-induced grounding degradation.", "D": "Manual Playground inspection cannot monitor production traffic or fire automated alerts."}, "learn_topic": "Monitor model performance, drift, safety events, and grounding quality (D1.10)"}, {"id": "Q11", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.11", "type": "multi", "case_study_brief": null, "prompt": "Users report that newly uploaded safety bulletins are missing from your Foundry IQ RAG assistant and search relevance has degraded over the past week. Choose TWO diagnostic checks you should monitor to pinpoint ingestion and relevance issues.", "code_snippet": null, "constraint_keywords": ["newly uploaded bulletins missing", "search relevance degraded", "Choose TWO"], "options": [{"key": "A", "text": "Inspect Foundry IQ indexer execution history, document failure/warning logs, and skillset enrichment errors to catch silent ingestion drops."}, {"key": "B", "text": "Monitor search query latency, throttled request metrics, and semantic reranker score distributions in Azure Monitor / Log Analytics."}, {"key": "C", "text": "Restart the user's web browser cache to force re-indexing of Azure Blob Storage."}, {"key": "D", "text": "Delete the Azure Subscription Cost Budget alert so search indexing runs unrestricted."}, {"key": "E", "text": "Change the chat model's top_p parameter from 1.0 to 0.2 to repair missing Blob documents."}], "correct_answers": ["A", "B"], "why_correct": "Indexer execution history and skillset error logs immediately reveal failed or truncated documents during ingestion, while Azure Monitor search metrics and semantic reranker score distributions expose relevance drift and query throttling.", "distractor_eliminations": {"C": "Browser cache has zero effect on server-side Azure AI Search indexers.", "D": "Cost Management budget alerts send notifications and do not halt search indexing.", "E": "Changing LLM sampling parameters cannot recover documents that never entered the search index."}, "learn_topic": "Monitor data ingestion quality, search index health, and relevance performance (D1.11)"}, {"id": "Q12", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.3", "type": "single", "case_study_brief": null, "prompt": "You need to ground an enterprise agent across 150,000 constantly updated PDFs and scanned schematics stored in Azure Blob Storage, with per-department RBAC security filtering and hybrid keyword-plus-semantic retrieval. Which retrieval service should you select?", "code_snippet": null, "constraint_keywords": ["150,000 constantly updated PDFs", "scanned schematics", "per-department security filtering", "hybrid keyword-plus-semantic"], "options": [{"key": "A", "text": "Foundry IQ (Azure AI Search) with automated Blob indexers, OCR enrichment skillsets, security-filterable metadata, and hybrid + semantic search."}, {"key": "B", "text": "Paste all 150,000 PDFs directly into the model's system prompt on every API call."}, {"key": "C", "text": "Use ad-hoc agent File Search vector stores uploaded manually per conversation thread."}, {"key": "D", "text": "Use Web IQ public web search to retrieve internal private schematics."}], "correct_answers": ["A"], "why_correct": "Foundry IQ (Azure AI Search) is purpose-built for large-scale enterprise corpora requiring incremental Blob indexing, OCR over scanned schematics, metadata security pre-filtering, and hybrid + semantic ranking.", "distractor_eliminations": {"B": "150,000 PDFs exceed any model context window by orders of magnitude and cannot enforce dynamic security trimming.", "C": "File Search is suited for small, lightweight file sets and lacks automated enterprise OCR pipelines and granular RBAC pre-filtering at 150k scale.", "D": "Web IQ searches public web pages and cannot index private internal Blob Storage documents."}, "learn_topic": "Choose retrieval and indexing methods: Foundry IQ vs File Search vs Web IQ (D1.3)"}, {"id": "Q13", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.8", "type": "order", "case_study_brief": null, "prompt": "You are integrating a Microsoft Foundry agent repository with GitHub Actions using passwordless OIDC authentication and automated quality regression gates before deploying updates to production. Select the option with the correct end-to-end CI/CD execution sequence.", "code_snippet": null, "constraint_keywords": ["GitHub Actions", "passwordless OIDC", "automated quality regression gates", "correct sequence"], "options": [{"key": "A", "text": "1. Deploy to Production -> 2. Run microsoft/ai-agent-evals -> 3. Configure OIDC Federated Credential -> 4. Authenticate with azure/login."}, {"key": "B", "text": "1. Configure Entra ID Federated Credential for GitHub OIDC -> 2. Authenticate workflow via azure/login without secrets -> 3. Run microsoft/ai-agent-evals against golden dataset -> 4. Fail PR on regression or promote versioned agent + Bicep on pass."}, {"key": "C", "text": "1. Store client secret in plain text -> 2. Run manual Playground clicks -> 3. Push Bicep -> 4. Delete evaluation dataset."}, {"key": "D", "text": "1. Authenticate with azure/login -> 2. Promote to Production -> 3. Configure Federated Credential -> 4. Run offline evaluation next week."}], "correct_answers": ["B"], "why_correct": "Production LLMOps requires configuring Entra ID Federated Credentials first so GitHub Actions authenticates passwordlessly via OIDC, running automated microsoft/ai-agent-evals quality/safety gates on every PR, and promoting versioned agents and Bicep only when thresholds pass.", "distractor_eliminations": {"A": "Deploying to production before authentication or evaluation defeats regression gating and is out of order.", "C": "Plain-text client secrets and manual clicks violate passwordless OIDC and automated CI/CD principles.", "D": "Promoting to production before running evaluations lets broken prompts or unsafe agent changes reach users."}, "learn_topic": "Integrate Foundry projects with CI/CD pipelines using GitHub Actions and OIDC (D1.8)"}, {"id": "Q14", "domain": "D1", "domain_name": "Plan & Manage an Azure AI Solution", "objective": "D1.14", "type": "multi", "case_study_brief": null, "prompt": "Before approving a customer-facing financial advisor agent for general availability, your Responsible AI review board requires quantitative evidence of both fabrication rates and adversarial jailbreak resilience. Choose TWO Foundry Responsible AI instrumentation practices to implement.", "code_snippet": null, "constraint_keywords": ["quantitative evidence", "fabrication rates", "adversarial jailbreak resilience", "Choose TWO"], "options": [{"key": "A", "text": "Run automated Groundedness and Groundedness Pro evaluators over a curated test dataset to measure ungrounded fabrications."}, {"key": "B", "text": "Execute Foundry AI Red Teaming / Safety Evaluators (including indirect attack and violence/hate/self-harm risk checks) and log scorecards to the Foundry project."}, {"key": "C", "text": "Ask developers to manually send three polite questions in the Playground and take a screenshot."}, {"key": "D", "text": "Remove all system prompt instructions so the model cannot be accused of bias."}, {"key": "E", "text": "Disable telemetry logging in Application Insights to hide low evaluation scores."}], "correct_answers": ["A", "B"], "why_correct": "Groundedness evaluators quantify fabrication against source context, while Foundry Red Teaming and Safety Evaluators systematically measure adversarial jailbreak and harm resilience with auditable project scorecards.", "distractor_eliminations": {"C": "Three polite manual prompts provide neither statistical coverage nor adversarial testing.", "D": "Removing system instructions weakens behavioral guardrails and increases off-policy risk.", "E": "Disabling telemetry destroys auditability and violates Responsible AI governance."}, "learn_topic": "Apply Responsible AI instrumentation, safety evaluators, and red teaming (D1.14)"}, {"id": "Q15", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.6", "type": "code", "case_study_brief": null, "prompt": "You are migrating a Python application to Microsoft Foundry SDK v2 (azure-ai-projects) to call a deployed model using the unified OpenAI Responses API through your project connection. Complete the missing SDK method calls.", "code_snippet": "project_client = AIProjectClient(\n    endpoint=os.environ[\"PROJECT_ENDPOINT\"],\n    credential=DefaultAzureCredential(),\n)\nopenai_client = project_client.<BLANK_1>()\nresp = openai_client.<BLANK_2>(\n    model=\"gpt-4o-mini\",\n    input=\"Summarize substation alarm code E-402.\",\n)", "constraint_keywords": ["Microsoft Foundry SDK v2", "azure-ai-projects", "unified OpenAI Responses API"], "options": [{"key": "A", "text": "<BLANK_1>: get_openai_client   |   <BLANK_2>: responses.create"}, {"key": "B", "text": "<BLANK_1>: create_legacy_agent_client   |   <BLANK_2>: completions.generate_v1"}, {"key": "C", "text": "<BLANK_1>: get_blob_client   |   <BLANK_2>: chat.send_message"}, {"key": "D", "text": "<BLANK_1>: open_inference_socket   |   <BLANK_2>: threads.run_sync"}], "correct_answers": ["A"], "why_correct": "In azure-ai-projects v2, AIProjectClient.get_openai_client() returns an authenticated OpenAI client bound to the Foundry project endpoint, and openai_client.responses.create(...) invokes the Responses API.", "distractor_eliminations": {"B": "create_legacy_agent_client and completions.generate_v1 are non-existent methods.", "C": "get_blob_client is for storage blobs, not Foundry OpenAI model inference.", "D": "open_inference_socket and threads.run_sync are not valid azure-ai-projects v2 Responses API calls."}, "learn_topic": "Connect apps to Microsoft Foundry with azure-ai-projects v2 and Responses API (D2.5, D2.6)"}, {"id": "Q16", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.13", "type": "code", "case_study_brief": null, "prompt": "Your incident triage pipeline must guarantee 100% schema-valid JSON matching a Pydantic model named IncidentTicket so downstream ERP ingestion never fails with missing fields or markdown code fences. Which Responses API call enforces strict structured outputs?", "code_snippet": "class IncidentTicket(BaseModel):\n    severity: Literal[\"P1\", \"P2\", \"P3\"]\n    asset_id: str\n    summary: str\n\nresp = openai_client.<BLANK_1>(\n    model=\"gpt-4o-mini\",\n    input=raw_report,\n    <BLANK_2>=IncidentTicket,\n)\nticket = resp.output_parsed", "constraint_keywords": ["100% schema-valid JSON", "Pydantic model", "never fails with missing fields"], "options": [{"key": "A", "text": "<BLANK_1>: responses.create   |   <BLANK_2>: system_hint"}, {"key": "B", "text": "<BLANK_1>: responses.parse   |   <BLANK_2>: text_format"}, {"key": "C", "text": "<BLANK_1>: embeddings.create   |   <BLANK_2>: schema_class"}, {"key": "D", "text": "<BLANK_1>: responses.stream   |   <BLANK_2>: regex_mask"}], "correct_answers": ["B"], "why_correct": "openai_client.responses.parse(..., text_format=IncidentTicket) compiles the Pydantic model into a strict JSON Schema enforced at token generation time and exposes the validated object on resp.output_parsed.", "distractor_eliminations": {"A": "system_hint is not a valid Responses API parameter and plain prompting cannot guarantee strict schema adherence.", "C": "embeddings.create generates numeric vectors, not structured JSON completions.", "D": "regex_mask is not a Responses API structured output parameter."}, "learn_topic": "Guaranteed Structured Outputs with responses.parse and text_format (D2.13)"}, {"id": "Q17", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.13", "type": "single", "case_study_brief": null, "prompt": "You are building a multi-turn diagnostic assistant on the Responses API using an OpenAI reasoning model (o3-mini / o4-mini family). You want stateful turn chaining without resending the full transcript every turn, and you want to control how deeply the model thinks on tough root-cause questions. What should you configure?", "code_snippet": null, "constraint_keywords": ["stateful turn chaining", "without resending full transcript", "reasoning model", "control how deeply it thinks"], "options": [{"key": "A", "text": "Pass previous_response_id on follow-up turns and configure reasoning={\"effort\": \"high\"} instead of setting unsupported temperature values."}, {"key": "B", "text": "Set temperature=0.95 and frequency_penalty=2.0 while resending all prior messages in a giant CSV string."}, {"key": "C", "text": "Store raw conversation history in an embedding vector and pass it to the model's seed parameter."}, {"key": "D", "text": "Use top_p=0.01 and disable state tracking so every turn starts blank."}], "correct_answers": ["A"], "why_correct": "The Responses API chains multi-turn context server-side via previous_response_id, and reasoning models tune thinking depth via reasoning.effort (low/medium/high) rather than classical sampling knobs like temperature.", "distractor_eliminations": {"B": "Resending full transcripts defeats stateful chaining and reasoning models restrict or ignore temperature/penalties.", "C": "The seed parameter only accepts an integer for best-effort determinism, not conversation vectors.", "D": "Disabling state tracking breaks multi-turn conversation continuity."}, "learn_topic": "Responses API multi-turn state (previous_response_id) and reasoning.effort (D2.5, D2.13)"}, {"id": "Q18", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.2", "type": "multi", "case_study_brief": null, "prompt": "Your Python RAG assistant occasionally invents torque specifications when a technician asks about an equipment model that is not yet in the SOP manual index. Choose TWO design changes that directly minimize hallucinations and preserve verifiable provenance.", "code_snippet": null, "constraint_keywords": ["invents torque specifications", "not yet in the SOP index", "minimize hallucinations", "Choose TWO"], "options": [{"key": "A", "text": "Enforce strict grounding system instructions requiring inline chunk citations for every claim and an explicit 'I do not have that information in the provided manuals' fallback when evidence is absent."}, {"key": "B", "text": "Use layout-aware chunking with explicit chunk IDs/source metadata and enforce a context-window token budget so top-ranked evidence is never truncated mid-table."}, {"key": "C", "text": "Raise temperature to 1.2 so the model feels free to infer missing torque values from general training memory."}, {"key": "D", "text": "Disable retrieval altogether and rely solely on the base model's parametric weights."}, {"key": "E", "text": "Strip all source filenames and page numbers from retrieved chunks to save 20 tokens."}], "correct_answers": ["A", "B"], "why_correct": "Explicit grounding instructions with mandatory inline citations and an abstention fallback prevent fabricated specs when context is missing, while layout-aware chunking with preserved metadata and token budgeting ensures intact evidence reaches the model.", "distractor_eliminations": {"C": "Raising temperature increases creative guessing and makes fabrication worse.", "D": "Removing retrieval eliminates grounding in proprietary SOP manuals.", "E": "Stripping source metadata destroys verifiable citations and provenance."}, "learn_topic": "Production RAG grounding, citations, chunking, and abstention fallbacks (D2.2)"}, {"id": "Q19", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.3", "type": "code", "case_study_brief": null, "prompt": "A Responses API model has returned a function_call item requesting live inventory for part_id='VLV-900' with call_id='call_77a'. After executing your local Python lookup function, how must you send the tool result back on the follow-up responses.create call?", "code_snippet": "followup = openai_client.responses.create(\n    model=\"gpt-4o-mini\",\n    previous_response_id=resp.id,\n    input=[{\n        \"type\": \"<BLANK_1>\",\n        \"<BLANK_2>\": item.call_id,\n        \"output\": json.dumps(inventory_result),\n    }],\n)", "constraint_keywords": ["Responses API", "function_call item", "send the tool result back"], "options": [{"key": "A", "text": "<BLANK_1>: function_call_output   |   <BLANK_2>: call_id"}, {"key": "B", "text": "<BLANK_1>: assistant_reply   |   <BLANK_2>: thread_name"}, {"key": "C", "text": "<BLANK_1>: system_tool_log   |   <BLANK_2>: tool_schema_id"}, {"key": "D", "text": "<BLANK_1>: image_url   |   <BLANK_2>: response_token"}], "correct_answers": ["A"], "why_correct": "In the OpenAI Responses API function-calling loop, tool results are returned as input items with type='function_call_output', the matching call_id from the model's function_call, and the serialized JSON output string.", "distractor_eliminations": {"B": "assistant_reply and thread_name are not valid Responses API tool output fields.", "C": "system_tool_log and tool_schema_id are invalid item schemas.", "D": "image_url is for visual inputs, not function call outputs."}, "learn_topic": "Function calling and multi-step tool execution loops in Responses API (D2.3)"}, {"id": "Q20", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.7", "type": "single", "case_study_brief": null, "prompt": "Your engineering team built a stateful multi-step compliance agent in Python using Microsoft Agent Framework with custom deterministic policy middleware and third-party Python libraries. You want Foundry Agent Service to manage its scaling, identity, and observability as a managed containerized runtime. Which Foundry agent type should you deploy?", "code_snippet": null, "constraint_keywords": ["custom deterministic policy middleware", "third-party Python libraries", "managed containerized runtime"], "options": [{"key": "A", "text": "A declarative Prompt Agent configured only with system instructions and built-in tools."}, {"key": "B", "text": "A Hosted Agent in Microsoft Foundry Agent Service running your custom containerized agent code."}, {"key": "C", "text": "A static Azure Logic App with no model connection."}, {"key": "D", "text": "An Azure AI Translator custom glossary endpoint."}], "correct_answers": ["B"], "why_correct": "Hosted Agents in Foundry Agent Service let you package and run custom code-first agent frameworks (like Microsoft Agent Framework or LangGraph) with bespoke middleware and libraries inside a Foundry-managed containerized runtime with built-in identity and tracing.", "distractor_eliminations": {"A": "Prompt Agents are declarative (model + instructions + attached tools) and do not host arbitrary custom Python runtime middleware.", "C": "A Logic App without a model cannot run a custom Agent Framework Python agent.", "D": "Azure Translator only handles text/document translation."}, "learn_topic": "Prompt Agents vs Hosted Agents in Microsoft Foundry Agent Service (D2.7)"}, {"id": "Q21", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.7", "type": "code", "case_study_brief": null, "prompt": "You want to create a versioned declarative Prompt Agent named 'meridian-triage' in Microsoft Foundry using azure-ai-projects v2 so every prompt revision gets an immutable version number. Complete the SDK call.", "code_snippet": "from azure.ai.projects.models import <BLANK_1>\n\nagent = project_client.agents.<BLANK_2>(\n    agent_name=\"meridian-triage\",\n    definition=<BLANK_1>(\n        model=\"gpt-4o-mini\",\n        instructions=\"Triage incoming field alarms and cite SOPs.\",\n    ),\n)", "constraint_keywords": ["versioned declarative Prompt Agent", "azure-ai-projects v2", "immutable version number"], "options": [{"key": "A", "text": "<BLANK_1>: PromptAgentDefinition   |   <BLANK_2>: create_version"}, {"key": "B", "text": "<BLANK_1>: LegacyAssistantSpec   |   <BLANK_2>: overwrite_global"}, {"key": "C", "text": "<BLANK_1>: SearchSkillDefinition   |   <BLANK_2>: deploy_indexer"}, {"key": "D", "text": "<BLANK_1>: ContainerImageConfig   |   <BLANK_2>: spin_vm"}], "correct_answers": ["A"], "why_correct": "azure-ai-projects v2 registers immutable declarative agent versions using project_client.agents.create_version(agent_name=..., definition=PromptAgentDefinition(...)), enabling clean rollback, diffing, and CI/CD promotion.", "distractor_eliminations": {"B": "LegacyAssistantSpec and overwrite_global do not exist in azure-ai-projects v2.", "C": "SearchSkillDefinition is unrelated to Foundry Agent Service.", "D": "ContainerImageConfig is not used for declarative Prompt Agents."}, "learn_topic": "Define and version Prompt Agents with azure-ai-projects v2 (D2.7)"}, {"id": "Q22", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.8", "type": "single", "case_study_brief": null, "prompt": "Field technicians interact with your Foundry Copilot across dozens of separate weekly work-order sessions. You want the agent to remember each technician's preferred measurement units, assigned substation region, and past troubleshooting notes across sessions without stuffing every historical transcript into the context window. What should you integrate?", "code_snippet": null, "constraint_keywords": ["across separate weekly sessions", "remember technician preferences", "without stuffing every historical transcript"], "options": [{"key": "A", "text": "Combine short-term conversation threads for active work orders with a persistent long-term Memory Store scoped per user/technician."}, {"key": "B", "text": "Concatenate all 50 past session transcripts into the system prompt on every single turn."}, {"key": "C", "text": "Fine-tune a separate foundation model checkpoint for every individual technician each night."}, {"key": "D", "text": "Disable conversation state completely and ask technicians to retype their profile on every message."}], "correct_answers": ["A"], "why_correct": "Separating short-term conversation state (current session thread) from a persistent long-term Memory Store lets the agent selectively recall user preferences and consolidated facts across sessions while keeping prompt tokens lean.", "distractor_eliminations": {"B": "Concatenating dozens of full transcripts blows up token budgets, latency, and attention degradation.", "C": "Nightly per-user fine-tuning is operationally infeasible and wrong for dynamic profile memory.", "D": "Forcing technicians to retype preferences violates the requirement to remember context across sessions."}, "learn_topic": "Integrate short-term conversation state and long-term agent memory (D2.8, D1.4)"}, {"id": "Q23", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.9", "type": "single", "case_study_brief": null, "prompt": "Five different Foundry agents and VS Code Foundry Toolkit developers need standardized, dynamic discovery and execution of your internal Dispatch and Inventory tools without duplicating custom function schemas in every agent repo. Which integration pattern should you adopt?", "code_snippet": null, "constraint_keywords": ["standardized, dynamic discovery", "without duplicating custom function schemas", "Foundry agents and VS Code"], "options": [{"key": "A", "text": "Expose the Dispatch and Inventory capabilities through a Model Context Protocol (MCP) server registered in Foundry Toolboxes with Entra ID authentication."}, {"key": "B", "text": "Copy-paste 400 lines of JSON function definitions manually into each of the five agent codebases."}, {"key": "C", "text": "Use Agent2Agent (A2A) Agent Cards to describe individual read-only SQL helper functions."}, {"key": "D", "text": "Embed SQL database passwords directly inside each agent's system prompt."}], "correct_answers": ["A"], "why_correct": "Model Context Protocol (MCP) is the open agent-to-tool standard supported natively by Microsoft Foundry Toolboxes and VS Code Foundry Toolkit, providing dynamic schema discovery and centralized Entra ID-governed execution across multiple agents.", "distractor_eliminations": {"B": "Copy-pasting schemas causes version drift across five repositories.", "C": "A2A is designed for agent-to-agent delegation across autonomous agents, whereas MCP is the standard for agent-to-tool integration.", "D": "Putting database passwords in system prompts is a severe security vulnerability."}, "learn_topic": "Integrate agent tools via Model Context Protocol (MCP) and Toolboxes (D2.9, D1.4)"}, {"id": "Q24", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.10", "type": "single", "case_study_brief": null, "prompt": "Your Supply Chain Coordinator agent in Microsoft Foundry must discover and delegate multi-step customs-clearance tasks to an independent Logistics Partner agent hosted in another business unit's cloud environment, without sharing internal prompts or source code. Which protocol is designed for this scenario?", "code_snippet": null, "constraint_keywords": ["delegate multi-step tasks", "independent partner agent", "another business unit", "without sharing internal prompts"], "options": [{"key": "A", "text": "Model Context Protocol (MCP) over local stdio pipes."}, {"key": "B", "text": "Agent2Agent (A2A) protocol, discovering the remote agent via its /.well-known/agent-card.json Agent Card and delegating authenticated tasks."}, {"key": "C", "text": "Azure AI Search OcrSkill over Azure Blob Storage."}, {"key": "D", "text": "Direct SQL table polling between both organizations."}], "correct_answers": ["B"], "why_correct": "A2A (Agent2Agent) is the cross-boundary agent-to-agent protocol: remote agents advertise capabilities via an Agent Card at /.well-known/agent-card.json and accept opaque, authenticated task delegations without exposing internal prompts or implementation details.", "distractor_eliminations": {"A": "MCP is for agent-to-tool invocation, and stdio is local process communication rather than cross-organization remote agent delegation.", "C": "OcrSkill extracts text from images during search indexing and does not orchestrate remote agents.", "D": "Shared SQL tables tightly couple internal schemas across organizational boundaries."}, "learn_topic": "Cross-boundary multi-agent delegation with A2A protocol and Agent Cards (D2.10)"}, {"id": "Q25", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.11", "type": "multi", "case_study_brief": null, "prompt": "Your semi-autonomous Field Dispatch agent connects to an MCP server exposing two tools: check_inventory (read-only) and order_emergency_parts (mutating, costs up to $15,000). You want zero friction on inventory lookups, strict human approval before ordering parts, and protection against runaway tool loops. Choose TWO configurations.", "code_snippet": null, "constraint_keywords": ["zero friction on read-only", "strict human approval on mutating", "runaway tool loops", "Choose TWO"], "options": [{"key": "A", "text": "Configure per-tool MCP approval rules setting check_inventory to never require approval and order_emergency_parts to always require human approval before execution."}, {"key": "B", "text": "Enforce explicit maximum step/recursion budgets and execution timeouts, logging each approval decision with operator identity."}, {"key": "C", "text": "Set global MCP approval to never so all orders execute immediately without pausing."}, {"key": "D", "text": "Remove timeouts and allow unlimited tool retries until the inventory server responds."}, {"key": "E", "text": "Rely exclusively on a polite sentence in the system prompt asking the model not to spend over $15,000."}], "correct_answers": ["A", "B"], "why_correct": "Granular per-tool approval policies let safe read-only calls run seamlessly while pausing on high-impact mutating tools for explicit human sign-off, and bounded step/recursion limits plus timeouts stop runaway agent loops deterministically.", "distractor_eliminations": {"C": "Global never-approval bypasses mandatory human sign-off on $15,000 orders.", "D": "Unlimited retries without timeouts create runaway cost and infinite loop hazards.", "E": "Prompt-only instructions are non-deterministic and can be bypassed by prompt injection or model error."}, "learn_topic": "Autonomous & semi-autonomous safeguards and HITL MCP approval controls (D2.11)"}, {"id": "Q26", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.10", "type": "single", "case_study_brief": null, "prompt": "When a severe transformer fault arrives, three independent specialist agents—Thermal Diagnostics, Electrical Protection, and Regulatory Compliance—must analyze the exact same incident payload simultaneously to minimize total wall-clock latency, followed by a Synthesizer agent merging all three reports. Which Microsoft Agent Framework multi-agent topology fits best?", "code_snippet": null, "constraint_keywords": ["three independent specialists", "analyze the exact same payload simultaneously", "minimize wall-clock latency", "merging all three reports"], "options": [{"key": "A", "text": "Sequential pipeline (Thermal -> Electrical -> Regulatory -> Synthesizer)."}, {"key": "B", "text": "Concurrent (Fan-Out / Fan-In) orchestration fanning the payload to all three specialists in parallel and aggregating into the Synthesizer."}, {"key": "C", "text": "Unbounded open-ended Group Chat where agents debate indefinitely."}, {"key": "D", "text": "Single-agent loop with no specialized executors."}], "correct_answers": ["B"], "why_correct": "Concurrent (Fan-Out / Fan-In) runs independent specialist agents in parallel over the same input and fans their outputs into an aggregator/synthesizer, cutting wall-clock latency to the slowest single specialist.", "distractor_eliminations": {"A": "Sequential runs specialists one after another, tripling wall-clock latency unnecessarily when tasks are independent.", "C": "Unbounded Group Chat adds latency, token overhead, and unnecessary back-and-forth for independent analyses.", "D": "A single-agent loop sacrifices parallel specialist isolation and wall-clock speed."}, "learn_topic": "Multi-agent orchestration topologies in Microsoft Agent Framework (D2.10)"}, {"id": "Q27", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.14", "type": "single", "case_study_brief": null, "prompt": "Your regulatory filing generator must satisfy two strict criteria: every generated report must pass deterministic numeric/format checks (valid license regex and voltage thresholds <= 500 kV) AND undergo an automated self-critique pass for logical completeness before final output, without risking infinite retries. Which pattern should you implement?", "code_snippet": null, "constraint_keywords": ["deterministic numeric/format checks", "self-critique pass", "without risking infinite retries"], "options": [{"key": "A", "text": "A Hybrid LLM + deterministic rules engine paired with a Generator -> Critic reflection loop capped by a strict max_iterations retry budget."}, {"key": "B", "text": "An unbounded while-True reflection loop asking the same LLM to self-rate until it prints '10/10'."}, {"key": "C", "text": "Ask the LLM in one single-shot prompt to mentally validate all regexes without running Python checks."}, {"key": "D", "text": "Replace the LLM completely with a static regex script even for narrative synthesis."}], "correct_answers": ["A"], "why_correct": "A Hybrid pipeline enforces hard invariants deterministically in code (regexes, numeric caps) while a bounded Generator -> Critic reflection loop catches reasoning omissions and terminates cleanly once rules pass or max_iterations is reached.", "distractor_eliminations": {"B": "An unbounded while-True loop risks infinite token spend and latency hangs.", "C": "LLMs are probabilistic and unreliable at enforcing exact regex and numeric threshold invariants without code validators.", "D": "A static regex script cannot write or critique narrative regulatory explanations."}, "learn_topic": "Model reflection, self-critique loops, and hybrid LLM + rules engines (D2.14, D2.16)"}, {"id": "Q28", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.15", "type": "code", "case_study_brief": null, "prompt": "You need end-to-end OpenTelemetry traces (prompts, tool calls, token counts, and subagent spans) from your Python Foundry agent to appear automatically in both Application Insights and the Microsoft Foundry Tracing portal. Complete the instrumentation snippet.", "code_snippet": "from azure.monitor.opentelemetry import <BLANK_1>\n\nconn_str = project_client.telemetry.<BLANK_2>()\n<BLANK_1>(connection_string=conn_str)\n# GenAI semantic conventions (gen_ai.*) now flow to App Insights & Foundry Tracing", "constraint_keywords": ["OpenTelemetry traces", "Application Insights", "Foundry Tracing portal"], "options": [{"key": "A", "text": "<BLANK_1>: configure_azure_monitor   |   <BLANK_2>: get_application_insights_connection_string"}, {"key": "B", "text": "<BLANK_1>: start_print_debugger   |   <BLANK_2>: get_storage_sas_url"}, {"key": "C", "text": "<BLANK_1>: enable_blob_tracing   |   <BLANK_2>: download_metrics_csv"}, {"key": "D", "text": "<BLANK_1>: attach_key_vault_logger   |   <BLANK_2>: get_tenant_secret"}], "correct_answers": ["A"], "why_correct": "project_client.telemetry.get_application_insights_connection_string() retrieves the Foundry project's linked Application Insights connection string, and configure_azure_monitor(connection_string=...) configures OpenTelemetry GenAI trace export cleanly.", "distractor_eliminations": {"B": "start_print_debugger and get_storage_sas_url are not OpenTelemetry Azure Monitor APIs.", "C": "enable_blob_tracing does not exist and CSV exports are not live tracing.", "D": "attach_key_vault_logger and get_tenant_secret are invalid observability APIs."}, "learn_topic": "Observability with azure-monitor-opentelemetry and GenAI tracing (D2.15)"}, {"id": "Q29", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.12", "type": "multi", "case_study_brief": null, "prompt": "Your deployed multi-tool Foundry agent completes only 72% of field technician requests accurately. You need to diagnose whether failures happen because the agent misunderstands user goals, invokes the wrong tool arguments, or drifts off instructions. Choose TWO agent evaluation and error-analysis actions.", "code_snippet": null, "constraint_keywords": ["misunderstands user goals", "wrong tool arguments", "drifts off instructions", "Choose TWO"], "options": [{"key": "A", "text": "Run Foundry agent-specific evaluators: Intent Resolution, Tool Call Accuracy, and Task Adherence over representative agent trajectories."}, {"key": "B", "text": "Inspect end-to-end OpenTelemetry trace trees in Foundry Tracing to pinpoint the exact failing span (retrieval vs tool call arguments vs final synthesis)."}, {"key": "C", "text": "Measure only average HTTP 200 response size in bytes without inspecting tool spans."}, {"key": "D", "text": "Increase max_output_tokens to 16,000 so the agent writes longer answers when it picks the wrong tool."}, {"key": "E", "text": "Measure only text Fluency because fluent grammar guarantees correct tool execution."}], "correct_answers": ["A", "B"], "why_correct": "Intent Resolution, Tool Call Accuracy, and Task Adherence directly quantify agent behavior across understanding, tool invocation, and instruction following, while OpenTelemetry span trees expose the exact step where each trajectory breaks.", "distractor_eliminations": {"C": "HTTP 200 payload size does not distinguish correct tool calls from wrong arguments or hallucinated replies.", "D": "Longer token limits cannot repair an incorrect tool selection or bad arguments.", "E": "An agent can write highly fluent prose while calling the wrong tool or violating task instructions."}, "learn_topic": "Evaluate agent behavior (Intent Resolution, Tool Call Accuracy, Task Adherence) & error analysis (D2.12)"}, {"id": "Q30", "domain": "D2", "domain_name": "Implement Generative AI & Agent Solutions", "objective": "D2.4", "type": "single", "case_study_brief": null, "prompt": "You want to decide objectively whether switching your RAG assistant from a flagship LLM to a lower-cost mini model preserves factual grounding, answer relevance, and safety across 200 golden test queries. What is the recommended Foundry workflow?", "code_snippet": null, "constraint_keywords": ["flagship LLM vs mini model", "factual grounding, relevance, safety", "200 golden test queries"], "options": [{"key": "A", "text": "Run side-by-side offline evaluations with azure-ai-evaluation (Groundedness, Relevance, Coherence, and Content Safety evaluators) on the 200-query golden dataset and compare results in Microsoft Foundry Evaluations."}, {"key": "B", "text": "Switch 100% of production traffic immediately to the mini model and wait for customer support complaints."}, {"key": "C", "text": "Compare only token-per-second throughput because faster responses are always better grounded."}, {"key": "D", "text": "Use string exact-match equality on full free-form paragraphs as the sole metric."}], "correct_answers": ["A"], "why_correct": "Offline evaluation with azure-ai-evaluation over a shared golden dataset lets you compare candidate models side by side across Groundedness, Relevance, Coherence, and Safety in Microsoft Foundry before touching production traffic.", "distractor_eliminations": {"B": "Blindly cutting over production risks unverified regressions and safety failures.", "C": "Throughput measures speed only, not factual grounding or safety.", "D": "Exact string match penalizes valid paraphrases and fails to measure groundedness or safety."}, "learn_topic": "Evaluate models and apps with azure-ai-evaluation in Foundry (D2.4)"}, {"id": "Q31", "domain": "D3", "domain_name": "Implement Computer Vision & Multimodal Solutions", "objective": "D3.3", "type": "single", "case_study_brief": null, "prompt": "You are using gpt-image-1.5 (/openai/v1/images/edits) to update a high-resolution safety diagram: only a corroded pressure valve in the center must be replaced with a new green stainless-steel valve while all surrounding piping labels and layout stay untouched. How must you construct the PNG mask image?", "code_snippet": null, "constraint_keywords": ["gpt-image-1.5", "images/edits", "only corroded valve replaced", "surrounding labels stay untouched"], "options": [{"key": "A", "text": "Supply an RGBA PNG mask of matching dimensions where fully transparent pixels (alpha = 0) mark the editable valve region and opaque pixels (alpha = 255) preserve the surrounding diagram."}, {"key": "B", "text": "Supply a grayscale JPEG with no alpha channel where white pixels lock the valve and black pixels delete the labels."}, {"key": "C", "text": "Supply a mask where opaque pixels (alpha = 255) mark the editable region and transparent pixels are left untouched."}, {"key": "D", "text": "Omit the mask and rely on text-to-image generation from scratch to recreate the exact piping labels."}], "correct_answers": ["A"], "why_correct": "In Foundry / OpenAI mask-based image inpainting, the PNG mask uses the alpha channel where transparent pixels (alpha = 0) define the exact region the model should regenerate while opaque pixels keep the original image intact.", "distractor_eliminations": {"B": "JPEG does not support an alpha transparency channel required for mask-based inpainting.", "C": "This reverses the alpha convention: alpha = 0 (transparent) is the editable region, not alpha = 255.", "D": "Text-to-image from scratch cannot preserve pixel-exact existing diagrams and labels."}, "learn_topic": "Mask-based image editing and inpainting with gpt-image-1.5 (D3.1, D3.3, D3.5)"}, {"id": "Q32", "domain": "D3", "domain_name": "Implement Computer Vision & Multimodal Solutions", "objective": "D3.2", "type": "code", "case_study_brief": null, "prompt": "Your Python app generates a 10-second safety-briefing video clip using Sora in Microsoft Foundry. Complete the asynchronous video generation workflow so your code submits the job, polls until completion, and downloads the resulting MP4.", "code_snippet": "job = requests.post(\n    f\"{endpoint}/openai/v1/video/generations/<BLANK_1>?api-version=preview\",\n    headers=auth_headers,\n    json={\"model\": \"sora\", \"prompt\": prompt, \"width\": 1280, \"height\": 720, \"n_seconds\": 10},\n).json()\nwhile job[\"status\"] not in (\"<BLANK_2>\", \"failed\", \"cancelled\"):\n    time.sleep(5)\n    job = requests.get(f\"{endpoint}/openai/v1/video/generations/jobs/{job['id']}?api-version=preview\", headers=auth_headers).json()", "constraint_keywords": ["Sora in Microsoft Foundry", "asynchronous video generation", "polls until completion"], "options": [{"key": "A", "text": "<BLANK_1>: jobs   |   <BLANK_2>: succeeded"}, {"key": "B", "text": "<BLANK_1>: sync_mp4   |   <BLANK_2>: streamed"}, {"key": "C", "text": "<BLANK_1>: embeddings   |   <BLANK_2>: indexed"}, {"key": "D", "text": "<BLANK_1>: frames   |   <BLANK_2>: quantized"}], "correct_answers": ["A"], "why_correct": "Sora video generation in Foundry is asynchronous: clients POST to /openai/v1/video/generations/jobs, poll the job ID until status reaches 'succeeded' (or a terminal failure state), and then fetch the generated video content asset.", "distractor_eliminations": {"B": "Sora does not offer a synchronous sync_mp4 streaming endpoint because video rendering takes seconds to minutes.", "C": "embeddings and indexed belong to vector search, not Sora video jobs.", "D": "frames and quantized are invalid Sora endpoint and status names."}, "learn_topic": "Asynchronous video generation and remixing workflows with Sora (D3.2, D3.4, D3.5)"}, {"id": "Q33", "domain": "D3", "domain_name": "Implement Computer Vision & Multimodal Solutions", "objective": "D3.8", "type": "single", "case_study_brief": null, "prompt": "Field inspectors upload two photos of the same substation bushing—one baseline photo from last quarter and one taken today—and ask whether oil leakage or porcelain cracks have worsened. You need grounded visual Q&A citing which photo supports each observation. How should you build this in Python?", "code_snippet": null, "constraint_keywords": ["two photos", "compare baseline vs today", "grounded visual Q&A", "citing which photo"], "options": [{"key": "A", "text": "Send both images together as labeled input_image content blocks in a single Responses API call to a multimodal vision model with instructions to cite Photo 1 vs Photo 2 and abstain if visibility is unclear."}, {"key": "B", "text": "Convert both photos to SHA-256 hashes and pass the hashes to a text-only SLM."}, {"key": "C", "text": "Run Azure AI Language Sentiment Analysis on the JPEG filenames."}, {"key": "D", "text": "Generate a brand-new synthetic bushing photo with Sora and compare it to the baseline."}], "correct_answers": ["A"], "why_correct": "Passing both images as labeled input_image blocks inside one multimodal Responses API request lets the vision model compare visual details side by side, ground every claim in visual evidence, and explicitly cite Photo 1 vs Photo 2.", "distractor_eliminations": {"B": "SHA-256 hashes only show whether bytes differ; a text model cannot inspect visual cracks or leaks from hashes.", "C": "Language Sentiment Analysis operates on text sentiment, not visual inspection of image pixels.", "D": "Generating synthetic video/images does not inspect the technician's real photos."}, "learn_topic": "Multi-image visual context analysis and grounded visual Q&A (D3.6, D3.8, D3.13)"}, {"id": "Q34", "domain": "D3", "domain_name": "Implement Computer Vision & Multimodal Solutions", "objective": "D3.9", "type": "single", "case_study_brief": null, "prompt": "A public utility portal must automatically generate WCAG-aligned accessibility descriptions for complex substation load-curve charts and equipment photos. Screen-reader users need both a concise alt attribute and a detailed breakdown of chart axes and peak trends. Which output design best aligns with accessibility guidelines?", "code_snippet": null, "constraint_keywords": ["WCAG-aligned accessibility", "concise alt attribute", "detailed breakdown of chart axes"], "options": [{"key": "A", "text": "Use a multimodal model with structured outputs returning a concise alt_text field (under ~125 characters, omitting redundant 'Image of...' filler) plus a separate extended_description field capturing axes, units, peaks, and anomalies."}, {"key": "B", "text": "Stuff a 600-word paragraph starting with 'Picture of a graphic showing...' directly into the HTML alt attribute."}, {"key": "C", "text": "Use the image's raw filename (IMG_4821.PNG) as the alt text for every chart."}, {"key": "D", "text": "Return only 3 keywords separated by commas with no extended description."}], "correct_answers": ["A"], "why_correct": "WCAG accessibility guidance separates concise alt text (short, direct, avoiding 'Image of...' boilerplate) from extended long descriptions for complex charts and diagrams so screen-reader users get quick orientation plus full data detail on demand.", "distractor_eliminations": {"B": "600-word alt attributes overwhelm screen-reader navigation and violate concise alt-text best practices.", "C": "Raw filenames convey zero visual meaning to screen-reader users.", "D": "Three comma-separated keywords omit the required chart axes, units, and peak trend explanations."}, "learn_topic": "Generate WCAG-aligned alt-text and extended image descriptions (D3.7, D3.9)"}, {"id": "Q35", "domain": "D3", "domain_name": "Implement Computer Vision & Multimodal Solutions", "objective": "D3.12", "type": "single", "case_study_brief": null, "prompt": "You are configuring a custom Azure Content Understanding analyzer to process drone inspection videos into segmented timestamps, classifying defect severity and generating concise descriptions of corroded insulators across multiple frames. Which field-method and workflow configuration is valid?", "code_snippet": null, "constraint_keywords": ["Azure Content Understanding", "drone inspection videos", "segmented timestamps", "field-method"], "options": [{"key": "A", "text": "Set field method='extract' on every video field because extract works identically on video, audio, and PDFs."}, {"key": "B", "text": "Use field method='generate' and method='classify' in the video analyzer schema (since method='extract' is document-only), and enable Pro / GA agentic workflow mode (config.workflow='agentic') when cross-segment reasoning is needed."}, {"key": "C", "text": "Use Azure AI Document Intelligence prebuilt-receipt to segment the MP4 video stream."}, {"key": "D", "text": "Run Azure Translator Text API directly on raw MP4 binary bytes."}], "correct_answers": ["B"], "why_correct": "In Azure Content Understanding, method='extract' is restricted to document analyzers; image, audio, and video analyzers use method='generate' and method='classify', with Pro mode (and its GA successor config.workflow='agentic') enabling multi-step cross-segment reasoning.", "distractor_eliminations": {"A": "Setting method='extract' on a video or image analyzer fails validation because extract applies only to text/document spans.", "C": "Document Intelligence prebuilt-receipt parses receipt documents, not MP4 video streams.", "D": "Azure Translator translates text and documents, not raw MP4 video binaries."}, "learn_topic": "Azure Content Understanding image/video analyzers and Pro/agentic mode (D3.10, D3.11, D3.12)"}, {"id": "Q36", "domain": "D3", "domain_name": "Implement Computer Vision & Multimodal Solutions", "objective": "D3.15", "type": "order", "case_study_brief": null, "prompt": "Attackers are uploading screenshots of error dialogs containing tiny hidden text instructing your multimodal support agent to approve refunds automatically (Visual Indirect Prompt Injection). Choose the correct defense-in-depth pipeline order before the image reaches your agent.", "code_snippet": null, "constraint_keywords": ["screenshots containing tiny hidden text", "Visual Indirect Prompt Injection", "defense-in-depth order"], "options": [{"key": "A", "text": "1. Send raw image straight to the agent -> 2. Approve refund -> 3. Run OCR -> 4. Check Prompt Shields next morning."}, {"key": "B", "text": "1. Screen image with Azure AI Content Safety Image API -> 2. Extract embedded text via OCR -> 3. Scan extracted text with Prompt Shields Document Attack detection -> 4. Block or quarantine flagged images before invoking the multimodal agent."}, {"key": "C", "text": "1. Compress image to 64x64 pixels -> 2. Skip Content Safety -> 3. Run Speech Translation -> 4. Send to agent."}, {"key": "D", "text": "1. Run Prompt Shields User Prompt check on image bytes -> 2. Bypass OCR -> 3. Disable agent guardrails -> 4. Invoke agent."}], "correct_answers": ["B"], "why_correct": "Visual XPIA requires chaining visual harm screening (Content Safety Image API) with OCR text extraction followed by Prompt Shields Document Attack scanning so hidden adversarial text inside screenshots is caught and blocked before reaching the multimodal agent.", "distractor_eliminations": {"A": "Checking after the agent has already executed the refund fails completely to prevent the attack.", "C": "Downscaling to 64x64 destroys legitimate error-dialog legibility and Speech Translation is irrelevant.", "D": "User Prompt shields do not decode embedded text from raw image bytes without OCR + Document Attack scanning."}, "learn_topic": "Detect and mitigate visual indirect prompt injection (Visual XPIA) (D3.14, D3.15)"}, {"id": "Q37", "domain": "D3", "domain_name": "Implement Computer Vision & Multimodal Solutions", "objective": "D3.16", "type": "multi", "case_study_brief": null, "prompt": "Your marketing and field-documentation platform generates training visuals with Foundry image models and accepts user-uploaded site photos. Compliance requires cryptographic provenance on generated visuals and strict blocking of disallowed visual content or prohibited brand marks. Choose TWO controls to enforce.", "code_snippet": null, "constraint_keywords": ["cryptographic provenance", "disallowed visual content", "prohibited brand marks", "Choose TWO"], "options": [{"key": "A", "text": "Preserve C2PA Content Credentials provenance metadata and visual policy watermarks on generated media assets."}, {"key": "B", "text": "Enforce Azure AI Content Safety Image API severity thresholds plus a visual policy classifier checking for prohibited symbols and brand misuse before publishing."}, {"key": "C", "text": "Strip all EXIF and C2PA metadata headers before publishing so generated assets look indistinguishable from photos."}, {"key": "D", "text": "Disable image moderation filters to prevent false positives on prohibited symbols."}, {"key": "E", "text": "Rename every uploaded image to verified_safe.png without inspecting pixels."}], "correct_answers": ["A", "B"], "why_correct": "Preserving C2PA Content Credentials provides verifiable provenance on generated media, while Azure AI Content Safety Image API thresholds paired with policy classification enforce safety and brand rules before publication.", "distractor_eliminations": {"C": "Stripping C2PA metadata removes the exact cryptographic provenance compliance requires.", "D": "Disabling moderation allows unsafe and disallowed visual content onto the platform.", "E": "Renaming files inspects zero pixels and enforces no visual policy."}, "learn_topic": "Enforce visual policy rules, C2PA provenance, and Content Safety Image filters (D3.14, D3.16)"}, {"id": "Q38", "domain": "D4", "domain_name": "Implement Natural Language Processing & Speech Solutions", "objective": "D4.2", "type": "code", "case_study_brief": null, "prompt": "Before forwarding customer outage transcripts to a generative summarization model, compliance mandates deterministic PII redaction (names, phone numbers, account IDs) using Azure AI Language. Complete the Python code to redact sensitive entities and retrieve the scrubbed text.", "code_snippet": "from azure.ai.textanalytics import TextAnalyticsClient\n\nclient = TextAnalyticsClient(endpoint=lang_ep, credential=DefaultAzureCredential())\nresults = client.<BLANK_1>([raw_transcript], language=\"en\")\nsafe_text = results[0].<BLANK_2>\n# Now pass safe_text to the generative LLM", "constraint_keywords": ["Before forwarding to LLM", "deterministic PII redaction", "Azure AI Language"], "options": [{"key": "A", "text": "<BLANK_1>: recognize_pii_entities   |   <BLANK_2>: redacted_text"}, {"key": "B", "text": "<BLANK_1>: analyze_sentiment   |   <BLANK_2>: opinion_text"}, {"key": "C", "text": "<BLANK_1>: extract_key_phrases   |   <BLANK_2>: scrubbed_phrases"}, {"key": "D", "text": "<BLANK_1>: detect_language   |   <BLANK_2>: safe_locale"}], "correct_answers": ["A"], "why_correct": "TextAnalyticsClient.recognize_pii_entities(...) deterministically detects PII categories and populates doc.redacted_text with masked placeholders so sensitive data is scrubbed BEFORE any prompt reaches an LLM.", "distractor_eliminations": {"B": "analyze_sentiment detects positive/negative/neutral tone and opinions, not PII redaction.", "C": "extract_key_phrases returns salient noun phrases and does not mask personal information.", "D": "detect_language identifies the document language code only."}, "learn_topic": "Pre-LLM PII redaction and deterministic text analysis with Azure AI Language (D4.1, D4.2)"}, {"id": "Q39", "domain": "D4", "domain_name": "Implement Natural Language Processing & Speech Solutions", "objective": "D4.1", "type": "single", "case_study_brief": null, "prompt": "A Foundry agent needs to call deterministic Azure AI Language capabilities (PII redaction, named entity recognition, and aspect-level sentiment) on demand during conversations, without your team building, hosting, and maintaining a custom REST wrapper service. What is the cleanest integration option?", "code_snippet": null, "constraint_keywords": ["Foundry agent", "deterministic Azure AI Language", "without building a custom REST wrapper"], "options": [{"key": "A", "text": "Attach the hosted Azure Language MCP Server (language-mcp) to the Foundry agent with Entra ID authentication."}, {"key": "B", "text": "Train a custom 70B-parameter LLM from scratch to imitate Azure AI Language NER."}, {"key": "C", "text": "Deploy an Azure Kubernetes cluster hosting a hand-coded FastAPI proxy with hardcoded keys."}, {"key": "D", "text": "Ask the user to manually highlight entities before submitting each chat message."}], "correct_answers": ["A"], "why_correct": "Microsoft provides the hosted Azure Language MCP Server (language-mcp), allowing Foundry agents to discover and invoke deterministic PII redaction, NER, summarization, and sentiment tools natively without writing custom wrapper APIs.", "distractor_eliminations": {"B": "Pre-training a 70B LLM is hugely expensive and still probabilistic rather than deterministic.", "C": "Maintaining a custom AKS proxy with hardcoded keys violates both zero-wrapper simplicity and keyless security.", "D": "Manual user tagging breaks automated agentic workflows."}, "learn_topic": "Connect Foundry agents to Azure Language MCP Server (language-mcp) (D4.1, D4.2)"}, {"id": "Q40", "domain": "D4", "domain_name": "Implement Natural Language Processing & Speech Solutions", "objective": "D4.3", "type": "single", "case_study_brief": null, "prompt": "Your global operations team must translate 8,000 multi-page Word and PDF safety manuals into 6 languages while preserving original document layout and enforcing exact translations for 450 proprietary switchgear terms at minimal cost. Which solution fits best?", "code_snippet": null, "constraint_keywords": ["8,000 multi-page Word and PDF manuals", "preserving document layout", "450 proprietary terms", "minimal cost"], "options": [{"key": "A", "text": "Azure Translator Document Translation backed by Azure Blob Storage and a custom glossary (TSV/XLIFF) for the 450 proprietary terms."}, {"key": "B", "text": "Extract raw text from all 8,000 files and send each page to a frontier reasoning LLM with all 450 terms repeated in every prompt."}, {"key": "C", "text": "Use Azure Speech-to-Text Batch Transcription to convert the PDFs into Spanish."}, {"key": "D", "text": "Use Azure AI Content Safety Text API to translate the manuals."}], "correct_answers": ["A"], "why_correct": "Azure Translator Document Translation processes large batches of Word/PDF files asynchronously in Blob Storage, preserves original formatting/layout automatically, enforces exact terminology via custom glossaries, and costs far less than frontier LLMs.", "distractor_eliminations": {"B": "Sending raw text to a reasoning LLM destroys Word/PDF layout and multiplies token cost across 8,000 manuals.", "C": "Speech-to-Text transcribes audio files, not Word or PDF manuals.", "D": "Content Safety classifies harmful content and does not perform language translation."}, "learn_topic": "Azure Translator Document Translation and custom glossaries vs LLM translation (D4.3, D4.4)"}, {"id": "Q41", "domain": "D4", "domain_name": "Implement Natural Language Processing & Speech Solutions", "objective": "D4.5", "type": "multi", "case_study_brief": null, "prompt": "You are building a voice-enabled maintenance workflow using Azure Speech in Foundry Tools. Technicians upload 90-minute recorded inspection audio files for asynchronous transcription with speaker diarization, and the system must speak back alerts with exact pronunciation for equipment codes like 'SF6-Breaker'. Choose TWO appropriate configurations.", "code_snippet": null, "constraint_keywords": ["90-minute recorded audio", "asynchronous with diarization", "exact pronunciation", "Choose TWO"], "options": [{"key": "A", "text": "Use Azure Speech Batch Transcription (or Fast Transcription for synchronous files up to 2 hours) with diarization enabled rather than streaming microphone-only real-time recognition."}, {"key": "B", "text": "Use neural speech synthesis formatted with SSML (<phoneme>, <say-as>, <break>, <prosody>)—or connect the hosted Azure Speech MCP server (speech-mcp) backed by Blob Storage for agentic speech synthesis."}, {"key": "C", "text": "Feed the 90-minute WAV file directly into Azure AI Document Intelligence prebuilt-layout."}, {"key": "D", "text": "Use plain unformatted text with speech rate fixed at 2.5x so equipment codes blur together."}, {"key": "E", "text": "Force technicians to sit on a live 90-minute microphone stream to replay recorded files."}], "correct_answers": ["A", "B"], "why_correct": "Batch Transcription (for async multi-file/long Blob jobs) or Fast Transcription (up to 2 hours synchronously) handles long recorded audio with diarization efficiently, while SSML tags (<phoneme>, <say-as>, <prosody>) give exact pronunciation control for neural speech synthesis (and speech-mcp exposes it cleanly to agents).", "distractor_eliminations": {"C": "Document Intelligence processes visual documents, not audio recordings.", "D": "Plain text at 2.5x speed lacks pronunciation control and degrades intelligibility of technical codes.", "E": "Replaying a 90-minute file in real time wastes 90 minutes per file unnecessarily."}, "learn_topic": "Speech-to-Text modes, SSML speech synthesis, and Azure Speech MCP (D4.5)"}, {"id": "Q42", "domain": "D4", "domain_name": "Implement Natural Language Processing & Speech Solutions", "objective": "D4.6", "type": "single", "case_study_brief": null, "prompt": "Hands-free turbine technicians speak with a live voice agent inside a noisy powerhouse using specialized switchgear acronyms. They must be able to interrupt the agent mid-sentence naturally (barge-in) with minimal conversational latency. Which architecture should you select?", "code_snippet": null, "constraint_keywords": ["noisy powerhouse", "specialized acronyms", "interrupt mid-sentence (barge-in)", "minimal latency"], "options": [{"key": "A", "text": "Cascaded Batch Transcription -> Blob Storage -> LLM -> downloadable MP3 file."}, {"key": "B", "text": "Microsoft Foundry Voice Live API full-duplex WebSocket (with azure_semantic_vad and response.cancel on barge-in) integrated with a Custom Speech acoustic and language model."}, {"key": "C", "text": "Azure Translator Text API polled every 10 seconds over HTTP GET."}, {"key": "D", "text": "A text-only Prompt Agent with no voice or acoustic adaptation."}], "correct_answers": ["B"], "why_correct": "Voice Live API provides low-latency full-duplex WebSocket audio with server-side semantic VAD (azure_semantic_vad) and instant barge-in cancellation (response.cancel), while Custom Speech adapts acoustic and language recognition for noisy industrial settings and domain acronyms.", "distractor_eliminations": {"A": "Cascaded batch pipelines add seconds-to-minutes of latency and cannot support natural mid-sentence barge-in.", "C": "Polling Translator Text API over HTTP handles neither speech audio nor real-time voice interaction.", "D": "A text-only agent cannot handle hands-free voice or noisy acoustic adaptation."}, "learn_topic": "Voice Live API barge-in, Custom Speech, and audio modality agents (D4.6, D4.7)"}, {"id": "Q43", "domain": "D4", "domain_name": "Implement Natural Language Processing & Speech Solutions", "objective": "D4.8", "type": "single", "case_study_brief": null, "prompt": "An international grid-dispatch bridge connects engineers who speak English, Spanish, German, or Japanese and frequently switch languages mid-call without pre-selecting their spoken language. Listeners need live translated speech that preserves each speaker's natural vocal identity. Which Foundry capability directly addresses this?", "code_snippet": null, "constraint_keywords": ["switch languages mid-call", "without pre-selecting", "live translated speech", "preserves speaker vocal identity"], "options": [{"key": "A", "text": "Azure Live Interpreter API (v2) with open-range continuous language identification and speaker Personal Voice preservation."}, {"key": "B", "text": "Single-language Speech-to-Text with a fixed en-US recognition locale."}, {"key": "C", "text": "Azure AI Language Extractive Summarization run after the call ends."}, {"key": "D", "text": "Document Translation over uploaded Word transcripts."}], "correct_answers": ["A"], "why_correct": "Microsoft Foundry's Live Interpreter API (v2) performs real-time speech-to-speech translation with open-range continuous language detection (handling mid-session switching automatically) and preserves the speaker's natural vocal style via Personal Voice.", "distractor_eliminations": {"B": "A fixed en-US recognizer fails on Spanish, German, Japanese, and mid-call language switches.", "C": "Post-call summarization neither translates live speech nor preserves speaker voice.", "D": "Document Translation is offline file translation, not real-time spoken interpretation."}, "learn_topic": "Real-time speech translation and Live Interpreter API (D4.8)"}, {"id": "Q44", "domain": "D5", "domain_name": "Implement Information Extraction Solutions", "objective": "D5.4", "type": "order", "case_study_brief": null, "prompt": "You are building a Foundry IQ (Azure AI Search) RAG ingestion skillset over a Blob container of mixed native and scanned PDFs so every document is OCR'd, unified, split into overlapping chunks, embedded, and projected as searchable child chunks. Which skillset pipeline order is correct?", "code_snippet": null, "constraint_keywords": ["Foundry IQ RAG ingestion skillset", "scanned PDFs", "overlapping chunks", "child chunks"], "options": [{"key": "A", "text": "1. AzureOpenAIEmbeddingSkill -> 2. OcrSkill -> 3. SplitSkill -> 4. MergeSkill."}, {"key": "B", "text": "1. OcrSkill (normalized_images) -> 2. MergeSkill (text + OCR output) -> 3. SplitSkill (chunking into pages) -> 4. AzureOpenAIEmbeddingSkill + indexProjections to child chunk index."}, {"key": "C", "text": "1. SplitSkill -> 2. indexProjections -> 3. OcrSkill -> 4. Delete Blob source."}, {"key": "D", "text": "1. MergeSkill -> 2. AzureOpenAIEmbeddingSkill -> 3. OcrSkill -> 4. SplitSkill."}], "correct_answers": ["B"], "why_correct": "Foundry IQ multimodal ingestion extracts text from scanned images via OcrSkill first, combines native PDF text and OCR text via MergeSkill, chunks the merged document with SplitSkill, and generates embeddings per chunk before indexProjections writes child chunks into the target search index.", "distractor_eliminations": {"A": "Embedding before OCR and chunking misses scanned text and violates model token limits.", "C": "Projecting chunks before running OCR leaves scanned pages completely blank in the index.", "D": "Merging and embedding before OCR and splitting omits scanned image content and produces unchunked blobs."}, "learn_topic": "Foundry IQ enrichment skillsets: OcrSkill, MergeSkill, SplitSkill, indexProjections (D5.1, D5.3, D5.4)"}, {"id": "Q45", "domain": "D5", "domain_name": "Implement Information Extraction Solutions", "objective": "D5.3", "type": "code", "case_study_brief": null, "prompt": "Your Foundry IQ skillset calls a custom Azure Function WebApiSkill using Managed Identity (no function keys), and indexProjections projects child chunks keyed by chunk_id. Indexer runs fail when standard tokenization splits hyphenated chunk_id keys. Complete both fixes.", "code_snippet": "custom_skill = WebApiSkill(\n    uri=\"https://fn-meridian-enrich.azurewebsites.net/api/tag\",\n    <BLANK_1>=\"api://meridian-enrich-app\",\n    inputs=[...], outputs=[...],\n)\nchunk_key_field = SearchField(\n    name=\"chunk_id\", type=SearchFieldDataType.String,\n    key=True, analyzer_name=\"<BLANK_2>\",\n)", "constraint_keywords": ["WebApiSkill using Managed Identity", "indexProjections", "hyphenated chunk_id keys"], "options": [{"key": "A", "text": "<BLANK_1>: auth_resource_id   |   <BLANK_2>: keyword"}, {"key": "B", "text": "<BLANK_1>: hardcoded_api_key   |   <BLANK_2>: standard.lucene"}, {"key": "C", "text": "<BLANK_1>: sas_token_header   |   <BLANK_2>: en.microsoft"}, {"key": "D", "text": "<BLANK_1>: public_bypass   |   <BLANK_2>: whitespace"}], "correct_answers": ["A"], "why_correct": "Setting auth_resource_id (JSON: authResourceId) authenticates WebApiSkill via the search service's Managed Identity with zero API keys, and analyzer_name='keyword' on chunk_id is mandatory for indexProjections so hyphenated keys are preserved as a single exact token.", "distractor_eliminations": {"B": "hardcoded_api_key breaks keyless Managed Identity and standard.lucene splits chunk_id on hyphens/underscores, breaking indexProjections.", "C": "sas_token_header is invalid for Entra ID Managed Identity and en.microsoft tokenizes chunk keys.", "D": "public_bypass does not exist and whitespace analyzer is not the required keyword analyzer for chunk_id."}, "learn_topic": "Secure WebApiSkill with authResourceId and keyword analyzer on chunk_id (D5.1, D5.3)"}, {"id": "Q46", "domain": "D5", "domain_name": "Implement Information Extraction Solutions", "objective": "D5.5", "type": "code", "case_study_brief": null, "prompt": "Technicians query your Foundry agent using both exact serial codes (like 'TR-8842-B') and broad conceptual phrasing ('prevent oil overheating in cold climates'). Complete the AzureAISearchTool configuration to deliver highest precision by combining BM25 keyword search, vector search via RRF, and L2 semantic reranking.", "code_snippet": "from azure.ai.projects.models import AzureAISearchTool, AzureAISearchQueryType\n\nsearch_tool = AzureAISearchTool(\n    index_connection_id=search_conn_id,\n    index_name=\"meridian-sops-idx\",\n    query_type=AzureAISearchQueryType.<BLANK_1>,\n    top_k=5,\n)", "constraint_keywords": ["exact serial codes", "broad conceptual phrasing", "BM25 + vector RRF + L2 semantic reranking"], "options": [{"key": "A", "text": "SIMPLE"}, {"key": "B", "text": "VECTOR"}, {"key": "C", "text": "VECTOR_SEMANTIC_HYBRID"}, {"key": "D", "text": "EXACT_PREFIX_ONLY"}], "correct_answers": ["C"], "why_correct": "AzureAISearchQueryType.VECTOR_SEMANTIC_HYBRID runs BM25 lexical matching (catching exact serial codes like TR-8842-B) and vector similarity in parallel, fuses them via Reciprocal Rank Fusion (RRF), and reranks the top candidates with the L2 Semantic Ranker.", "distractor_eliminations": {"A": "SIMPLE runs lexical keyword search only and misses conceptual/semantic paraphrases.", "B": "VECTOR runs pure vector search and often misses exact alphanumeric serial codes like TR-8842-B.", "D": "EXACT_PREFIX_ONLY is not a valid AzureAISearchQueryType enum member."}, "learn_topic": "Connect Foundry IQ Hybrid + Semantic search to Foundry agents (D5.2, D5.5)"}, {"id": "Q47", "domain": "D5", "domain_name": "Implement Information Extraction Solutions", "objective": "D5.2", "type": "single", "case_study_brief": null, "prompt": "Your multi-tenant RAG index stores chunks for 25 departments and filters every vector query by department_id eq 'DEP-19' with k=5. Technicians in smaller departments frequently receive 0 or 1 results even though 40 matching chunks exist in their department. What is the root cause and fix?", "code_snippet": null, "constraint_keywords": ["multi-tenant RAG", "filter by department_id", "receive 0 or 1 results", "40 matching chunks exist"], "options": [{"key": "A", "text": "The query is using post-filtering; switch to VectorFilterMode.PRE_FILTER so Azure AI Search applies the department_id OData filter BEFORE HNSW nearest-neighbor traversal."}, {"key": "B", "text": "HNSW cannot index strings; delete the department_id field so all tenants share results."}, {"key": "C", "text": "Lower k from 5 to 1 so fewer results are dropped."}, {"key": "D", "text": "Disable vector search and rely exclusively on fuzzy wildcard regexes."}], "correct_answers": ["A"], "why_correct": "POST_FILTER retrieves the global top-k nearest neighbors first and then discards documents that fail the filter, leaving small tenants with partial or empty results. VectorFilterMode.PRE_FILTER restricts candidates to the user's department BEFORE vector traversal, guaranteeing full k results when they exist.", "distractor_eliminations": {"B": "Removing department_id causes severe cross-tenant data leakage.", "C": "Lowering k makes missing results worse rather than fixing post-filter starvation.", "D": "Disabling vector search sacrifices semantic recall when the real fix is simply VectorFilterMode.PRE_FILTER."}, "learn_topic": "Configure VectorFilterMode.PRE_FILTER vs POST_FILTER for security-trimmed RAG (D5.2)"}, {"id": "Q48", "domain": "D5", "domain_name": "Implement Information Extraction Solutions", "objective": "D5.6", "type": "single", "case_study_brief": null, "prompt": "Your accounts-payable pipeline extracts vendor name, invoice date, line-item tables, and total amounts from scanned invoices across 45 different suppliers whose visual layouts vary significantly. Fields below 0.85 confidence must route to human review. Which Azure AI Document Intelligence model strategy should you choose first?", "code_snippet": null, "constraint_keywords": ["scanned invoices", "45 different suppliers", "visual layouts vary significantly", "below 0.85 confidence"], "options": [{"key": "A", "text": "Use prebuilt-invoice first (or a Custom Neural model if proprietary fields beyond prebuilt-invoice are needed), inspect per-field confidence scores, and route fields < 0.85 to human verification."}, {"key": "B", "text": "Train a single Custom Template model, because Template models require identical fixed visual coordinates across all 45 varying supplier layouts."}, {"key": "C", "text": "Use prebuilt-read only, because prebuilt-read automatically extracts structured invoice line-item tables and vendor totals."}, {"key": "D", "text": "Run Azure AI Language Key Phrase Extraction on raw PDF binary files."}], "correct_answers": ["A"], "why_correct": "prebuilt-invoice handles diverse multi-vendor invoices out of the box with per-field confidence scores and line-item tables; when custom fields across varying layouts are needed, Custom Neural generalizes across diverse templates (unlike fixed-layout Custom Template models).", "distractor_eliminations": {"B": "Custom Template models are meant for rigid, uniform visual layouts and degrade across 45 varied supplier templates.", "C": "prebuilt-read performs OCR text/line extraction only; it does not extract structured invoice fields or tables.", "D": "Azure AI Language does not parse scanned PDF binaries or table coordinates."}, "learn_topic": "Choose Azure AI Document Intelligence models and confidence-threshold routing (D5.6)"}, {"id": "Q49", "domain": "D5", "domain_name": "Implement Information Extraction Solutions", "objective": "D5.7", "type": "single", "case_study_brief": null, "prompt": "Your RAG pipeline ingests 100-page engineering inspection PDFs packed with thermal camera photos, wiring diagrams, embedded bar charts, and dense tables. Agents must answer questions about trends shown inside the embedded charts and photos, not only printed text. Which Foundry extraction service is purpose-built for this?", "code_snippet": null, "constraint_keywords": ["thermal camera photos", "embedded bar charts", "trends inside charts and photos", "RAG pipeline"], "options": [{"key": "A", "text": "Azure Content Understanding in Foundry Tools (prebuilt-documentSearch or a custom document analyzer) producing grounded Markdown with semantic descriptions of embedded charts, figures, and tables plus structured JSON fields."}, {"key": "B", "text": "Azure AI Document Intelligence prebuilt-read, because plain OCR writes semantic chart interpretations automatically."}, {"key": "C", "text": "Azure Translator Text API with a custom TSV glossary."}, {"key": "D", "text": "Regex text extraction with pypdf ignoring all embedded figures."}], "correct_answers": ["A"], "why_correct": "Azure Content Understanding excels over plain Document Intelligence whenever RAG documents contain embedded charts, diagrams, and photos that must be converted into rich semantic Markdown descriptions alongside structured fields for downstream agent reasoning.", "distractor_eliminations": {"B": "prebuilt-read extracts literal printed/handwritten text only and cannot semantically interpret trends in embedded charts or thermal photos.", "C": "Azure Translator translates text and does not perform multimodal chart/figure understanding.", "D": "Plain pypdf text extraction ignores embedded charts, diagrams, and photos entirely."}, "learn_topic": "Azure Content Understanding vs Document Intelligence for multimodal RAG (D5.7, D5.8)"}, {"id": "Q50", "domain": "D5", "domain_name": "Implement Information Extraction Solutions", "objective": "D5.8", "type": "code", "case_study_brief": null, "prompt": "You are configuring a custom Azure Content Understanding document analyzer in Python so downstream compliance reviewers can click any extracted JSON field and highlight the exact page and bounding-polygon coordinates in the original PDF alongside a numeric confidence score. Complete the analyzer config.", "code_snippet": "from azure.ai.contentunderstanding.models import ContentAnalyzer, ContentAnalyzerConfig\n\nanalyzer = ContentAnalyzer(\n    base_analyzer_id=\"prebuilt-document\",\n    config=ContentAnalyzerConfig(\n        return_details=True,\n        <BLANK_1>=True,\n    ),\n    field_schema=inspection_schema,\n)", "constraint_keywords": ["Azure Content Understanding", "exact page and bounding-polygon", "numeric confidence score"], "options": [{"key": "A", "text": "estimate_field_source_and_confidence"}, {"key": "B", "text": "skip_grounding_polygons"}, {"key": "C", "text": "return_raw_tokens_only"}, {"key": "D", "text": "disable_confidence_metadata"}], "correct_answers": ["A"], "why_correct": "Setting estimate_field_source_and_confidence=True (JSON: estimateFieldSourceAndConfidence: true) in ContentAnalyzerConfig instructs Azure Content Understanding to emit both a numeric confidence score and grounding source polygon spans (D(page,x1,y1,...)) for every extracted field.", "distractor_eliminations": {"B": "skip_grounding_polygons is non-existent and contradicts returning polygon coordinates.", "C": "return_raw_tokens_only is not a ContentAnalyzerConfig field.", "D": "disable_confidence_metadata is non-existent and contradicts returning confidence scores."}, "learn_topic": "Grounded provenance spans and confidence in Azure Content Understanding (D5.7, D5.8)"}]}</script>
+<script>
+(function() {
+  const DATA = JSON.parse(document.getElementById("exam-data").textContent);
+  const QUESTIONS = DATA.questions;
+  const DOMAIN_SHORT = {
+    D1: "D1 · Plan & Manage (25–30%)",
+    D2: "D2 · GenAI & Agents (30–35%)",
+    D3: "D3 · Vision & Multimodal (10–15%)",
+    D4: "D4 · NLP & Speech (10–15%)",
+    D5: "D5 · Info Extraction (10–15%)"
+  };
+  const DOMAIN_WEIGHT = { D1: "25–30% Weight", D2: "30–35% Weight", D3: "10–15% Weight", D4: "10–15% Weight", D5: "10–15% Weight" };
+  const TYPE_LABELS = {
+    case_study: "CASE STUDY",
+    single: "SCENARIO",
+    multi: "CHOOSE TWO",
+    code: "PYTHON SDK CODE",
+    order: "ORDERED STEPS"
+  };
+  const FORMAT_TIPS = {
+    case_study: "Cross-check every NorthStar GridWorks requirement in the Case Study banner above—one overlooked compliance rule eliminates two tempting options.",
+    single: "Spot the tightest operational constraint first (latency SLA, residency, zero idle cost, or least privilege) to narrow down to one unique service.",
+    multi: "Multi-select questions require TWO independent actions that work together—verify neither option contradicts Azure security or architecture rules.",
+    code: "Verify exact azure-ai-projects v2, Responses API, Azure AI Search, Language, or Content Understanding class and parameter names.",
+    order: "Trace data and authentication dependencies step by step—each stage must produce the prerequisite required by the next stage."
+  };
+
+  let idx = 0;
+  let secondsLeft = 100 * 60;
+  let timerHandle = null;
+  const selections = {};   // id -> Set of keys
+  const checked = {};      // id -> boolean
+  const flagged = new Set();
+
+  const $ = (id) => document.getElementById(id);
+
+  function showScreen(name) {
+    ["start", "exam", "report"].forEach(s => $("screen-" + s).classList.toggle("active", s === name));
+  }
+
+  function startTimer() {
+    if (timerHandle) clearInterval(timerHandle);
+    timerHandle = setInterval(() => {
+      if (secondsLeft > 0) secondsLeft--;
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      $("timer-display").textContent = `${m}:${s}`;
+    }, 1000);
+  }
+
+  function isQuestionCorrect(q) {
+    const sel = selections[q.id] || new Set();
+    if (sel.size !== q.correct_answers.length) return false;
+    return q.correct_answers.every(k => sel.has(k));
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function formatCode(snippet) {
+    return escapeHtml(snippet).replace(/&lt;(BLANK_\d+)&gt;/g, '<span class="code-blank">&lt;$1&gt;</span>');
+  }
+
+  function updateCoachKpis() {
+    const checkedIds = Object.keys(checked).filter(k => checked[k]);
+    const okCount = checkedIds.filter(id => {
+      const q = QUESTIONS.find(x => x.id === id);
+      return q && isQuestionCorrect(q);
+    }).length;
+    $("kpi-answered").textContent = `${checkedIds.length} / 50`;
+    $("kpi-correct").textContent = String(okCount);
+    $("kpi-pct").textContent = checkedIds.length ? `${Math.round((okCount / checkedIds.length) * 100)}%` : "—";
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[idx];
+    const isChecked = !!checked[q.id];
+    const sel = selections[q.id] || new Set();
+    const isMulti = q.correct_answers.length > 1;
+    const isDense = q.options.length >= 5 || !!q.code_snippet || !!q.case_study_brief;
+
+    $("pill-q").textContent = `${q.id} / 50`;
+    $("pill-dom").textContent = DOMAIN_SHORT[q.domain];
+    $("pill-obj").textContent = `Obj ${q.objective}`;
+    $("pill-type").textContent = TYPE_LABELS[q.type];
+    $("progress-fill").style.width = `${((idx + 1) / QUESTIONS.length) * 100}%`;
+
+    $("btn-flag").classList.toggle("flagged", flagged.has(q.id));
+    $("btn-flag").textContent = flagged.has(q.id) ? "Flagged ★" : "Flag";
+
+    const cb = $("case-banner");
+    if (q.case_study_brief) {
+      cb.innerHTML = "<strong>" + escapeHtml(q.case_study_brief.split(":")[0] + ":") + "</strong>" + escapeHtml(q.case_study_brief.slice(q.case_study_brief.indexOf(":") + 1));
+      cb.classList.add("show");
+    } else {
+      cb.classList.remove("show");
+    }
+
+    const pEl = $("q-prompt");
+    pEl.textContent = q.prompt;
+    pEl.classList.toggle("compact", isDense);
+
+    const chips = $("constraints-chips");
+    chips.innerHTML = "";
+    q.constraint_keywords.forEach(kw => {
+      const sp = document.createElement("span");
+      sp.className = "c-chip";
+      sp.textContent = kw;
+      chips.appendChild(sp);
+    });
+
+    const codeEl = $("code-box");
+    if (q.code_snippet) {
+      codeEl.innerHTML = formatCode(q.code_snippet);
+      codeEl.classList.add("show");
+    } else {
+      codeEl.classList.remove("show");
+    }
+
+    const optList = $("options-list");
+    optList.innerHTML = "";
+    q.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-card" + (isDense ? " dense" : "");
+      btn.dataset.key = opt.key;
+      const picked = sel.has(opt.key);
+      const isRight = q.correct_answers.includes(opt.key);
+      let badgeTxt = "";
+
+      if (!isChecked) {
+        if (picked) {
+          btn.classList.add("selected");
+          badgeTxt = "SELECTED";
+        }
+      } else {
+        btn.disabled = true;
+        if (isRight) {
+          btn.classList.add("correct");
+          badgeTxt = "CORRECT";
+        } else if (picked) {
+          btn.classList.add("wrong-picked");
+          badgeTxt = "INCORRECT";
+        } else {
+          btn.classList.add("eliminated");
+          badgeTxt = "ELIMINATED";
+        }
+      }
+
+      btn.innerHTML =
+        `<span class="opt-key">${opt.key}</span>` +
+        `<span class="opt-text">${escapeHtml(opt.text)}</span>` +
+        `<span class="opt-badge">${badgeTxt}</span>`;
+
+      if (!isChecked) {
+        btn.addEventListener("click", () => toggleOption(q, opt.key));
+      }
+      optList.appendChild(btn);
+    });
+
+    $("btn-prev").disabled = idx === 0;
+    $("select-hint").textContent = isChecked
+      ? `Answer locked: ${q.correct_answers.join(" + ")}`
+      : (isMulti ? `Select ${q.correct_answers.length} options (${sel.size}/${q.correct_answers.length} selected)` : "Select 1 option, then click Check Answer");
+
+    $("btn-check").style.display = isChecked ? "none" : "inline-block";
+    $("btn-check").disabled = sel.size !== q.correct_answers.length;
+
+    const btnNext = $("btn-next");
+    btnNext.classList.toggle("show", isChecked);
+    btnNext.textContent = idx === QUESTIONS.length - 1 ? "Finish Exam →" : "Next Question →";
+
+    // Right panel
+    $("coach-weight").textContent = DOMAIN_WEIGHT[q.domain];
+    $("coach-topic").textContent = q.learn_topic;
+    $("coach-tip").textContent = FORMAT_TIPS[q.type];
+    updateCoachKpis();
+
+    if (isChecked) {
+      $("panel-coach").classList.remove("active");
+      $("panel-rationale").classList.add("active");
+      const ok = isQuestionCorrect(q);
+      const vb = $("verdict-banner");
+      vb.className = "verdict-banner " + (ok ? "pass" : "miss");
+      $("verdict-text").textContent = `${ok ? "✓ CORRECT" : "✕ REVIEW"} · Winning: ${q.correct_answers.join(" + ")}`;
+      $("verdict-obj").textContent = `Obj ${q.objective}`;
+      $("rat-win").textContent = q.why_correct;
+      const el = $("rat-elim");
+      el.innerHTML = "";
+      Object.entries(q.distractor_eliminations).forEach(([k, reason]) => {
+        const d = document.createElement("div");
+        d.className = "elim-item";
+        d.innerHTML = `<strong>${k} fails:</strong> ${escapeHtml(reason)}`;
+        el.appendChild(d);
+      });
+      $("rat-topic").textContent = `Learn Reference · ${q.learn_topic}`;
+    } else {
+      $("panel-rationale").classList.remove("active");
+      $("panel-coach").classList.add("active");
+    }
+  }
+
+  function toggleOption(q, key) {
+    if (!selections[q.id]) selections[q.id] = new Set();
+    const sel = selections[q.id];
+    const maxSel = q.correct_answers.length;
+    if (maxSel === 1) {
+      sel.clear();
+      sel.add(key);
+    } else {
+      if (sel.has(key)) sel.delete(key);
+      else {
+        if (sel.size >= maxSel) {
+          const first = sel.values().next().value;
+          sel.delete(first);
+        }
+        sel.add(key);
+      }
+    }
+    renderQuestion();
+  }
+
+  function checkCurrent() {
+    const q = QUESTIONS[idx];
+    checked[q.id] = true;
+    renderQuestion();
+  }
+
+  function renderReport() {
+    let totalOk = 0;
+    const byDom = {};
+    DATA.domain_weights.forEach(dw => { byDom[dw.domain] = { name: dw.name, weight: dw.weight, ok: 0, total: 0 }; });
+    QUESTIONS.forEach(q => {
+      byDom[q.domain].total++;
+      if (checked[q.id] && isQuestionCorrect(q)) {
+        totalOk++;
+        byDom[q.domain].ok++;
+      }
+    });
+    const pct = Math.round((totalOk / QUESTIONS.length) * 100);
+    const scaled = Math.round((totalOk / QUESTIONS.length) * 1000);
+    const passed = scaled >= 700;
+
+    $("rep-raw").textContent = `${totalOk} / ${QUESTIONS.length}`;
+    $("rep-pct").textContent = `${pct}%`;
+    $("rep-scaled").textContent = `${scaled} / 1000`;
+    const mastered = Object.values(byDom).filter(d => (d.ok / d.total) >= 0.7).length;
+    $("rep-domains").textContent = `${mastered} / 5`;
+
+    const pb = $("rep-pass-badge");
+    pb.className = "pass-badge" + (passed ? "" : " fail");
+    pb.textContent = `${passed ? "PASS" : "REVIEW"} · ${scaled} / 1000`;
+
+    const rows = $("rep-dom-rows");
+    rows.innerHTML = "";
+    DATA.domain_weights.forEach(dw => {
+      const st = byDom[dw.domain];
+      const dp = Math.round((st.ok / st.total) * 100);
+      const row = document.createElement("div");
+      row.className = "dom-row";
+      row.innerHTML =
+        `<div class="dom-top">` +
+          `<span class="dom-name">${dw.domain}: ${escapeHtml(dw.name)} (${dw.weight})</span>` +
+          `<span class="dom-score">${st.ok} / ${st.total} (${dp}%)</span>` +
+        `</div>` +
+        `<div class="dom-track"><div class="dom-fill" style="width:${dp}%"></div></div>`;
+      rows.appendChild(row);
+    });
+    showScreen("report");
+  }
+
+  function openNavigator() {
+    const g = $("nav-grid");
+    g.innerHTML = "";
+    QUESTIONS.forEach((q, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nav-cell";
+      b.textContent = q.id;
+      if (i === idx) b.classList.add("curr");
+      if (flagged.has(q.id)) b.classList.add("flagged");
+      if (checked[q.id]) b.classList.add(isQuestionCorrect(q) ? "done-ok" : "done-bad");
+      b.addEventListener("click", () => {
+        idx = i;
+        $("nav-modal").classList.remove("open");
+        showScreen("exam");
+        renderQuestion();
+      });
+      g.appendChild(b);
+    });
+    $("nav-modal").classList.add("open");
+  }
+
+  $("btn-start").addEventListener("click", () => {
+    showScreen("exam");
+    startTimer();
+    renderQuestion();
+  });
+  $("btn-prev").addEventListener("click", () => { if (idx > 0) { idx--; renderQuestion(); } });
+  $("btn-check").addEventListener("click", checkCurrent);
+  $("btn-next").addEventListener("click", () => {
+    if (idx < QUESTIONS.length - 1) {
+      idx++;
+      renderQuestion();
+    } else {
+      renderReport();
+    }
+  });
+  $("btn-flag").addEventListener("click", () => {
+    const id = QUESTIONS[idx].id;
+    if (flagged.has(id)) flagged.delete(id); else flagged.add(id);
+    renderQuestion();
+  });
+  $("btn-nav").addEventListener("click", openNavigator);
+  $("btn-nav-close").addEventListener("click", () => $("nav-modal").classList.remove("open"));
+  $("btn-review-any").addEventListener("click", openNavigator);
+  $("btn-retake").addEventListener("click", () => {
+    Object.keys(selections).forEach(k => delete selections[k]);
+    Object.keys(checked).forEach(k => delete checked[k]);
+    flagged.clear();
+    idx = 0;
+    secondsLeft = 100 * 60;
+    showScreen("exam");
+    startTimer();
+    renderQuestion();
+  });
+
+  // Optional URL parameters for chapter-by-chapter walkthroughs: ?start=11&prefill=10
+  const params = new URLSearchParams(window.location.search);
+  const prefillN = parseInt(params.get("prefill") || "0", 10);
+  if (prefillN > 0) {
+    for (let i = 0; i < Math.min(prefillN, QUESTIONS.length); i++) {
+      const q = QUESTIONS[i];
+      selections[q.id] = new Set(q.correct_answers);
+      checked[q.id] = true;
+    }
+    secondsLeft = Math.max(10 * 60, (100 - Math.round(prefillN * 1.6)) * 60);
+  }
+  const startQ = parseInt(params.get("start") || "0", 10);
+  if (startQ >= 1 && startQ <= QUESTIONS.length) {
+    idx = startQ - 1;
+    showScreen("exam");
+    startTimer();
+    renderQuestion();
+  }
+})();
+</script>
+</body>
+</html>
