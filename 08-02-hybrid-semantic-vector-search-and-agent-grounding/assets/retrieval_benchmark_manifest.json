@@ -1,0 +1,450 @@
+{
+  "elapsed_s": 22.7,
+  "verdict": "PASS",
+  "stage1_index": {
+    "search_service": "srch-meridian-ai103-2rnjgv",
+    "sku": "free",
+    "semantic_tier": "free",
+    "index_name": "idx-meridian-multimodal-iq",
+    "doc_count": 7,
+    "semantic_config": "meridian-semantic-config",
+    "vector_profiles": [
+      "hnsw-meridian-iq",
+      "exhaustive-knn-meridian-iq"
+    ],
+    "index_updated_in_place": false
+  },
+  "stage2_benchmark": {
+    "mode_stats": {
+      "bm25": {
+        "top1_hits": 2,
+        "total_queries": 5,
+        "top1_pct": 40,
+        "recall3_pct": 100,
+        "mrr": 0.7,
+        "mean_reranker": 0.0,
+        "avg_ms": 324
+      },
+      "vector": {
+        "top1_hits": 3,
+        "total_queries": 5,
+        "top1_pct": 60,
+        "recall3_pct": 100,
+        "mrr": 0.8,
+        "mean_reranker": 0.0,
+        "avg_ms": 299
+      },
+      "hybrid": {
+        "top1_hits": 4,
+        "total_queries": 5,
+        "top1_pct": 80,
+        "recall3_pct": 100,
+        "mrr": 0.9,
+        "mean_reranker": 0.0,
+        "avg_ms": 303
+      },
+      "semantic": {
+        "top1_hits": 5,
+        "total_queries": 5,
+        "top1_pct": 100,
+        "recall3_pct": 100,
+        "mrr": 1.0,
+        "mean_reranker": 2.284,
+        "avg_ms": 288
+      }
+    },
+    "per_query": [
+      {
+        "qid": "Q1_SKU",
+        "category": "Exact SKU",
+        "expected": "02_scanned_inspection_sheet_p14.png",
+        "modes": {
+          "bm25": {
+            "titles": [
+              "02_scanned_inspection_sheet_p14.png",
+              "01_meridian_pump_p14_sop.pdf",
+              "01_meridian_pump_p14_sop.pdf"
+            ],
+            "top_score": 6.8503,
+            "reranker_score": 0.0,
+            "latency_ms": 962,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 1,
+            "rr": 1.0
+          },
+          "vector": {
+            "titles": [
+              "02_scanned_inspection_sheet_p14.png",
+              "01_meridian_pump_p14_sop.pdf",
+              "04_pump_p14_diagram.png"
+            ],
+            "top_score": 0.6605,
+            "reranker_score": 0.0,
+            "latency_ms": 332,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 1,
+            "rr": 1.0
+          },
+          "hybrid": {
+            "titles": [
+              "02_scanned_inspection_sheet_p14.png",
+              "01_meridian_pump_p14_sop.pdf",
+              "04_pump_p14_diagram.png"
+            ],
+            "top_score": 0.0333,
+            "reranker_score": 0.0,
+            "latency_ms": 315,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 1,
+            "rr": 1.0
+          },
+          "semantic": {
+            "titles": [
+              "02_scanned_inspection_sheet_p14.png",
+              "01_meridian_pump_p14_sop.pdf",
+              "03_pump_p14_gauge_photo.png"
+            ],
+            "top_score": 0.0333,
+            "reranker_score": 2.872,
+            "latency_ms": 287,
+            "answer_score": 0.985,
+            "answer_text": "MERIDIAN FIELDOPS MAINTENANCE INSPECTION SHEET FORM ID: MF-INS-2026-P14 | SITE: NORTH PLANT BOOSTER BAY ASSET TAG: PUMP P-14 | ISOLATION BREAKER: MCC-4B-P14 MEASURED GAUGE PRESSURE",
+            "caption_text": "MERIDIAN FIELDOPS MAINTENANCE INSPECTION SHEET FORM ID: MF-INS-2026-P14 | SITE: NORTH PLANT BOOSTER BAY ASSET TAG: PUMP P-14 | ISOLATION BREAKER: MCC-4B-P14 MEASURED GAUGE PRESSURE",
+            "rank": 1,
+            "rr": 1.0
+          }
+        }
+      },
+      {
+        "qid": "Q2_VIDEO",
+        "category": "Visual Terms",
+        "expected": "06_video_inspection_log.md",
+        "modes": {
+          "bm25": {
+            "titles": [
+              "06_video_inspection_log.md",
+              "01_meridian_pump_p14_sop.pdf"
+            ],
+            "top_score": 8.7081,
+            "reranker_score": 0.0,
+            "latency_ms": 249,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 1,
+            "rr": 1.0
+          },
+          "vector": {
+            "titles": [
+              "04_pump_p14_diagram.png",
+              "06_video_inspection_log.md",
+              "01_meridian_pump_p14_sop.pdf"
+            ],
+            "top_score": 0.6025,
+            "reranker_score": 0.0,
+            "latency_ms": 282,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 2,
+            "rr": 0.5
+          },
+          "hybrid": {
+            "titles": [
+              "06_video_inspection_log.md",
+              "01_meridian_pump_p14_sop.pdf",
+              "04_pump_p14_diagram.png"
+            ],
+            "top_score": 0.0331,
+            "reranker_score": 0.0,
+            "latency_ms": 345,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 1,
+            "rr": 1.0
+          },
+          "semantic": {
+            "titles": [
+              "06_video_inspection_log.md",
+              "01_meridian_pump_p14_sop.pdf",
+              "04_pump_p14_diagram.png"
+            ],
+            "top_score": 0.0331,
+            "reranker_score": 2.775,
+            "latency_ms": 269,
+            "answer_score": 0.937,
+            "answer_text": "# Meridian FieldOps Video Inspection Log \u2014 Pump P-14  - Source Vide... A gold padlock and red safety tag are clearly visible, indicating lockout-tagout is in effect. - Segment 2 (4",
+            "caption_text": "# Meridian FieldOps Video Inspection Log \u2014 Pump P-14  - Source Video: `pump_p14_two_scene_clean.mp4` - Asset Tag: `PUMP-P14` | Breaker: `MCC-4B-P14` | Compliance: `OSHA 1910.147` -",
+            "rank": 1,
+            "rr": 1.0
+          }
+        }
+      },
+      {
+        "qid": "Q3_RADIO",
+        "category": "Paraphrase",
+        "expected": "05_radio_dispatch_transcript.json",
+        "modes": {
+          "bm25": {
+            "titles": [
+              "02_scanned_inspection_sheet_p14.png",
+              "05_radio_dispatch_transcript.json",
+              "01_meridian_pump_p14_sop.pdf"
+            ],
+            "top_score": 4.9155,
+            "reranker_score": 0.0,
+            "latency_ms": 137,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 2,
+            "rr": 0.5
+          },
+          "vector": {
+            "titles": [
+              "05_radio_dispatch_transcript.json",
+              "02_scanned_inspection_sheet_p14.png",
+              "01_meridian_pump_p14_sop.pdf"
+            ],
+            "top_score": 0.6531,
+            "reranker_score": 0.0,
+            "latency_ms": 352,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 1,
+            "rr": 1.0
+          },
+          "hybrid": {
+            "titles": [
+              "05_radio_dispatch_transcript.json",
+              "02_scanned_inspection_sheet_p14.png",
+              "01_meridian_pump_p14_sop.pdf"
+            ],
+            "top_score": 0.0331,
+            "reranker_score": 0.0,
+            "latency_ms": 233,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 1,
+            "rr": 1.0
+          },
+          "semantic": {
+            "titles": [
+              "05_radio_dispatch_transcript.json",
+              "06_video_inspection_log.md",
+              "02_scanned_inspection_sheet_p14.png"
+            ],
+            "top_score": 0.0331,
+            "reranker_score": 1.795,
+            "latency_ms": 269,
+            "answer_score": 0.885,
+            "answer_text": "{   \"document_type\": \"audio_transcript\",   \"source_audio_file\": \"field_radio_call.wav\",   \"duration_seconds\": 28.48,   \"distinct_speakers\": 2,   \"asset_id\": \"PUMP-P14\",   \"breaker_",
+            "caption_text": "{   \"document_type\": \"audio_transcript\",   \"source_audio_file\": \"field_radio_call.wav\",   \"duration_seconds\": 28.48,   \"distinct_speakers\": 2,   \"asset_id\": \"PUMP-P14\",   \"breaker_",
+            "rank": 1,
+            "rr": 1.0
+          }
+        }
+      },
+      {
+        "qid": "Q4_STROBE",
+        "category": "Paraphrase",
+        "expected": "06_video_inspection_log.md",
+        "modes": {
+          "bm25": {
+            "titles": [
+              "05_radio_dispatch_transcript.json",
+              "06_video_inspection_log.md"
+            ],
+            "top_score": 1.2025,
+            "reranker_score": 0.0,
+            "latency_ms": 135,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 2,
+            "rr": 0.5
+          },
+          "vector": {
+            "titles": [
+              "06_video_inspection_log.md",
+              "01_meridian_pump_p14_sop.pdf",
+              "05_radio_dispatch_transcript.json"
+            ],
+            "top_score": 0.616,
+            "reranker_score": 0.0,
+            "latency_ms": 234,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 1,
+            "rr": 1.0
+          },
+          "hybrid": {
+            "titles": [
+              "06_video_inspection_log.md",
+              "05_radio_dispatch_transcript.json",
+              "01_meridian_pump_p14_sop.pdf"
+            ],
+            "top_score": 0.0331,
+            "reranker_score": 0.0,
+            "latency_ms": 244,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 1,
+            "rr": 1.0
+          },
+          "semantic": {
+            "titles": [
+              "06_video_inspection_log.md",
+              "01_meridian_pump_p14_sop.pdf",
+              "05_radio_dispatch_transcript.json"
+            ],
+            "top_score": 0.0331,
+            "reranker_score": 1.719,
+            "latency_ms": 355,
+            "answer_score": 0.815,
+            "answer_text": "Embedded telemetry snapshot below requires OcrSkill + MergeSkill extraction:   MERIDIAN FIELDOPS PUMP P-14 DISCHARGE GAUGE EAST MANIFOLD STATION \u00b7 MAX SAFE OPERATING LIMIT: 120 PSI",
+            "caption_text": "# Meridian FieldOps Video Inspection Log \u2014 Pump P-14  - Source Video: `pump_p14_two_scene_clean.mp4` - Asset Tag: `PUMP-P14` | Breaker: `MCC-4B-P14` | Compliance: `OSHA 1910.147` -",
+            "rank": 1,
+            "rr": 1.0
+          }
+        }
+      },
+      {
+        "qid": "Q5_STEPS",
+        "category": "Procedural",
+        "expected": "01_meridian_pump_p14_sop.pdf",
+        "modes": {
+          "bm25": {
+            "titles": [
+              "02_scanned_inspection_sheet_p14.png",
+              "01_meridian_pump_p14_sop.pdf",
+              "05_radio_dispatch_transcript.json"
+            ],
+            "top_score": 5.7636,
+            "reranker_score": 0.0,
+            "latency_ms": 136,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 2,
+            "rr": 0.5
+          },
+          "vector": {
+            "titles": [
+              "02_scanned_inspection_sheet_p14.png",
+              "01_meridian_pump_p14_sop.pdf",
+              "04_pump_p14_diagram.png"
+            ],
+            "top_score": 0.6639,
+            "reranker_score": 0.0,
+            "latency_ms": 295,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 2,
+            "rr": 0.5
+          },
+          "hybrid": {
+            "titles": [
+              "02_scanned_inspection_sheet_p14.png",
+              "01_meridian_pump_p14_sop.pdf",
+              "04_pump_p14_diagram.png"
+            ],
+            "top_score": 0.0333,
+            "reranker_score": 0.0,
+            "latency_ms": 378,
+            "answer_score": 0.0,
+            "answer_text": "",
+            "caption_text": "",
+            "rank": 2,
+            "rr": 0.5
+          },
+          "semantic": {
+            "titles": [
+              "01_meridian_pump_p14_sop.pdf",
+              "05_radio_dispatch_transcript.json",
+              "02_scanned_inspection_sheet_p14.png"
+            ],
+            "top_score": 0.0328,
+            "reranker_score": 2.26,
+            "latency_ms": 258,
+            "answer_score": 0.914,
+            "answer_text": "Meridian FieldOps SOP-104: Pump P-14 Overpressure & LOTO  Equipment ID: PUMP-P14 (North Plant East Manifold Booster)  Isolation Breaker: MCC-4B-P14 | Compliance Standard: OSHA 1910",
+            "caption_text": "Meridian FieldOps SOP-104: Pump P-14 Overpressure & LOTO  Equipment ID: PUMP-P14 (North Plant East Manifold Booster)  Isolation Breaker: MCC-4B-P14 | Compliance Standard: OSHA 1910",
+            "rank": 1,
+            "rr": 1.0
+          }
+        }
+      }
+    ],
+    "q5_extractive_answer": {
+      "top_title": "01_meridian_pump_p14_sop.pdf",
+      "reranker_score": 2.26,
+      "answer_score": 0.914,
+      "answer_text": "Meridian FieldOps SOP-104: Pump P-14 Overpressure & LOTO  Equipment ID: PUMP-P14 (North Plant East Manifold Booster)  Isolation Breaker: MCC-4B-P14 | Compliance Standard: OSHA 1910",
+      "caption_text": "Meridian FieldOps SOP-104: Pump P-14 Overpressure & LOTO  Equipment ID: PUMP-P14 (North Plant East Manifold Booster)  Isolation Breaker: MCC-4B-P14 | Compliance Standard: OSHA 1910"
+    },
+    "filter_mode_proof": {
+      "odata_filter": "loto_required eq true and severity eq 'CRITICAL'",
+      "query": "138 PSI discharge gauge over-pressure red danger",
+      "pre_filter_hits": 3,
+      "pre_filter_titles": [
+        "01_meridian_pump_p14_sop.pdf",
+        "02_scanned_inspection_sheet_p14.png",
+        "06_video_inspection_log.md"
+      ],
+      "pre_filter_ms": 272,
+      "post_filter_hits": 1,
+      "post_filter_titles": [
+        "01_meridian_pump_p14_sop.pdf"
+      ],
+      "post_filter_ms": 316
+    },
+    "hnsw_vs_knn": {
+      "hnsw_titles": [
+        "02_scanned_inspection_sheet_p14.png",
+        "01_meridian_pump_p14_sop.pdf",
+        "04_pump_p14_diagram.png"
+      ],
+      "hnsw_ms": 349,
+      "knn_titles": [
+        "02_scanned_inspection_sheet_p14.png",
+        "01_meridian_pump_p14_sop.pdf",
+        "04_pump_p14_diagram.png"
+      ],
+      "knn_ms": 232,
+      "parity_exact": true
+    }
+  },
+  "stage3_agent": {
+    "agent_name": "MeridianFoundryIQAgent",
+    "agent_version": "2",
+    "model": "gpt-4.1-mini",
+    "connection_name": "search-meridian-connection",
+    "query_type": "VECTOR_SEMANTIC_HYBRID",
+    "tool_calls": [
+      "azure_ai_search_call"
+    ],
+    "citations": [
+      "02_scanned_inspection_sheet_p14.png",
+      "06_video_inspection_log.md",
+      "01_meridian_pump_p14_sop.pdf",
+      "05_radio_dispatch_transcript.json"
+    ],
+    "citation_count": 4,
+    "facts_verified": true,
+    "latency_ms": 8405,
+    "answer_preview": "- Required isolation breaker: MCC-4B-P14 - Mechanical seal kit SKU: P14-MS-09 - Bearing temperature on scanned sheet: 82\u00b0C - Segment 2 video changes: Lighting shifts to dimmer, amber emergency lighting; an illuminated wa"
+  }
+}

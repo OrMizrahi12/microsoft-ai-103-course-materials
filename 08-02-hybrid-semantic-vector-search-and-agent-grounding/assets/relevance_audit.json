@@ -1,0 +1,45 @@
+{
+  "elapsed_s": 12.5,
+  "verdict": "PASS",
+  "posture": {
+    "foundry_kind": "AIServices",
+    "foundry_sku": "S0",
+    "foundry_location": "eastus2",
+    "disable_local_auth": true,
+    "search_sku": "free",
+    "semantic_tier": "free",
+    "identity_type": "SystemAssigned",
+    "indexes": [
+      "idx-meridian-multimodal-iq",
+      "idx-meridian-sops",
+      "idx-meridian-sops-rag"
+    ],
+    "semantic_configs": [
+      "meridian-semantic-config"
+    ],
+    "vector_profiles": [
+      "hnsw-meridian-iq",
+      "exhaustive-knn-meridian-iq"
+    ]
+  },
+  "regression_gate": {
+    "top1_hits": 5,
+    "total_queries": 5,
+    "recall3_pct": 100,
+    "mrr": 1.0,
+    "mean_reranker": 2.284,
+    "p95_ms": 1038,
+    "mrr_delta": 0.0,
+    "reranker_delta": 0.0,
+    "gate_pass": true
+  },
+  "filter_and_knn": {
+    "pre_hits": 3,
+    "pre_ms": 982,
+    "post_hits": 1,
+    "post_ms": 218,
+    "hnsw_ms": 330,
+    "knn_ms": 395,
+    "knn_parity": true
+  }
+}

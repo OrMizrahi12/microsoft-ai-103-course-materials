@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian FieldOps AI — Hybrid, Semantic &amp; Vector Search + Agent Grounding (D5.2/D5.4/D5.5)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1018; color: #f0f6fc;
+    font-family: "Ubuntu Sans", system-ui, sans-serif;
+    width: 100vw; height: 100vh; overflow: hidden;
+    padding: 8px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid #1f2937; padding-bottom: 5px; flex-shrink: 0;
+  }
+  header h1 { font-size: 12.2px; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  header .pill {
+    background: #132a1e; border: 1px solid #3fb950; color: #56d364;
+    font-size: 8.6px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 8px; flex: 1; min-height: 0;
+  }
+  .card {
+    background: #111824; border: 1px solid #263244; border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .card.blue { border-color: #58a6ff; }
+  .card.purple { border-color: #bc8cff; }
+  .card.amber { border-color: #d29922; }
+  .card.ok { border-color: #3fb950; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card h2 { font-size: 10.8px; font-weight: 700; color: #f0f6fc; white-space: nowrap; }
+  .tag {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.8px; font-weight: 700;
+    padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+  }
+  .tag.green { color: #56d364; background: #132a1e; }
+  .tag.amber { color: #e3b341; background: #2b220f; }
+  .tag.blue { color: #79c0ff; background: #172438; }
+  .tag.purple { color: #d2a8ff; background: #251936; }
+  .dag {
+    display: flex; align-items: center; justify-content: space-between; gap: 3px;
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 5px 6px;
+  }
+  .node {
+    background: #172438; border: 1px solid #388bfd; color: #c9e4ff;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.6px; font-weight: 700;
+    padding: 3px 4px; border-radius: 4px; text-align: center; flex: 1;
+  }
+  .node.purple { background: #251936; border-color: #a371f7; color: #e6d8ff; }
+  .node.green { background: #132a1e; border-color: #3fb950; color: #a7f3d0; }
+  .arrow { color: #8b949e; font-weight: 700; font-size: 9px; }
+  .kv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .kv { background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 4px 6px; }
+  .kv .k { font-size: 7px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.3px; }
+  .kv .v { font-size: 9.4px; font-weight: 700; color: #f0f6fc; font-family: "Ubuntu Sans Mono", monospace; margin-top: 1px; }
+  .kv .v.green { color: #56d364; }
+  .kv .v.blue { color: #79c0ff; }
+  .kv .v.purple { color: #d2a8ff; }
+  .kv .v.amber { color: #e3b341; }
+  .box {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px;
+    padding: 4.5px 7px; font-size: 8px; line-height: 1.3; color: #d0d7de;
+  }
+  .box.ok { border-color: #238636; color: #c9f7d5; }
+  .box.purple { border-color: #6e40c9; color: #e6d8ff; }
+  .box.amber { border-color: #9e6a03; color: #f6d38b; }
+  .mono { font-family: "Ubuntu Sans Mono", monospace; }
+  .blue { color: #79c0ff; }
+  .green { color: #56d364; }
+  .amber-txt { color: #e3b341; }
+  table { width: 100%; border-collapse: collapse; font-size: 8px; }
+  th, td { text-align: left; padding: 3px 4px; border-bottom: 1px solid #1f2937; }
+  th { color: #8b949e; font-size: 7.2px; text-transform: uppercase; }
+  td.svc { color: #79c0ff; font-weight: 700; font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap; }
+  td.win { color: #56d364; font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; white-space: nowrap; }
+  .pills { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+  .pill-sm {
+    background: #172438; border: 1px solid #2b4469; color: #79c0ff;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.4px;
+    padding: 1.5px 5px; border-radius: 4px;
+  }
+  .pill-sm.green { background: #132a1e; border-color: #238636; color: #56d364; }
+  .pill-sm.amber { background: #2b220f; border-color: #9e6a03; color: #e3b341; }
+  .pill-sm.purple { background: #251936; border-color: #6e40c9; color: #d2a8ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meridian FieldOps AI — Hybrid, Semantic &amp; Vector Search + Agent Grounding (D5.2 / D5.4 / D5.5)</h1>
+  <span class="pill">KEYLESS ENTRA ID · SEMANTIC FREE ($0/MO) · 22.7s LIVE · PASS</span>
+</header>
+
+<div class="grid">
+  <!-- CARD 1: 4-MODE RETRIEVAL BENCHMARK -->
+  <section class="card blue">
+    <div class="card-head">
+      <h2>1. 4-Mode Retrieval Benchmark (5 Golden Queries)</h2>
+      <span class="tag blue">idx-meridian-multimodal-iq · 7 CHUNKS</span>
+    </div>
+    <table>
+      <thead><tr><th>Retrieval Mode</th><th>Top-1</th><th>Recall@3</th><th>MRR</th><th>Reranker</th><th>Avg ms</th></tr></thead>
+      <tbody>
+        <tr><td class="svc">1. Keyword (BM25)</td><td class="mono">2/5 (40%)</td><td class="mono">100%</td><td class="mono">0.700</td><td class="mono">n/a</td><td class="mono">324 ms</td></tr>
+        <tr><td class="svc">2. Pure Vector (HNSW)</td><td class="mono">3/5 (60%)</td><td class="mono">100%</td><td class="mono">0.800</td><td class="mono">n/a</td><td class="mono">299 ms</td></tr>
+        <tr><td class="svc">3. Hybrid (RRF)</td><td class="mono">4/5 (80%)</td><td class="mono">100%</td><td class="mono">0.900</td><td class="mono">n/a</td><td class="mono">303 ms</td></tr>
+        <tr><td class="win">4. Hybrid + Semantic L2</td><td class="win">5/5 (100%)</td><td class="win">100%</td><td class="win">1.000</td><td class="win">2.284</td><td class="win">288 ms</td></tr>
+      </tbody>
+    </table>
+    <div class="box amber mono">
+      <strong>OData PRE_FILTER vs POST_FILTER (loto_required &amp; CRITICAL):</strong>
+      PRE_FILTER = 3/3 hits (272ms) vs POST_FILTER = 1/3 hits (316ms) — zero recall drop!
+    </div>
+    <div class="pills">
+      <span class="pill-sm">HNSW 349ms vs KNN 232ms</span>
+      <span class="pill-sm green">Top-3 Parity: True</span>
+      <span class="pill-sm purple">3,072-dim Cosine</span>
+    </div>
+  </section>
+
+  <!-- CARD 2: SEMANTIC RANKER L2 & RELEVANCE DRIFT GATE -->
+  <section class="card purple">
+    <div class="card-head">
+      <h2>2. Semantic Ranker L2 &amp; Relevance Drift Gate (D1.11)</h2>
+      <span class="tag purple">meridian-semantic-config · FREE TIER</span>
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><div class="k">Top-1 / MRR</div><div class="v green">5/5 · 1.000</div></div>
+      <div class="kv"><div class="k">Mean Reranker</div><div class="v purple">2.284 / 4.0</div></div>
+      <div class="kv"><div class="k">Drift Delta</div><div class="v green">+0.000</div></div>
+      <div class="kv"><div class="k">Audit p95</div><div class="v blue">1,038 ms</div></div>
+    </div>
+    <div class="box purple mono">
+      <strong>Q5 Procedural Lift (Reranker 2.260 · Answer Score 0.914):</strong>
+      Promoted 01_meridian_pump_p14_sop.pdf to #1 over BM25/Vector/Hybrid — "Meridian FieldOps SOP-104: Pump P-14 Overpressure &amp; LOTO · Isolation Breaker: MCC-4B-P14 | OSHA 1910.147"
+    </div>
+    <div class="box ok mono">
+      <strong>Relevance Audit Gate (12.5s · PASS):</strong>
+      disableLocalAuth=True · Search SKU=free ($0/mo) · Semantic=free (1,000/mo) · Indexes=3/3 · MRR &gt;= 0.90 &amp; Reranker &gt;= 2.00 verified.
+    </div>
+    <div class="pills">
+      <span class="pill-sm purple">query_caption=extractive</span>
+      <span class="pill-sm purple">query_answer=extractive|count-2</span>
+      <span class="pill-sm green">Drift Gate: PASS</span>
+    </div>
+  </section>
+
+  <!-- CARD 3: FOUNDRY AGENT AGENTIC GROUNDING -->
+  <section class="card amber">
+    <div class="card-head">
+      <h2>3. Foundry Agent (MeridianFoundryIQAgent v2)</h2>
+      <span class="tag amber">VECTOR_SEMANTIC_HYBRID · 8,405ms</span>
+    </div>
+    <div class="dag">
+      <div class="node">User Incident<br>Pump P-14</div><span class="arrow">&rarr;</span>
+      <div class="node purple">Foundry Agent<br>gpt-4.1-mini</div><span class="arrow">&rarr;</span>
+      <div class="node">AzureAISearchTool<br>Keyless Conn</div><span class="arrow">&rarr;</span>
+      <div class="node green">4 Multimodal<br>Citations</div>
+    </div>
+    <div class="box mono">
+      <strong>4 Grounded url_citation Files (search-meridian-connection):</strong>
+      01_meridian_pump_p14_sop.pdf (PDF) · 02_scanned_inspection_sheet_p14.png (OCR) · 05_radio_dispatch_transcript.json (Audio) · 06_video_inspection_log.md (Video)
+    </div>
+    <div class="box ok mono">
+      <strong>Verified Cross-Modal Facts (facts_verified=True):</strong>
+      Breaker MCC-4B-P14 · Seal Kit P14-MS-09 · Bearing 82&deg;C (from PNG pixels) · Video Segment 2 dimmer amber emergency lighting + active warning beacon.
+    </div>
+    <div class="pills">
+      <span class="pill-sm amber">azure_ai_search_call</span>
+      <span class="pill-sm green">Zero API Keys</span>
+      <span class="pill-sm">top_k=4 · Entra ID</span>
+    </div>
+  </section>
+
+  <!-- CARD 4: EXAM AI-103 DECISION MATRIX -->
+  <section class="card ok">
+    <div class="card-head">
+      <h2>4. Exam AI-103 D5.2 / D5.4 / D5.5 / D1.3 / D1.11 Matrix</h2>
+      <span class="tag green">RELEVANCE AUDIT: PASS</span>
+    </div>
+    <table>
+      <thead><tr><th>Retrieval Pattern</th><th>Azure Mechanism</th><th>Best Fit on Exam</th></tr></thead>
+      <tbody>
+        <tr><td class="svc">BM25 vs Vector</td><td class="mono">Lexical TF-IDF vs Cosine HNSW</td><td>Fuse both via Hybrid RRF</td></tr>
+        <tr><td class="svc">Hybrid + Semantic</td><td class="mono">RRF + L2 Reranker + Captions</td><td>Top-1 RAG accuracy &amp; MRR</td></tr>
+        <tr><td class="svc">PRE_FILTER Mode</td><td class="mono">VectorFilterMode.PRE_FILTER</td><td>Strict RBAC / LOTO filters</td></tr>
+        <tr><td class="svc">HNSW vs KNN</td><td class="mono">exhaustive=False vs True</td><td>Scale ANN vs exact recall</td></tr>
+        <tr><td class="svc">Agent Grounding</td><td class="mono">AzureAISearchTool + Citations</td><td>Foundry IQ agentic RAG</td></tr>
+      </tbody>
+    </table>
+    <div class="pills">
+      <span class="pill-sm green">D5.2 Hybrid+Semantic</span>
+      <span class="pill-sm blue">D5.4 Profiles+PRE_FILTER</span>
+      <span class="pill-sm amber">D5.5 Agentic RAG</span>
+      <span class="pill-sm purple">D1.11 Drift Monitoring</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>
