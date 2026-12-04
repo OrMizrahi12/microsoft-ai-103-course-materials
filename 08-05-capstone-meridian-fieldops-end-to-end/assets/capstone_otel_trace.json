@@ -1,0 +1,213 @@
+{
+  "service": "meridian-fieldops-capstone",
+  "project": "meridian-fieldops-proj",
+  "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+  "span_count": 12,
+  "total_tokens": 8148,
+  "elapsed_s": 50.4,
+  "spans": [
+    {
+      "name": "d1.language_pii_redaction",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "3fa30385f9612324",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358490616042029,
+      "end_time_ns": 1796358495821773678,
+      "duration_ms": 5206,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D1_Governance_D4_Language",
+        "meridian.pii_entities_redacted": 4,
+        "meridian.latency_ms": 5206
+      }
+    },
+    {
+      "name": "d1.content_safety_and_prompt_shields",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "326bb7d492c37cdf",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358495821913871,
+      "end_time_ns": 1796358500596965091,
+      "duration_ms": 4775,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D1_ResponsibleAI_D3_VisualSafety",
+        "meridian.max_text_harm": 0,
+        "meridian.max_image_harm": 0,
+        "meridian.prompt_shield_clean": true,
+        "meridian.latency_ms": 4775
+      }
+    },
+    {
+      "name": "d3.vision_gauge_inspection",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "e3901079aae1ca5d",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358500597142100,
+      "end_time_ns": 1796358503923532693,
+      "duration_ms": 3326,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D3_ComputerVision",
+        "gen_ai.request.model": "gpt-4.1-mini",
+        "gen_ai.usage.total_tokens": 1746,
+        "meridian.gauge_psi": 138.0,
+        "meridian.latency_ms": 3326
+      }
+    },
+    {
+      "name": "d4.direct_audio_reasoning",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "3ced537db0ae93a3",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358503923678752,
+      "end_time_ns": 1796358507837471859,
+      "duration_ms": 3914,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D4_NLP_AudioModality",
+        "gen_ai.request.model": "gpt-audio-mini",
+        "gen_ai.usage.total_tokens": 381,
+        "meridian.vocal_urgency": "URGENT",
+        "meridian.latency_ms": 3912
+      }
+    },
+    {
+      "name": "d5.content_understanding_pdf",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "a3d821726b60ff0f",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358507837762321,
+      "end_time_ns": 1796358524391513507,
+      "duration_ms": 16554,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D5_ContentUnderstanding",
+        "meridian.analyzer_id": "meridian_inspection_doc_analyzer",
+        "meridian.grounded_fields": 7,
+        "meridian.mean_confidence": 0.952,
+        "meridian.latency_ms": 16547
+      }
+    },
+    {
+      "name": "d5.foundry_iq_hybrid_semantic_rag",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "f5bca7c8889694ec",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358524392446655,
+      "end_time_ns": 1796358526434570576,
+      "duration_ms": 2042,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D5_FoundryIQ_RAG",
+        "meridian.search_index": "idx-meridian-multimodal-iq",
+        "meridian.vector_filter_mode": "PRE_FILTER",
+        "meridian.rag_hits": 3,
+        "meridian.top_reranker_score": 3.034,
+        "meridian.latency_ms": 2042
+      }
+    },
+    {
+      "name": "d2.agent1_multimodal_intake",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "040f3355bf2a60bc",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358526435780944,
+      "end_time_ns": 1796358532040074804,
+      "duration_ms": 5604,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D2_MultiAgent",
+        "gen_ai.agent.name": "MultimodalIntakeSpecialist",
+        "gen_ai.request.model": "gpt-4.1-mini",
+        "gen_ai.usage.total_tokens": 895,
+        "meridian.latency_ms": 5604
+      }
+    },
+    {
+      "name": "d2.agent2_foundry_iq_dispatch",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "5d3e92ce031f603b",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358532040163051,
+      "end_time_ns": 1796358536365981901,
+      "duration_ms": 4326,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D2_MultiAgent_RAG",
+        "gen_ai.agent.name": "FoundryIQDispatchAgent",
+        "gen_ai.request.model": "gpt-4.1-mini",
+        "gen_ai.usage.total_tokens": 1938,
+        "meridian.latency_ms": 4326
+      }
+    },
+    {
+      "name": "d2.agent3_safety_governance_critic",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "e7bc3c4d3a56b680",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358536366078251,
+      "end_time_ns": 1796358538520544474,
+      "duration_ms": 2154,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D2_Reflection_D1_Governance",
+        "gen_ai.agent.name": "SafetyGovernanceCritic",
+        "gen_ai.request.model": "gpt-4.1-mini",
+        "gen_ai.usage.total_tokens": 1373,
+        "meridian.osha_compliant": true,
+        "meridian.latency_ms": 2154
+      }
+    },
+    {
+      "name": "d2.hitl_approval_gate",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "a7d0bd8c2bca88bd",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358538520728220,
+      "end_time_ns": 1796358538520891273,
+      "duration_ms": 0,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D2_HITL_D1_Audit",
+        "meridian.hitl_approved_by": "ShiftSupervisor-OPS1",
+        "meridian.hitl_status": "APPROVED",
+        "meridian.audit_sha256_prefix": "cc26536f37a61bba"
+      }
+    },
+    {
+      "name": "d2.automated_eval_gate",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "ddff43bcbab5322d",
+      "parent_span_id": "cc75343d9d25ed8b",
+      "start_time_ns": 1796358538521058994,
+      "end_time_ns": 1796358540954037126,
+      "duration_ms": 2433,
+      "status": "OK",
+      "attributes": {
+        "meridian.domain": "D2_Evaluation_D1_ResponsibleAI",
+        "gen_ai.request.model": "gpt-4.1-mini",
+        "gen_ai.usage.total_tokens": 1815,
+        "meridian.eval_gate_pass": true,
+        "meridian.groundedness_score": 5.0,
+        "meridian.latency_ms": 2433
+      }
+    },
+    {
+      "name": "capstone.meridian_incident_pipeline",
+      "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+      "span_id": "cc75343d9d25ed8b",
+      "parent_span_id": null,
+      "start_time_ns": 1796358490612791761,
+      "end_time_ns": 1796358540954120318,
+      "duration_ms": 50341,
+      "status": "OK",
+      "attributes": {
+        "meridian.platform": "Meridian FieldOps AI",
+        "meridian.foundry_resource": "aif-meridian-ai103-2rnjgv",
+        "meridian.search_index": "idx-meridian-multimodal-iq",
+        "meridian.verdict": "PASS"
+      }
+    }
+  ]
+}

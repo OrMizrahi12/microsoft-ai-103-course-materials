@@ -1,0 +1,43 @@
+{
+  "verdict": "PASS",
+  "elapsed_s": 7.9,
+  "live_posture": {
+    "latency_ms": 7877,
+    "foundry_kind": "AIServices",
+    "foundry_sku": "S0",
+    "location": "eastus2",
+    "disable_local_auth": true,
+    "search_sku": "free",
+    "semantic_tier": "free",
+    "deployments_count": 7,
+    "required_deployments_present": true,
+    "paid_ptu_endpoints": 0,
+    "custom_analyzer_status": "ready",
+    "idle_cost_usd_per_day": 0.0,
+    "passed": true
+  },
+  "invariants": {
+    "zero_pii_leak": true,
+    "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+    "span_count": 12,
+    "root_spans": 1,
+    "child_spans": 11,
+    "all_spans_ok": true,
+    "otel_valid": true,
+    "total_tokens": 8148,
+    "domain_checks": {
+      "D1_Plan_Manage_Safety": true,
+      "D3_Vision_Multimodal": true,
+      "D4_NLP_Direct_Audio": true,
+      "D5_Extraction_FoundryIQ": true,
+      "D2_Agents_HITL_OTel_Eval": true
+    },
+    "domains_passed": 5,
+    "domains_total": 5,
+    "eval_gate_verdict": "PASS",
+    "groundedness_score": 5.0,
+    "provenance_matched": "6/6",
+    "osha_checks": "9/9",
+    "all_invariants_passed": true
+  }
+}

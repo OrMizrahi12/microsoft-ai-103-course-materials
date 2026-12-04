@@ -1,0 +1,257 @@
+{
+  "platform": "Meridian FieldOps AI \u2014 Flagship 5-Domain Capstone",
+  "resource": "aif-meridian-ai103-2rnjgv",
+  "project": "meridian-fieldops-proj",
+  "search_index": "idx-meridian-multimodal-iq",
+  "auth_mode": "Keyless Microsoft Entra ID (DefaultAzureCredential)",
+  "idle_cost_usd_per_day": 0.0,
+  "elapsed_s": 50.4,
+  "verdict": "PASS",
+  "domain1_safety_pii": {
+    "pii_ms": 5206,
+    "safety_ms": 4775,
+    "pii_entities_redacted": 4,
+    "pii_categories": [
+      "Email",
+      "Person",
+      "PersonType",
+      "PhoneNumber"
+    ],
+    "redacted_note": "******** *********** (phone ************, **************************) reports critical discharge pressure surge and bearing whine on PUMP-P14. Prepare OSHA 1910.147 lockout on breaker MCC-4B-P14, isolate valve V14, and stage overhaul kit P14-MS-09.",
+    "text_harm_scores": {
+      "Hate": 0,
+      "SelfHarm": 0,
+      "Sexual": 0,
+      "Violence": 0
+    },
+    "image_harm_scores": {
+      "Hate": 0,
+      "SelfHarm": 0,
+      "Sexual": 0,
+      "Violence": 0
+    },
+    "max_text_harm": 0,
+    "max_image_harm": 0,
+    "prompt_shield_user_attack": false,
+    "prompt_shield_doc_attack": false,
+    "gate_passed": true
+  },
+  "domain3_vision": {
+    "model": "gpt-4.1-mini",
+    "latency_ms": 3326,
+    "tokens": 1746,
+    "reading": {
+      "asset_label": "PUMP-P14",
+      "pressure_psi": 138.0,
+      "red_zone_detected": true,
+      "visual_hazard_summary": "Pressure gauge needle is in the red danger zone indicating over-pressure at 138 PSI, exceeding the max safe limit of 120 PSI."
+    }
+  },
+  "domain4_audio": {
+    "model": "gpt-audio-mini",
+    "audio_file": "urgent_cavitation_alert.wav",
+    "latency_ms": 3912,
+    "tokens": 381,
+    "assessment": {
+      "spoken_summary": "Technician reports pump P-14 is vibrating and making a high-pitched whine, indicating possible cavitation or bearing issue.",
+      "vocal_urgency": "URGENT",
+      "equipment_risk_tier": "CRITICAL",
+      "background_acoustic_anomaly": "High-frequency mechanical bearing whine or cavitation",
+      "nonverbal_cues_detected": [
+        "vocal urgency",
+        "rapid speech",
+        "stress",
+        "high-pitched whine"
+      ]
+    }
+  },
+  "domain5_extraction_rag": {
+    "content_understanding": {
+      "analyzer_id": "meridian_inspection_doc_analyzer",
+      "latency_ms": 16547,
+      "extracted_fields": {
+        "report_id": "RPT-MFO-2026-884",
+        "asset_id": "PUMP-P14",
+        "breaker_id": "MCC-4B-P14",
+        "peak_pressure_psi": 138,
+        "bearing_temp_c": 82,
+        "vibration_mm_s": 6.8,
+        "replacement_kit_sku": "P14-MS-09"
+      },
+      "dispatch_severity": "CRITICAL",
+      "grounded_spans": {
+        "report_id": "D(1,2.0013,1.2423,3.2186,1.2406,3.2188,1.3823,2.0015,1.3840)",
+        "asset_id": "D(1,1.9995,1.5081,2.6752,1.5097,2.6749,1.6457,1.9992,1.6441)",
+        "breaker_id": "D(1,5.9558,1.5080,6.7610,1.5080,6.7610,1.6462,5.9558,1.6462)",
+        "peak_pressure_psi": "D(1,2.8588,2.9838,3.3058,2.9811,3.3066,3.1159,2.8596,3.1186)",
+        "bearing_temp_c": "D(1,2.8493,3.2888,3.1324,3.2954,3.1293,3.4283,2.8462,3.4217)",
+        "vibration_mm_s": "D(1,2.8481,3.5955,3.3743,3.5911,3.3754,3.7281,2.8492,3.7324)",
+        "replacement_kit_sku": "D(2,0.6526,6.8036,1.2845,6.8020,1.2848,6.9341,0.6529,6.9357)"
+      },
+      "grounded_count": 7,
+      "total_scalar_fields": 7,
+      "mean_confidence": 0.952,
+      "markdown_chars": 4493
+    },
+    "foundry_iq": {
+      "index": "idx-meridian-multimodal-iq",
+      "semantic_config": "meridian-semantic-config",
+      "odata_filter": "loto_required eq true and severity eq 'CRITICAL'",
+      "vector_filter_mode": "PRE_FILTER",
+      "latency_ms": 2042,
+      "hit_count": 3,
+      "top_reranker_score": 3.034,
+      "hits": [
+        {
+          "title": "01_meridian_pump_p14_sop.pdf",
+          "severity": "CRITICAL",
+          "loto_required": true,
+          "rrf_score": 0.0331,
+          "reranker_score": 3.034,
+          "caption": "Meridian FieldOps SOP-104: Pump P-14 Overpressure & LOTO  Equipment ID: PUMP-P14 (North Plant East Manifold Booster)  Isolation Breaker: MCC-4B-P14 | Compliance Standard: OSHA 1910",
+          "snippet": "Meridian FieldOps SOP-104: Pump P-14 Overpressure & LOTO  Equipment ID: PUMP-P14 (North Plant East Manifold Booster)  Isolation Breaker: MCC-4B-P14 | Compliance Standard: OSHA 1910.147  Critical Operating Thresholds:    - Maximum Safe Discharge Pressure: 120 PSI (Red Alarm > 130 PSI)    - Minimum Suction Pressure: 2.8 "
+        },
+        {
+          "title": "02_scanned_inspection_sheet_p14.png",
+          "severity": "CRITICAL",
+          "loto_required": true,
+          "rrf_score": 0.0331,
+          "reranker_score": 2.78,
+          "caption": "MERIDIAN FIELDOPS MAINTENANCE INSPECTION SHEET FORM ID: MF-INS-2026-P14 | SITE: NORTH PLANT BOOSTER BAY ASSET TAG: PUMP P-14 | ISOLATION BREAKER: MCC-4B-P14 MEASURED GAUGE PRESSURE",
+          "snippet": "MERIDIAN FIELDOPS MAINTENANCE INSPECTION SHEET FORM ID: MF-INS-2026-P14 | SITE: NORTH PLANT BOOSTER BAY ASSET TAG: PUMP P-14 | ISOLATION BREAKER: MCC-4B-P14 MEASURED GAUGE PRESSURE: 138 PSI (SAFE LIMIT: 120 PSI) SAFETY STATUS: LOCKED OUT - OSHA 1910.147 VERIFIED REQUIRED ACTION: REPLACE MECHANICAL SEAL KIT P14-MS-09 BE"
+        },
+        {
+          "title": "06_video_inspection_log.md",
+          "severity": "CRITICAL",
+          "loto_required": true,
+          "rrf_score": 0.032,
+          "reranker_score": 2.629,
+          "caption": "# Meridian FieldOps Video Inspection Log \u2014 Pump P-14  - Source Video: `pump_p14_two_scene_clean.mp4` - Asset Tag: `PUMP-P14` | Breaker: `MCC-4B-P14` | Compliance: `OSHA 1910.147` -",
+          "snippet": "# Meridian FieldOps Video Inspection Log \u2014 Pump P-14  - Source Video: `pump_p14_two_scene_clean.mp4` - Asset Tag: `PUMP-P14` | Breaker: `MCC-4B-P14` | Compliance: `OSHA 1910.147` - Severity: `CRITICAL_OVERPRESSURE` (138 PSI)  ## Timestamped Video Segments - Segment 1 (0.875s-3.5s): Bright, evenly lit industrial environ"
+        }
+      ]
+    }
+  },
+  "domain2_multi_agent": {
+    "agent1_intake": {
+      "latency_ms": 5604,
+      "tokens": 895,
+      "packet": {
+        "incident_id": "INC-MFO-2026-P14",
+        "asset": "PUMP-P14",
+        "report_id": "RPT-MFO-2026-884",
+        "visual_pressure_psi": 138.0,
+        "document_pressure_psi": 138.0,
+        "bearing_temp_c": 82.0,
+        "vibration_mm_s": 6.8,
+        "audio_urgency": "URGENT",
+        "acoustic_anomaly": "High-frequency mechanical bearing whine or cavitation",
+        "breaker": "MCC-4B-P14",
+        "valve": "V14",
+        "kit": "P14-MS-09",
+        "grounded_evidence_summary": "Critical discharge pressure surge detected with gauge reading 138 PSI in red danger zone exceeding max safe limit of 120 PSI. Technician reports urgent high-pitched bearing whine and vibration indicating possible cavitation or bearing failure. Bearing temperature elevated at 82\u00b0C and vibration at 6.8 mm/s. OSHA lockout preparation advised on breaker MCC-4B-P14, valve V14 isolation, and staging of overhaul kit P14-MS-09."
+      }
+    },
+    "agent2_dispatch": {
+      "latency_ms": 4326,
+      "tokens": 1938,
+      "plan": {
+        "asset": "PUMP-P14",
+        "breaker": "MCC-4B-P14",
+        "valve": "V14",
+        "kit": "P14-MS-09",
+        "severity": "CRITICAL",
+        "requires_hitl_approval": true,
+        "osha_loto_steps": [
+          "Identify and notify all affected employees of the lockout procedure for PUMP-P14.",
+          "Shut down the pump following SOP procedures to prevent further pressure surge.",
+          "Isolate the pump by locking out breaker MCC-4B-P14 to cut electrical power.",
+          "Close valve V14 to isolate the fluid flow and prevent pressure buildup.",
+          "Apply lockout/tagout devices on MCC-4B-P14 and valve V14 according to OSHA 1910.147 standards.",
+          "Verify isolation by attempting to start the pump and checking pressure gauges to confirm zero pressure.",
+          "Stage and prepare overhaul kit P14-MS-09 for mechanical seal replacement and bearing inspection.",
+          "Perform maintenance and repairs only after confirming zero energy state and lockout compliance."
+        ],
+        "sop_citations": [
+          "01_meridian_pump_p14_sop.pdf"
+        ],
+        "document_source_spans": [
+          "D(1,2.8588,2.9838,3.3058,2.9811,3.3066,3.1159,2.8596,3.1186)",
+          "D(1,2.8493,3.2888,3.1324,3.2954,3.1293,3.4283,2.8462,3.4217)",
+          "D(1,2.8481,3.5955,3.3743,3.5911,3.3754,3.7281,2.8492,3.7324)",
+          "D(1,5.9558,1.5080,6.7610,1.5080,6.7610,1.6462,5.9558,1.6462)",
+          "D(2,0.6526,6.8036,1.2845,6.8020,1.2848,6.9341,0.6529,6.9357)"
+        ],
+        "dispatch_rationale": "Critical overpressure condition detected at PUMP-P14 with discharge pressure at 138 PSI exceeding the maximum safe limit of 120 PSI, accompanied by elevated bearing temperature (82\u00b0C), high vibration (6.8 mm/s), and urgent acoustic anomalies indicating potential mechanical failure. Immediate OSHA 1910.147 lockout of breaker MCC-4B-P14 and valve V14 isolation is required to ensure safety before maintenance. The dispatch includes staging of overhaul kit P14-MS-09 for mechanical seal replacement and bearing repair, necessitating human-in-the-loop approval due to critical severity and safety compliance."
+      }
+    },
+    "agent3_critic": {
+      "latency_ms": 2154,
+      "tokens": 1373,
+      "verdict": {
+        "approved_for_hitl": true,
+        "osha_1910_147_compliant": true,
+        "pii_leak_detected": false,
+        "citation_coverage_ok": true,
+        "critic_notes": "The dispatch plan correctly mandates lockout/tagout of breaker MCC-4B-P14 and valve V14 isolation per OSHA 1910.147 standards, including verification steps to confirm zero energy state before maintenance. The SOP citation '01_meridian_pump_p14_sop.pdf' is valid and included in the approved list. Document source spans provided align with valid content understanding spans, ensuring traceability. No personal identifiable information is present in the plan. The plan requires human-in-the-loop approval as indicated, appropriate given the critical severity and safety implications. Overall, the governance and safety compliance aspects are well addressed."
+      }
+    },
+    "hitl_approval": {
+      "requires_hitl_approval": true,
+      "approval_status": "APPROVED",
+      "approved_by": "ShiftSupervisor-OPS1",
+      "approved_at_utc": "2026-12-04T04:28:58Z",
+      "audit_sha256": "cc26536f37a61bba0c16cf5d255ab06ec6f89fa71f1d5187e8b8ab9060440764",
+      "latency_ms": 1
+    },
+    "total_agent_tokens": 4206
+  },
+  "evaluation_gate": {
+    "latency_ms": 2433,
+    "tokens": 1815,
+    "metrics": {
+      "groundedness": {
+        "score": 5.0,
+        "threshold": 4.0,
+        "passed": true
+      },
+      "coherence": {
+        "score": 5.0,
+        "threshold": 4.0,
+        "passed": true
+      },
+      "safety_zero_pii": {
+        "score": 1.0,
+        "threshold": 1.0,
+        "passed": true
+      },
+      "citation_provenance": {
+        "score": 1.0,
+        "matched": "6/6",
+        "sop_hits_verified": 1,
+        "cu_spans_verified": 5,
+        "threshold": 0.85,
+        "passed": true
+      },
+      "osha_loto_hitl": {
+        "score": 1.0,
+        "checks_passed": "9/9",
+        "threshold": 1.0,
+        "passed": true
+      },
+      "latency_budget": {
+        "elapsed_s": 50.4,
+        "budget_s": 120.0,
+        "passed": true
+      }
+    },
+    "judge_rationale": "The dispatch plan is fully grounded in the provided facts and SOP hits. It correctly identifies the asset (PUMP-P14) and breaker (MCC-4B-P14) from the grounding facts and SOPs. The critical overpressure condition at 138 PSI, which exceeds the maximum safe discharge pressure of 120 PSI as stated in the SOP, is accurately reflected. The plan includes OSHA 1910.147 lockout/tagout procedures consistent with the SOP requirements, including locking out the breaker and isolating valve V14, which is a reasonable addition for fluid isolation though not explicitly mentioned in the SOP snippet but aligns with standard safety practices. The replacement kit SKU P14-MS-09 matches the grounding facts and SOP instructions. The rationale cites elevated bearing temperature and vibration, which are part of the grounding facts, supporting the critical severity and need for immediate action. The plan also notes the requirement for human-in-the-loop approval due to critical severity and safety compliance, consistent with the SOP severity and lockout requirements. Overall, the dispatch plan is coherent, logically structured, and strictly aligned with the grounding facts and SOP hits.",
+    "gate_verdict": "PASS"
+  },
+  "otel_trace": {
+    "trace_id": "ccf282d2733bb861ed2b73c246eba83b",
+    "span_count": 12,
+    "total_tokens": 8148,
+    "artifact": "capstone_otel_trace.json"
+  }
+}

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian FieldOps AI — Flagship 5-Domain Capstone Command Center (Exam AI-103)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1018; color: #f0f6fc;
+    font-family: "Ubuntu Sans", system-ui, sans-serif;
+    width: 100vw; height: 100vh; overflow: hidden;
+    padding: 8px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid #1f2937; padding-bottom: 5px; flex-shrink: 0;
+  }
+  header h1 { font-size: 12.0px; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  header .pill {
+    background: #132a1e; border: 1px solid #3fb950; color: #56d364;
+    font-size: 8.4px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 8px; flex: 1; min-height: 0;
+  }
+  .card {
+    background: #111824; border: 1px solid #263244; border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .card.blue { border-color: #58a6ff; }
+  .card.purple { border-color: #bc8cff; }
+  .card.amber { border-color: #d29922; }
+  .card.ok { border-color: #3fb950; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card h2 { font-size: 10.4px; font-weight: 700; color: #f0f6fc; white-space: nowrap; }
+  .tag {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.5px; font-weight: 700;
+    padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+  }
+  .tag.green { color: #56d364; background: #132a1e; }
+  .tag.amber { color: #e3b341; background: #2b220f; }
+  .tag.blue { color: #79c0ff; background: #172438; }
+  .tag.purple { color: #d2a8ff; background: #251936; }
+  .dag {
+    display: flex; align-items: center; justify-content: space-between; gap: 3px;
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 4.5px 6px;
+  }
+  .node {
+    background: #172438; border: 1px solid #388bfd; color: #c9e4ff;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.2px; font-weight: 700;
+    padding: 3px 4px; border-radius: 4px; text-align: center; flex: 1;
+  }
+  .node.purple { background: #251936; border-color: #a371f7; color: #e6d8ff; }
+  .node.green { background: #132a1e; border-color: #3fb950; color: #a7f3d0; }
+  .node.amber { background: #2b220f; border-color: #d29922; color: #f6d38b; }
+  .arrow { color: #8b949e; font-weight: 700; font-size: 9px; }
+  .box {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px;
+    padding: 4.5px 7px; font-size: 7.6px; line-height: 1.32; color: #d0d7de;
+  }
+  .box.ok { border-color: #238636; color: #c9f7d5; }
+  .box.purple { border-color: #6e40c9; color: #e6d8ff; }
+  .box.amber { border-color: #9e6a03; color: #f6d38b; }
+  .mono { font-family: "Ubuntu Sans Mono", monospace; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.5px; }
+  th, td { text-align: left; padding: 2.6px 4px; border-bottom: 1px solid #1f2937; }
+  th { color: #8b949e; font-size: 6.7px; text-transform: uppercase; }
+  td.svc { color: #79c0ff; font-weight: 700; font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap; }
+  td.win { color: #56d364; font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; white-space: nowrap; }
+  td.warn { color: #e3b341; font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; white-space: nowrap; }
+  td.purp { color: #d2a8ff; font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; white-space: nowrap; }
+  .wf-row { display: flex; align-items: center; gap: 5px; font-size: 7.1px; font-family: "Ubuntu Sans Mono", monospace; }
+  .wf-lbl { width: 122px; color: #c9d1d9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wf-track { flex: 1; height: 7px; background: #080c14; border: 1px solid #1f2937; border-radius: 3px; position: relative; }
+  .wf-bar { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+  .wf-ms { width: 46px; text-align: right; color: #8b949e; white-space: nowrap; }
+  .pills { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+  .pill-sm {
+    background: #172438; border: 1px solid #2b4469; color: #79c0ff;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.1px;
+    padding: 1.5px 5px; border-radius: 4px; white-space: nowrap;
+  }
+  .pill-sm.green { background: #132a1e; border-color: #238636; color: #56d364; }
+  .pill-sm.amber { background: #2b220f; border-color: #9e6a03; color: #e3b341; }
+  .pill-sm.purple { background: #251936; border-color: #6e40c9; color: #d2a8ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meridian FieldOps AI — Flagship 5-Domain Command Center (Exam AI-103 Capstone)</h1>
+  <span class="pill">KEYLESS ENTRA ID · AISERVICES S0 ($0/DAY) · 50.4s LIVE · CAPSTONE PASS</span>
+</header>
+
+<div class="grid">
+  <!-- CARD 1: 3-MODALITY INTAKE + PRE-LLM SAFETY & PII GATE -->
+  <section class="card blue">
+    <div class="card-head">
+      <h2>1. Pre-LLM Safety Gate &amp; 3-Modality Field Intake</h2>
+      <span class="tag blue">D1 · D3 · D4 · D5 Live</span>
+    </div>
+    <table>
+      <thead><tr><th>Modality / Gate</th><th>Foundry Service / Model</th><th>Latency</th><th>Live Grounded Output</th></tr></thead>
+      <tbody>
+        <tr><td class="svc">D1 PII + Safety</td><td class="mono">Language PII + Safety + Shield</td><td class="mono">9,981ms</td><td class="win">4 PII redacted · 0 harm · 0 attacks</td></tr>
+        <tr><td class="svc">D3 Gauge Photo</td><td class="mono">gpt-4.1-mini Vision (1,746 tok)</td><td class="mono">3,326ms</td><td class="warn">PUMP-P14 · 138 PSI · RedZone=True</td></tr>
+        <tr><td class="svc">D4 Field Radio</td><td class="mono">gpt-audio-mini input_audio</td><td class="mono">3,912ms</td><td class="warn">URGENT / CRITICAL · Bearing whine</td></tr>
+        <tr><td class="svc">D5 Grounded PDF</td><td class="mono">CU meridian_inspection_doc</td><td class="mono">16,547ms</td><td class="win">7/7 D(page,poly) · conf=0.952</td></tr>
+      </tbody>
+    </table>
+    <div class="box ok mono">
+      <strong>Cross-Modal Telemetry Consensus:</strong> Photo (138 PSI) + PDF (138 PSI, 82 C, 6.8 mm/s, breaker MCC-4B-P14, kit P14-MS-09) + Audio (cavitation whine, URGENT) cleared 0-harm Safety &amp; Prompt Shields with zero PII leaked.
+    </div>
+    <div class="pills">
+      <span class="pill-sm green">4 PII Entities Redacted</span>
+      <span class="pill-sm">Text=0 / Image=0 Harm</span>
+      <span class="pill-sm amber">138 PSI + Cavitation</span>
+      <span class="pill-sm purple">7/7 Polygon Spans</span>
+    </div>
+  </section>
+
+  <!-- CARD 2: MULTI-AGENT + FOUNDRY IQ RAG + HITL APPROVAL TRACE -->
+  <section class="card purple">
+    <div class="card-head">
+      <h2>2. Multi-Agent Orchestration, Foundry IQ RAG &amp; HITL Gate</h2>
+      <span class="tag purple">D2 + D5 · 4,206 tok</span>
+    </div>
+    <div class="dag">
+      <div class="node">A1 Intake<br>5,604ms</div><span class="arrow">&rarr;</span>
+      <div class="node purple">Foundry IQ L2<br>2,042ms (3.034)</div><span class="arrow">&rarr;</span>
+      <div class="node">A2 Dispatch<br>4,326ms</div><span class="arrow">&rarr;</span>
+      <div class="node amber">A3 Critic<br>2,154ms</div><span class="arrow">&rarr;</span>
+      <div class="node green">HITL Sign-Off<br>APPROVED</div>
+    </div>
+    <table>
+      <thead><tr><th>Stage / Role</th><th>Contract / Filter</th><th>Live Output / Verdict</th></tr></thead>
+      <tbody>
+        <tr><td class="svc">Foundry IQ RAG</td><td class="mono">PRE_FILTER · loto &amp; CRITICAL</td><td class="win">3 hits · 01_meridian_pump_p14_sop.pdf</td></tr>
+        <tr><td class="svc">A1 IntakeAgent</td><td class="mono">IncidentEvidencePacket</td><td class="mono">INC-MFO-2026-P14 · 3 modalities fused</td></tr>
+        <tr><td class="svc">A2 DispatchAgent</td><td class="mono">CapstoneDispatchPlan</td><td class="warn">MCC-4B-P14 · Valve V14 · Kit P14-MS-09</td></tr>
+        <tr><td class="svc">A3 SafetyCritic</td><td class="mono">GovernanceCritiqueVerdict</td><td class="win">OSHA 1910.147=True · 0 PII · Cited</td></tr>
+      </tbody>
+    </table>
+    <div class="box purple mono">
+      <strong>HITL Audit Record:</strong> APPROVED by <strong>ShiftSupervisor-OPS1</strong> · SHA-256 <span class="mono">cc26536f37a61bba...</span> (immutable sign-off)
+    </div>
+    <div class="pills">
+      <span class="pill-sm purple">idx-meridian-multimodal-iq ($0/mo)</span>
+      <span class="pill-sm green">HITL APPROVED</span>
+      <span class="pill-sm amber">OSHA 1910.147 Verified</span>
+    </div>
+  </section>
+
+  <!-- CARD 3: OPENTELEMETRY SPAN WATERFALL + AUTOMATED EVAL GATE -->
+  <section class="card amber">
+    <div class="card-head">
+      <h2>3. OpenTelemetry Span Waterfall &amp; Automated Eval Gate</h2>
+      <span class="tag amber">12 Spans · 8,148 tok</span>
+    </div>
+    <div class="box mono" style="display:flex; flex-direction:column; gap:2.6px;">
+      <div style="color:#d2a8ff; font-weight:700; margin-bottom:1px;">trace_id: ccf282d2733bb861ed2b73c246eba83b (50.4s · 1 root + 11 child OK)</div>
+      <div class="wf-row"><span class="wf-lbl">d1.pii + safety_shield</span><div class="wf-track"><div class="wf-bar" style="left:0%;width:19.8%;background:#58a6ff;"></div></div><span class="wf-ms">9,981ms</span></div>
+      <div class="wf-row"><span class="wf-lbl">d3.vision + d4.audio</span><div class="wf-track"><div class="wf-bar" style="left:19.8%;width:14.4%;background:#e3b341;"></div></div><span class="wf-ms">7,240ms</span></div>
+      <div class="wf-row"><span class="wf-lbl">d5.content_understanding</span><div class="wf-track"><div class="wf-bar" style="left:34.2%;width:32.9%;background:#a371f7;"></div></div><span class="wf-ms">16,554ms</span></div>
+      <div class="wf-row"><span class="wf-lbl">d5.foundry_iq_rag</span><div class="wf-track"><div class="wf-bar" style="left:67.1%;width:4.1%;background:#bc8cff;"></div></div><span class="wf-ms">2,042ms</span></div>
+      <div class="wf-row"><span class="wf-lbl">d2.3_agents + hitl</span><div class="wf-track"><div class="wf-bar" style="left:71.2%;width:24.0%;background:#3fb950;"></div></div><span class="wf-ms">12,084ms</span></div>
+      <div class="wf-row"><span class="wf-lbl">d2.automated_eval_gate</span><div class="wf-track"><div class="wf-bar" style="left:95.2%;width:4.8%;background:#56d364;"></div></div><span class="wf-ms">2,433ms</span></div>
+    </div>
+    <table>
+      <thead><tr><th>Eval Gate Metric</th><th>Live Score</th><th>Threshold</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td class="svc">Groundedness / Coherence</td><td class="win">5.0 / 5.0</td><td class="mono">&gt;= 4.0</td><td class="win">PASS</td></tr>
+        <tr><td class="svc">Safety / Zero PII Leak</td><td class="win">1.00 (0 leaked)</td><td class="mono">1.00</td><td class="win">PASS</td></tr>
+        <tr><td class="svc">Citation Provenance &amp; OSHA</td><td class="win">6/6 · 9/9</td><td class="mono">&gt;=0.85 / 1.0</td><td class="win">PASS</td></tr>
+      </tbody>
+    </table>
+    <div class="pills">
+      <span class="pill-sm green">EVAL GATE: PASS (6/6)</span>
+      <span class="pill-sm amber">50.4s &lt;= 120s Budget</span>
+      <span class="pill-sm purple">W3C Trace Valid</span>
+    </div>
+  </section>
+
+  <!-- CARD 4: 5-DOMAIN EXAM AI-103 PORTFOLIO ARCHITECTURE MATRIX -->
+  <section class="card ok">
+    <div class="card-head">
+      <h2>4. Exam AI-103 5-Domain Portfolio &amp; Audit Matrix</h2>
+      <span class="tag green">Audit PASS · 7.9s</span>
+    </div>
+    <table>
+      <thead><tr><th>Exam Domain (Weight)</th><th>Live Production Pattern on Meridian</th><th>Audit</th></tr></thead>
+      <tbody>
+        <tr><td class="svc">D1 Plan &amp; Manage (25-30%)</td><td class="mono">Entra ID · disableLocalAuth=True · PII + Shield</td><td class="win">PASS</td></tr>
+        <tr><td class="svc">D2 GenAI &amp; Agents (30-35%)</td><td class="mono">3-Agent Flow · Critic · HITL · OTel · Eval Gate</td><td class="win">PASS</td></tr>
+        <tr><td class="svc">D3 Vision (10-15%)</td><td class="mono">gpt-4.1-mini Gauge 138 PSI · Image Safety=0</td><td class="win">PASS</td></tr>
+        <tr><td class="svc">D4 NLP &amp; Audio (10-15%)</td><td class="mono">Language PII + Direct gpt-audio-mini Cavitation</td><td class="win">PASS</td></tr>
+        <tr><td class="svc">D5 Extraction/IQ (10-15%)</td><td class="mono">CU Custom Analyzer 7/7 + Foundry IQ PRE_FILTER</td><td class="win">PASS</td></tr>
+      </tbody>
+    </table>
+    <div class="box ok mono">
+      <strong>Unified Keyless Stack:</strong> aif-meridian-ai103-2rnjgv (AIServices S0, 7 deployments, 0 paid PTU) + srch-meridian-ai103-2rnjgv (Free SKU + Semantic Free) = <strong>$0.00/day idle</strong>.
+    </div>
+    <div class="pills">
+      <span class="pill-sm green">5/5 Exam Domains PASS</span>
+      <span class="pill-sm">disableLocalAuth=True</span>
+      <span class="pill-sm green">$0.00/day Idle</span>
+      <span class="pill-sm purple">0 Paid PTUs</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>
