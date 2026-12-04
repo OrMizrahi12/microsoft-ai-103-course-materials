@@ -1,0 +1,2268 @@
+{
+  "exam": "Microsoft Exam AI-103: Developing AI Apps and Agents on Azure",
+  "simulation": "Simulation #2: Production Multi-Agent, Security, RAG & Edge Cases",
+  "version": "2026-04-16",
+  "passing_score": 700,
+  "max_score": 1000,
+  "time_limit_minutes": 100,
+  "total_questions": 50,
+  "domain_weights": [
+    {
+      "domain": "D1",
+      "name": "Plan & Manage an Azure AI Solution",
+      "weight": "25–30%",
+      "count": 14
+    },
+    {
+      "domain": "D2",
+      "name": "Implement Generative AI & Agent Solutions",
+      "weight": "30–35%",
+      "count": 16
+    },
+    {
+      "domain": "D3",
+      "name": "Implement Computer Vision & Multimodal Solutions",
+      "weight": "10–15%",
+      "count": 7
+    },
+    {
+      "domain": "D4",
+      "name": "Implement Natural Language Processing & Speech Solutions",
+      "weight": "10–15%",
+      "count": 6
+    },
+    {
+      "domain": "D5",
+      "name": "Implement Information Extraction Solutions",
+      "weight": "10–15%",
+      "count": 7
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.6",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #1 — Helios AeroLogistics: Global air-cargo carrier deploying flight-ops, customs, and ramp-safety AI on Microsoft Foundry. Constraints: (1) EU data residency for bursty Frankfurt manifest jobs (0 idle spend) plus steady 78% 24/7 Heathrow triage with 2.5x fog spikes; (2) Private-only ingress, disableLocalAuth=true, shared User-Assigned Managed Identity across 4 Container Apps; (3) Block indirect prompt injections in both broker PDFs and ramp crate photos; (4) Auto-route simple lookups vs complex tariff reasoning via one endpoint; (5) Isolate safety-alert TPM & enforce division spend caps.",
+      "prompt": "Helios runs a Frankfurt cargo manifest parser only 4 hours nightly with bursty volume (strict EU residency, zero idle hourly charges) and a Heathrow customs triage service at 78% steady 24/7 utilization with a strict p95 latency SLA and rare 2.5x fog spikes. Which combined deployment design fits both?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "EU residency",
+        "zero idle hourly charges",
+        "78% steady 24/7",
+        "2.5x fog spikes"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Use Global Standard pay-as-you-go for Frankfurt and provision 2.5x peak Global PTUs year-round for Heathrow."
+        },
+        {
+          "key": "B",
+          "text": "Host both workloads on one 24/7 Managed Compute GPU pool in East US 2 with a VNet VPN back to Frankfurt."
+        },
+        {
+          "key": "C",
+          "text": "Deploy Regional PTUs for Frankfurt to keep latency low overnight, and Global Standard for Heathrow with client retries."
+        },
+        {
+          "key": "D",
+          "text": "Deploy Data Zone Standard (EU) for Frankfurt's bursty nightly jobs, and Data Zone Provisioned Throughput Units (EU PTU) with Spillover to Data Zone Standard (EU) for Heathrow."
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "Data Zone Standard (EU) bills strictly per token with zero idle cost inside the EU boundary for Frankfurt, while Data Zone PTU (EU) locks predictable p95 latency for Heathrow's 78% steady load and spills rare 2.5x fog bursts cleanly to Data Zone Standard (EU).",
+      "distractor_eliminations": {
+        "A": "Global deployments can route inference outside the EU, violating residency, and 2.5x peak PTUs waste 60% of hourly capacity.",
+        "B": "East US 2 violates EU data residency and a 24/7 GPU pool incurs constant idle billing.",
+        "C": "PTUs charge fixed hourly fees during Frankfurt's 20 idle hours, and Global Standard violates EU residency and Heathrow's p95 SLA."
+      },
+      "learn_topic": "Deployment topologies: Data Zone Standard vs Data Zone PTU + Spillover (D1.6)"
+    },
+    {
+      "id": "Q02",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.12",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #1 — Helios AeroLogistics: Global air-cargo carrier deploying flight-ops, customs, and ramp-safety AI on Microsoft Foundry. Constraints: (1) EU data residency for bursty Frankfurt manifest jobs (0 idle spend) plus steady 78% 24/7 Heathrow triage with 2.5x fog spikes; (2) Private-only ingress, disableLocalAuth=true, shared User-Assigned Managed Identity across 4 Container Apps; (3) Block indirect prompt injections in both broker PDFs and ramp crate photos; (4) Auto-route simple lookups vs complex tariff reasoning via one endpoint; (5) Isolate safety-alert TPM & enforce division spend caps.",
+      "prompt": "Four Helios microservices in Azure Container Apps inside a corporate VNet must call one hardened Foundry resource (disableLocalAuth=true, publicNetworkAccess=Disabled) using a single centrally managed Entra ID identity with least-privilege inference access. Which configuration succeeds?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "4 Container Apps",
+        "single centrally managed identity",
+        "disableLocalAuth=true",
+        "publicNetworkAccess=Disabled"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Attach one User-Assigned Managed Identity to all four Container Apps, grant it Azure AI User / Cognitive Services OpenAI User on the Foundry resource, and connect via a Private Endpoint with Private DNS zones linked to the VNet."
+        },
+        {
+          "key": "B",
+          "text": "Enable four separate System-Assigned Managed Identities, grant Subscription Contributor to each, and add the VNet egress IP to the Foundry public firewall."
+        },
+        {
+          "key": "C",
+          "text": "Store a shared Foundry API key in Azure Key Vault and fetch it at startup using a service principal client secret."
+        },
+        {
+          "key": "D",
+          "text": "Enable Managed Identity without RBAC assignments and disable Private DNS so Container Apps resolve the public Foundry FQDN."
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "A User-Assigned Managed Identity shares one centrally managed lifecycle across multiple Container Apps, Azure AI User / Cognitive Services OpenAI User satisfies least privilege, and a Private Endpoint with linked Private DNS resolves private IPs when public access is disabled.",
+      "distractor_eliminations": {
+        "B": "Public firewall allowlists fail when publicNetworkAccess is Disabled, and Subscription Contributor violates least privilege.",
+        "C": "API keys are rejected immediately when disableLocalAuth is true, and client secrets violate zero-secret rules.",
+        "D": "Without RBAC roles calls fail with 403 Forbidden, and without Private DNS the public FQDN resolves to a blocked public IP."
+      },
+      "learn_topic": "User-Assigned Managed Identity, least-privilege RBAC, and Private Endpoints (D1.12)"
+    },
+    {
+      "id": "Q03",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.13",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #1 — Helios AeroLogistics: Global air-cargo carrier deploying flight-ops, customs, and ramp-safety AI on Microsoft Foundry. Constraints: (1) EU data residency for bursty Frankfurt manifest jobs (0 idle spend) plus steady 78% 24/7 Heathrow triage with 2.5x fog spikes; (2) Private-only ingress, disableLocalAuth=true, shared User-Assigned Managed Identity across 4 Container Apps; (3) Block indirect prompt injections in both broker PDFs and ramp crate photos; (4) Auto-route simple lookups vs complex tariff reasoning via one endpoint; (5) Isolate safety-alert TPM & enforce division spend caps.",
+      "prompt": "During a security audit, red-teamers hide prompt-hijacking text inside both an emailed customs broker PDF and a printed crate barcode photo uploaded by ramp staff, attempting to force an unauthorized hazmat clearance. What layered defense blocks BOTH indirect attack paths?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "customs broker PDF",
+        "crate barcode photo",
+        "hidden prompt-hijacking text",
+        "BOTH indirect paths"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Enable Prompt Shields for User Prompt attacks only and raise Hate/Violence filter thresholds to High."
+        },
+        {
+          "key": "B",
+          "text": "Convert PDFs to plain ASCII text and add the word 'hazmat' to a custom Content Safety blocklist."
+        },
+        {
+          "key": "C",
+          "text": "Run Azure AI Content Safety image screening + OCR text extraction on uploaded photos, then pass both OCR text and retrieved PDF chunks through Prompt Shields Document Attack (XPIA) detection before agent reasoning."
+        },
+        {
+          "key": "D",
+          "text": "Strip EXIF metadata from crate photos and set model temperature to 0.0 for deterministic hazmat clearance."
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "Both broker PDFs and embedded text in ramp photos are indirect prompt injections (XPIA). Extracting image text with OCR and scanning both OCR output and PDF chunks via Prompt Shields Document Attack detection—alongside Content Safety image filtering—blocks both vectors.",
+      "distractor_eliminations": {
+        "A": "User Prompt shields only inspect direct user messages, and Hate/Violence filters ignore polite command-hijacking instructions.",
+        "B": "Converting PDFs to ASCII preserves injected instructions, and blocking 'hazmat' breaks legitimate cargo clearance.",
+        "D": "Stripping EXIF leaves pixel-rendered text untouched, and temperature 0.0 does not resist injected instructions."
+      },
+      "learn_topic": "Prompt Shields Document Attacks and Visual XPIA defense-in-depth (D1.13, D3.15)"
+    },
+    {
+      "id": "Q04",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.1",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #1 — Helios AeroLogistics: Global air-cargo carrier deploying flight-ops, customs, and ramp-safety AI on Microsoft Foundry. Constraints: (1) EU data residency for bursty Frankfurt manifest jobs (0 idle spend) plus steady 78% 24/7 Heathrow triage with 2.5x fog spikes; (2) Private-only ingress, disableLocalAuth=true, shared User-Assigned Managed Identity across 4 Container Apps; (3) Block indirect prompt injections in both broker PDFs and ramp crate photos; (4) Auto-route simple lookups vs complex tariff reasoning via one endpoint; (5) Isolate safety-alert TPM & enforce division spend caps.",
+      "prompt": "Helios serves 40% simple airway-bill status lookups and 60% complex multi-country tariff calculations through one application endpoint. Management wants Microsoft Foundry to automatically select the most cost-effective capable model per request without building custom classifier glue code. What should you deploy?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "40% simple lookups",
+        "60% complex reasoning",
+        "one endpoint",
+        "no custom classifier glue code"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Create an Azure Load Balancer that round-robins prompts randomly across an SLM and a frontier LLM."
+        },
+        {
+          "key": "B",
+          "text": "Pin every request to a frontier reasoning deployment at high reasoning effort so complex queries never fail."
+        },
+        {
+          "key": "C",
+          "text": "Deploy Microsoft Foundry Model Router configured with a balanced cost/quality routing policy behind a single deployment endpoint."
+        },
+        {
+          "key": "D",
+          "text": "Deploy a single Small Language Model (SLM) and double max_output_tokens so it solves multi-country tariff rules."
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "Microsoft Foundry Model Router inspects prompt complexity in real time behind one unified deployment endpoint, dynamically routing simple lookups to fast low-cost models and complex tariff prompts to stronger models without custom classifier code.",
+      "distractor_eliminations": {
+        "A": "Random round-robin routing sends complex tariff questions to small models half the time, causing accuracy failures.",
+        "B": "Running 40% simple lookups through a high-effort reasoning model wastes latency and token spend.",
+        "D": "Doubling max_output_tokens does not add multi-step tariff reasoning capacity to a small model."
+      },
+      "learn_topic": "Dynamic cost/quality routing with Microsoft Foundry Model Router (D1.1, D2.16)"
+    },
+    {
+      "id": "Q05",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.9",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #1 — Helios AeroLogistics: Global air-cargo carrier deploying flight-ops, customs, and ramp-safety AI on Microsoft Foundry. Constraints: (1) EU data residency for bursty Frankfurt manifest jobs (0 idle spend) plus steady 78% 24/7 Heathrow triage with 2.5x fog spikes; (2) Private-only ingress, disableLocalAuth=true, shared User-Assigned Managed Identity across 4 Container Apps; (3) Block indirect prompt injections in both broker PDFs and ramp crate photos; (4) Auto-route simple lookups vs complex tariff reasoning via one endpoint; (5) Isolate safety-alert TPM & enforce division spend caps.",
+      "prompt": "During an Atlantic storm, low-priority cargo analytics bursts 3x and starves flight-safety alerts of TPM quota on the same Foundry deployment, while monthly token costs approach the division cap. Which governance design isolates safety-alert capacity and enforces spend visibility?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "starves flight-safety alerts",
+        "TPM quota",
+        "monthly token costs",
+        "division cap"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep all workloads on one shared Standard deployment and disable client-side retry backoff so cargo analytics fails fast."
+        },
+        {
+          "key": "B",
+          "text": "Separate flight-safety onto dedicated deployment capacity (or PTU with Spillover), enforce per-division token rate limits via Azure API Management llm-token-limit policies, and attach Azure Cost Management budgets with automated alerts."
+        },
+        {
+          "key": "C",
+          "text": "Set Azure Cost Management budgets to automatically delete the Foundry resource when 80% spend is reached."
+        },
+        {
+          "key": "D",
+          "text": "Remove rate limits across all subscriptions and review raw billing CSV files at the end of each quarter."
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "Dedicated deployment/PTU capacity with Spillover guarantees safety alerts are never starved by analytics bursts, API Management token-limit policies enforce per-consumer TPM quotas, and Cost Management budgets trigger proactive alerts before caps are breached.",
+      "distractor_eliminations": {
+        "A": "Sharing one deployment still allows analytics traffic to exhaust TPM; removing backoff creates retry storms.",
+        "C": "Deleting a live production Foundry resource during a storm would knock out mission-critical flight-safety systems.",
+        "D": "Quarterly CSV reviews cannot prevent mid-month cost overruns or real-time TPM starvation."
+      },
+      "learn_topic": "Workload TPM isolation, APIM token limits, and Cost Management budgets (D1.9)"
+    },
+    {
+      "id": "Q06",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.5",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "Complete this Bicep resource definition for a production Microsoft Foundry AIServices account so API-key authentication is completely blocked and only Private Endpoint network access is permitted.",
+      "code_snippet": "resource foundryAccount 'Microsoft.CognitiveServices/accounts@2025-04-01-preview' = {\n  name: accountName\n  location: location\n  kind: 'AIServices'\n  sku: { name: 'S0' }\n  properties: {\n    <BLANK_1>: true\n    <BLANK_2>: 'Disabled'\n  }\n}",
+      "constraint_keywords": [
+        "Bicep",
+        "API-key auth blocked",
+        "Private Endpoint only"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: disableLocalAuth   |   <BLANK_2>: publicNetworkAccess"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: localAuthOnly   |   <BLANK_2>: vnetBypass"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: enforceApiKeys   |   <BLANK_2>: internetIngress"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: allowKeyFallback   |   <BLANK_2>: firewallMode"
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "On Microsoft.CognitiveServices/accounts (kind: AIServices), setting disableLocalAuth: true blocks all subscription/API keys and forces Entra ID auth, while publicNetworkAccess: 'Disabled' restricts traffic to Private Endpoints.",
+      "distractor_eliminations": {
+        "B": "localAuthOnly and vnetBypass are invalid properties and contradict keyless private isolation.",
+        "C": "enforceApiKeys and internetIngress do not exist in the Microsoft.CognitiveServices schema.",
+        "D": "allowKeyFallback and firewallMode are not valid ARM/Bicep properties on CognitiveServices accounts."
+      },
+      "learn_topic": "Infrastructure-as-Code hardening for Foundry AIServices in Bicep (D1.5, D1.12)"
+    },
+    {
+      "id": "Q07",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.12",
+      "type": "multi",
+      "case_study_brief": null,
+      "prompt": "After enabling disableLocalAuth=true on both Microsoft Foundry and Azure AI Search, your Container App using DefaultAzureCredential throws HTTP 403 Forbidden during RAG queries. Choose TWO least-privilege Azure RBAC roles the app's Managed Identity needs.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "disableLocalAuth=true",
+        "HTTP 403 Forbidden",
+        "RAG queries",
+        "Choose TWO"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Billing Reader on the Foundry resource group."
+        },
+        {
+          "key": "B",
+          "text": "Cognitive Services OpenAI User (or Azure AI User) on the Microsoft Foundry resource."
+        },
+        {
+          "key": "C",
+          "text": "Key Vault Secrets Officer on the storage account."
+        },
+        {
+          "key": "D",
+          "text": "Search Index Data Reader on the Azure AI Search (Foundry IQ) service."
+        },
+        {
+          "key": "E",
+          "text": "Owner at the Azure Subscription scope."
+        }
+      ],
+      "correct_answers": [
+        "B",
+        "D"
+      ],
+      "why_correct": "Keyless RAG queries require data-plane inference permission on Foundry (Cognitive Services OpenAI User or Azure AI User) and read-only index query permission on Azure AI Search (Search Index Data Reader).",
+      "distractor_eliminations": {
+        "A": "Billing Reader only exposes cost data and grants zero inference or search query permissions.",
+        "C": "Key Vault Secrets Officer is unrelated to keyless direct calls against Foundry and AI Search.",
+        "E": "Subscription Owner violates least privilege and does not even grant Cognitive Services / Search data-plane rights by itself."
+      },
+      "learn_topic": "Least-privilege Entra ID data-plane RBAC roles for Foundry and AI Search (D1.12)"
+    },
+    {
+      "id": "Q08",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.2",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "A corporate legal platform must ground an agent across 80,000 private SharePoint/Blob contracts, pull live public statutory updates from government websites, and convert scanned contract exhibits containing charts and tables into grounded JSON. Which Microsoft Foundry service combination fits best?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "80,000 private contracts",
+        "live public statutory updates",
+        "scanned exhibits with charts",
+        "grounded JSON"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine-tune a base LLM every night on all 80k contracts and public laws without any retrieval service."
+        },
+        {
+          "key": "B",
+          "text": "Foundry IQ (Azure AI Search) for the 80k private corpus, Web IQ for live public statutory grounding, and Azure Content Understanding for extracting charts/tables into grounded JSON."
+        },
+        {
+          "key": "C",
+          "text": "Azure AI Vision Read OCR only, piped directly into a single ungrounded prompt without indexing."
+        },
+        {
+          "key": "D",
+          "text": "File Search vector stores for all 80k contracts, Azure Translator for statutory lookups, and Sora for exhibit parsing."
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "Foundry IQ handles enterprise-scale private indexing and RBAC retrieval, Web IQ provides AI-native live public web grounding with citations, and Azure Content Understanding extracts multimodal charts, figures, and tables into schema-enforced grounded JSON.",
+      "distractor_eliminations": {
+        "A": "Nightly fine-tuning is expensive, lags real-time legal updates, and cannot guarantee verifiable citations or security trimming.",
+        "C": "Plain OCR loses chart semantics and 80k contracts cannot fit in a raw prompt without retrieval.",
+        "D": "File Search is not built for 80k continuously updated enterprise contracts, Translator translates text, and Sora generates video."
+      },
+      "learn_topic": "Selecting Foundry services: Foundry IQ, Web IQ, and Content Understanding (D1.2)"
+    },
+    {
+      "id": "Q09",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.7",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "Your data science team wants to test a third-party open-weight partner model from the Microsoft Foundry Model Catalog for sporadic prototype traffic with zero idle GPU infrastructure management and pure pay-per-token billing. Which deployment option should you choose?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "third-party partner model",
+        "sporadic prototype traffic",
+        "zero idle GPU management",
+        "pay-per-token"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Self-hosted AKS GPU node pool with manual NVIDIA driver patching."
+        },
+        {
+          "key": "B",
+          "text": "Provisioned Throughput Units (PTU) reserved annually on Global capacity."
+        },
+        {
+          "key": "C",
+          "text": "Managed Compute deployment on dedicated NC-series GPU virtual machines."
+        },
+        {
+          "key": "D",
+          "text": "Serverless API (Models-as-a-Service / Pay-as-you-go) deployment in Microsoft Foundry."
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "Serverless API (MaaS pay-as-you-go) exposes partner and open-weight catalog models behind a fully managed endpoint billed strictly per input/output token with zero idle VM or GPU quota management.",
+      "distractor_eliminations": {
+        "A": "Self-hosted AKS requires ongoing cluster, scaling, and GPU driver management.",
+        "B": "PTUs are hourly capacity reservations intended for high steady throughput, not sporadic prototype calls.",
+        "C": "Managed Compute provisions dedicated GPU VMs that incur hourly compute costs even when prototype traffic is idle."
+      },
+      "learn_topic": "Serverless API (MaaS) vs Managed Compute vs PTU model deployments (D1.6, D1.7)"
+    },
+    {
+      "id": "Q10",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.10",
+      "type": "multi",
+      "case_study_brief": null,
+      "prompt": "After a knowledge-base refresh, your RAG assistant still returns HTTP 200 in under 1.2 seconds, yet user thumbs-down feedback triples. Choose TWO observability practices that pinpoint grounding drift versus model failure.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "HTTP 200 under 1.2s",
+        "thumbs-down triples",
+        "grounding drift",
+        "Choose TWO"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Run Foundry continuous evaluation sampling production traffic with Groundedness and Relevance evaluators to quantify fabrication spikes."
+        },
+        {
+          "key": "B",
+          "text": "Turn off OpenTelemetry trace sampling so production responses return 5 ms faster."
+        },
+        {
+          "key": "C",
+          "text": "Query Application Insights / Log Analytics KQL across gen_ai trace spans to correlate low feedback with retrieved chunk IDs, reranker scores, and safety filter signals."
+        },
+        {
+          "key": "D",
+          "text": "Increase the App Service CPU SKU to eliminate latency bottlenecks."
+        },
+        {
+          "key": "E",
+          "text": "Rotate the Foundry project connection string to reset model weights."
+        }
+      ],
+      "correct_answers": [
+        "A",
+        "C"
+      ],
+      "why_correct": "Fast HTTP 200 responses with bad answers indicate semantic/grounding drift. Continuous Groundedness and Relevance evaluation detects fabrication trends quantitatively, while KQL over gen_ai spans ties bad answers directly to degraded chunks or retrieval scores.",
+      "distractor_eliminations": {
+        "B": "Disabling tracing removes the exact telemetry required to diagnose root cause.",
+        "D": "Latency is already healthy at 1.2s, so scaling CPU does nothing for retrieval or grounding quality.",
+        "E": "Rotating connection strings does not affect model weights or retrieval quality."
+      },
+      "learn_topic": "Monitoring grounding drift with continuous evaluation and KQL trace analysis (D1.10)"
+    },
+    {
+      "id": "Q11",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.11",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "Your Foundry IQ indexer runs nightly over 12,000 maintenance PDFs and silently skips 35 oversized scanned manuals that exceed enrichment timeouts, leaving blind spots in agent RAG answers. What monitoring and resilience configuration catches every skipped document deterministically?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "silently skips 35 PDFs",
+        "enrichment timeouts",
+        "blind spots",
+        "catches every skipped document"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Configure bounded maxFailedItems / maxFailedItemsPerBatch thresholds, stream Azure AI Search diagnostic logs to Log Analytics with KQL alerts on indexer warnings/failures, and inspect per-document error keys for remediation."
+        },
+        {
+          "key": "B",
+          "text": "Set maxFailedItems to -1 and ignore indexer execution history warnings so runs always report green."
+        },
+        {
+          "key": "C",
+          "text": "Delete the OCR skill from the skillset so scanned PDFs index as empty strings without timing out."
+        },
+        {
+          "key": "D",
+          "text": "Switch the search query from hybrid to pure keyword search so missing documents appear anyway."
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "Bounded failure thresholds prevent silent wholesale skips while Azure Monitor diagnostic logs and indexer execution history expose the exact failed document keys and timeout causes for automated alerting and remediation.",
+      "distractor_eliminations": {
+        "B": "Setting maxFailedItems to -1 hides unlimited failures and worsens silent RAG blind spots.",
+        "C": "Removing OCR makes scanned PDFs unsearchable and strips all visual text from the index.",
+        "D": "Changing query mode cannot retrieve documents that failed to enter the index."
+      },
+      "learn_topic": "Foundry IQ indexer health, failure thresholds, and diagnostic log alerts (D1.11)"
+    },
+    {
+      "id": "Q12",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.15",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "A banking regulator audits an autonomous fraud-review agent and demands verifiable provenance showing which Entra ID user initiated each session, which exact knowledge-base document chunks grounded the recommendation, and which manager approved the account freeze. Which architecture satisfies D1.15?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "verifiable provenance",
+        "Entra ID user",
+        "exact chunks",
+        "manager approval"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Ask the agent to append a summary paragraph at the end of its chat reply claiming a manager approved it."
+        },
+        {
+          "key": "B",
+          "text": "Enable browser console logging on the analyst workstation and export screenshots weekly."
+        },
+        {
+          "key": "C",
+          "text": "Store only the final model output string in Redis cache with a 24-hour TTL."
+        },
+        {
+          "key": "D",
+          "text": "Propagate caller Entra ID identity claims into OpenTelemetry gen_ai traces, log immutable tool-call arguments, citation/chunk provenance metadata, and signed human approval events to Azure Monitor / Log Analytics."
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "Auditable provenance requires system-enforced telemetry—propagating verified Entra ID identity, OpenTelemetry gen_ai spans, retrieved chunk/version metadata, tool arguments, and explicit approval records into a centralized immutable audit store.",
+      "distractor_eliminations": {
+        "A": "LLM-generated self-attestations can hallucinate and are not tamper-evident audit records.",
+        "B": "Local workstation screenshots are incomplete, manual, and trivially altered.",
+        "C": "A 24-hour Redis cache loses citations, caller identity, approval history, and fails long-term retention."
+      },
+      "learn_topic": "Tamper-evident agent auditing, trace logging, and provenance metadata (D1.15)"
+    },
+    {
+      "id": "Q13",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.12",
+      "type": "order",
+      "case_study_brief": null,
+      "prompt": "You are migrating a live Foundry resource from API keys on public endpoints to zero-trust keyless private networking without causing production downtime. Select the correct rollout sequence.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "zero-trust migration",
+        "without production downtime",
+        "correct sequence"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1. Disable publicNetworkAccess -> 2. Wait for 403 alerts -> 3. Grant Subscription Owner -> 4. Re-enable API keys."
+        },
+        {
+          "key": "B",
+          "text": "1. Delete all DNS zones -> 2. Switch apps to AzureKeyCredential -> 3. Disable Entra ID -> 4. Enable Private Endpoints."
+        },
+        {
+          "key": "C",
+          "text": "1. Assign Managed Identity least-privilege RBAC roles -> 2. Switch apps to DefaultAzureCredential and verify keyless traffic -> 3. Deploy Private Endpoints & Private DNS zones -> 4. Set disableLocalAuth=true and publicNetworkAccess=Disabled."
+        },
+        {
+          "key": "D",
+          "text": "1. Set disableLocalAuth=true & publicNetworkAccess=Disabled -> 2. Assign RBAC roles -> 3. Create Private Endpoints -> 4. Switch app code to DefaultAzureCredential."
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "Zero-downtime hardening grants Entra ID RBAC first, validates keyless app traffic via DefaultAzureCredential, establishes Private Endpoint + Private DNS connectivity next, and only then disables local API keys and public network ingress.",
+      "distractor_eliminations": {
+        "A": "Blocking public access before Private Endpoints breaks traffic, and Subscription Owner + API keys violate zero trust.",
+        "B": "Deleting DNS and switching to AzureKeyCredential moves away from keyless private networking.",
+        "D": "Disabling local auth and public access before configuring RBAC, app code, and Private Endpoints causes an immediate outage."
+      },
+      "learn_topic": "Zero-downtime migration to keyless RBAC and Private Endpoints (D1.12)"
+    },
+    {
+      "id": "Q14",
+      "domain": "D1",
+      "domain_name": "Plan & Manage an Azure AI Solution",
+      "objective": "D1.4",
+      "type": "multi",
+      "case_study_brief": null,
+      "prompt": "An enterprise architect is designing tool and governance boundaries for a Foundry agent that reads ERP invoices via an existing REST API with an OpenAPI 3.0 spec and triggers vendor payouts. Choose THREE controls that align with Microsoft Foundry best practices.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "existing OpenAPI 3.0 REST API",
+        "triggers vendor payouts",
+        "Choose THREE"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Attach the ERP read endpoint declaratively as an OpenAPI 3.0 tool using an Entra ID / OAuth Foundry connection rather than writing custom wrapper plumbing."
+        },
+        {
+          "key": "B",
+          "text": "Apply least-privilege OAuth/RBAC scopes and step/cost budgets so the agent cannot exceed authorized payout thresholds or loop indefinitely."
+        },
+        {
+          "key": "C",
+          "text": "Separate read-only lookup tools from mutating payout tools and enforce a mandatory human-in-the-loop approval gate before any payout call executes."
+        },
+        {
+          "key": "D",
+          "text": "Disable tool schema validation so the LLM can invent undocumented ERP query parameters dynamically."
+        },
+        {
+          "key": "E",
+          "text": "Embed an admin Basic Auth password inside the agent's system prompt so every tool call succeeds automatically."
+        }
+      ],
+      "correct_answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "why_correct": "Declarative OpenAPI 3.0 connections eliminate boilerplate for documented REST APIs, separating read vs mutating tools with mandatory HITL approvals protects financial actions, and least-privilege OAuth scopes plus execution budgets enforce hard governance.",
+      "distractor_eliminations": {
+        "D": "Disabling schema validation leads to malformed ERP calls and unpredictable side effects.",
+        "E": "Embedding admin passwords in system prompts leaks credentials and violates zero-secret security."
+      },
+      "learn_topic": "Agent tool integration (OpenAPI 3.0) and least-privilege governance controls (D1.4, D1.16)"
+    },
+    {
+      "id": "Q15",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.10",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #2 — Vanguard BioLabs: Clinical genomics platform building a multi-agent Trial Protocol & Compound Safety suite on Microsoft Foundry. Constraints: (1) Deterministic Python DAG (Intake -> parallel Literature & Toxicity fan-out/fan-in -> Regulatory Reviewer) with typed state & checkpoints; (2) Delegate simulations to an external CRO's opaque autonomous agent across Entra tenants; (3) Expose internal Lab LIMS tools via MCP Toolbox with delegated Entra OAuth & HITL sign-off on reagent orders; (4) Bounded reflection loop + deterministic FDA dosage rules; (5) Distributed OpenTelemetry spans & GitHub Actions OIDC eval gates.",
+      "prompt": "Vanguard BioLabs needs a deterministic Python graph workflow executing Sample Intake, then fanning out concurrently to Literature and Toxicity specialists, merging typed shared state, and persisting checkpoints before Regulatory Review. Which orchestration approach best satisfies these constraints?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "deterministic Python graph",
+        "parallel fan-out/fan-in",
+        "typed shared state",
+        "checkpoints"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "An unguided Group Chat where all four agents take random turns until one says 'DONE'."
+        },
+        {
+          "key": "B",
+          "text": "A single declarative Prompt Agent relying on system-prompt prose to remember all four stages."
+        },
+        {
+          "key": "C",
+          "text": "Four separate Azure Logic Apps polling a shared CSV file in Blob Storage every 15 minutes."
+        },
+        {
+          "key": "D",
+          "text": "Microsoft Agent Framework graph workflow with explicit executors, Concurrent fan-out/fan-in edges, typed shared state, and checkpointing (optionally deployed as a Hosted Agent on Foundry)."
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "Microsoft Agent Framework gives developers code-first Python graph edges, native Concurrent fan-out/fan-in execution, strongly typed shared state, and checkpoint recovery—and can run inside Foundry Agent Service as a Hosted Agent for managed runtime governance.",
+      "distractor_eliminations": {
+        "A": "Unguided Group Chat is non-deterministic and wastes tokens instead of running strict parallel fan-out/fan-in stages.",
+        "B": "A single declarative Prompt Agent cannot enforce deterministic Python DAG edges, parallel fan-out, or typed checkpoints.",
+        "C": "Polling CSV files every 15 minutes adds massive latency and lacks typed agent state and native Foundry tracing."
+      },
+      "learn_topic": "Microsoft Agent Framework graph orchestration vs declarative Prompt Agents (D2.10)"
+    },
+    {
+      "id": "Q16",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.10",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #2 — Vanguard BioLabs: Clinical genomics platform building a multi-agent Trial Protocol & Compound Safety suite on Microsoft Foundry. Constraints: (1) Deterministic Python DAG (Intake -> parallel Literature & Toxicity fan-out/fan-in -> Regulatory Reviewer) with typed state & checkpoints; (2) Delegate simulations to an external CRO's opaque autonomous agent across Entra tenants; (3) Expose internal Lab LIMS tools via MCP Toolbox with delegated Entra OAuth & HITL sign-off on reagent orders; (4) Bounded reflection loop + deterministic FDA dosage rules; (5) Distributed OpenTelemetry spans & GitHub Actions OIDC eval gates.",
+      "prompt": "Vanguard's Trial Coordinator agent must discover and delegate multi-step pharmacokinetic simulations to an external CRO's autonomous Pharmacology Agent across Entra ID tenant boundaries without exposing the CRO's internal prompts, models, or sub-tools. Which protocol and discovery artifact should be used?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "external CRO autonomous agent",
+        "cross-boundary delegation",
+        "opaque internal prompts and tools"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Responses API Code Interpreter running local Python scripts inside Vanguard's sandbox."
+        },
+        {
+          "key": "B",
+          "text": "Agent2Agent (A2A) protocol using the CRO's published /.well-known/agent-card.json Agent Card and authenticated A2A task delegation endpoint."
+        },
+        {
+          "key": "C",
+          "text": "Azure File Search uploading the CRO's source code into Vanguard's vector store."
+        },
+        {
+          "key": "D",
+          "text": "Model Context Protocol (MCP) exposing the CRO's raw database SQL functions directly to Vanguard's coordinator."
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "A2A (Agent2Agent) is specifically designed for cross-boundary agent-to-agent discovery via /.well-known/agent-card.json and authenticated multi-step task delegation while keeping the remote agent's internals completely opaque.",
+      "distractor_eliminations": {
+        "A": "Code Interpreter runs local sandboxed Python and cannot reach the external CRO's private autonomous agent.",
+        "C": "File Search retrieves static documents and cannot invoke a remote autonomous simulation agent.",
+        "D": "MCP connects an agent to tools/data sources; exposing raw CRO SQL functions violates the opaque autonomous-agent boundary."
+      },
+      "learn_topic": "Cross-boundary agent delegation with A2A and Agent Cards vs MCP (D2.10)"
+    },
+    {
+      "id": "Q17",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.9",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #2 — Vanguard BioLabs: Clinical genomics platform building a multi-agent Trial Protocol & Compound Safety suite on Microsoft Foundry. Constraints: (1) Deterministic Python DAG (Intake -> parallel Literature & Toxicity fan-out/fan-in -> Regulatory Reviewer) with typed state & checkpoints; (2) Delegate simulations to an external CRO's opaque autonomous agent across Entra tenants; (3) Expose internal Lab LIMS tools via MCP Toolbox with delegated Entra OAuth & HITL sign-off on reagent orders; (4) Bounded reflection loop + deterministic FDA dosage rules; (5) Distributed OpenTelemetry spans & GitHub Actions OIDC eval gates.",
+      "prompt": "Vanguard exposes three Lab LIMS tools (read_assay, list_samples, order_reagent) to multiple Foundry agents via an MCP Toolbox. Security requires zero shared admin keys, least-privilege delegated Entra ID OAuth scopes, autonomous reads, and mandatory human approval before order_reagent runs. What configuration enforces this?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "MCP Toolbox",
+        "delegated Entra ID OAuth",
+        "autonomous reads",
+        "mandatory HITL on order_reagent"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Convert order_reagent into an A2A Agent Card so MCP approval policies are bypassed."
+        },
+        {
+          "key": "B",
+          "text": "Pass a shared LIMS superuser API key in an HTTP header on every agent request and disable OAuth."
+        },
+        {
+          "key": "C",
+          "text": "Set require_approval='never' globally on the MCPTool and add a polite warning in the system prompt not to order expensive reagents."
+        },
+        {
+          "key": "D",
+          "text": "Register the MCP server via a Foundry Toolbox connection with Entra ID / OAuth passthrough, configure MCPToolRequireApproval with never=['read_assay','list_samples'] and always=['order_reagent'], and validate caller scopes server-side."
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "Foundry MCPToolRequireApproval lets read-only tools execute autonomously (never) while forcing a server-side mcp_approval_request pause before mutating calls (always=['order_reagent']), paired with delegated Entra ID OAuth and server-side RBAC enforcement.",
+      "distractor_eliminations": {
+        "A": "Bypassing approval policies violates Vanguard's mandatory HITL governance requirement.",
+        "B": "A shared superuser API key violates zero-shared-key and least-privilege delegated OAuth rules.",
+        "C": "System prompts are probabilistic and cannot enforce hard approval gates when require_approval is globally 'never'."
+      },
+      "learn_topic": "MCP Toolboxes, per-tool approval policies, and delegated Entra ID OAuth (D2.9, D2.11)"
+    },
+    {
+      "id": "Q18",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.14",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #2 — Vanguard BioLabs: Clinical genomics platform building a multi-agent Trial Protocol & Compound Safety suite on Microsoft Foundry. Constraints: (1) Deterministic Python DAG (Intake -> parallel Literature & Toxicity fan-out/fan-in -> Regulatory Reviewer) with typed state & checkpoints; (2) Delegate simulations to an external CRO's opaque autonomous agent across Entra tenants; (3) Expose internal Lab LIMS tools via MCP Toolbox with delegated Entra OAuth & HITL sign-off on reagent orders; (4) Bounded reflection loop + deterministic FDA dosage rules; (5) Distributed OpenTelemetry spans & GitHub Actions OIDC eval gates.",
+      "prompt": "Vanguard's Protocol Draft Generator occasionally violates mandatory FDA numeric dosage caps even after an LLM self-critique pass. You need deep scientific revision plus a 100% deterministic guarantee that dosage limits and prohibited excipients never slip through, with no infinite loops. Which design solves this?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "100% deterministic guarantee",
+        "FDA numeric dosage caps",
+        "scientific revision",
+        "no infinite loops"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Replace the generator LLM entirely with a regex script so no scientific synthesis occurs."
+        },
+        {
+          "key": "B",
+          "text": "Run an unbounded while-True loop where the generator critiques its own text until it says 'looks safe'."
+        },
+        {
+          "key": "C",
+          "text": "Raise temperature to 1.0 and ask the generator to output three drafts, picking the longest response automatically."
+        },
+        {
+          "key": "D",
+          "text": "Combine a bounded Generator -> Critic reflection loop (with strict max_iterations) and a deterministic Python policy/rules validator checking dosage caps and excipients, escalating to human review if retries exhaust."
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "Hybrid LLM + deterministic rules orchestration pairs probabilistic scientific critique with 100% deterministic numeric/policy validation, while a strict max_iterations cap and human escalation fallback eliminate runaway loops.",
+      "distractor_eliminations": {
+        "A": "Pure regex cannot perform clinical protocol drafting or scientific synthesis.",
+        "B": "Unbounded self-critique loops risk infinite token burn and probabilistic LLM checks cannot guarantee 100% numeric rule compliance.",
+        "C": "Higher temperature and length heuristics increase variance without enforcing dosage caps."
+      },
+      "learn_topic": "Bounded reflection loops and hybrid LLM + deterministic rules engines (D2.14, D2.16)"
+    },
+    {
+      "id": "Q19",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.15",
+      "type": "case_study",
+      "case_study_brief": "CASE STUDY #2 — Vanguard BioLabs: Clinical genomics platform building a multi-agent Trial Protocol & Compound Safety suite on Microsoft Foundry. Constraints: (1) Deterministic Python DAG (Intake -> parallel Literature & Toxicity fan-out/fan-in -> Regulatory Reviewer) with typed state & checkpoints; (2) Delegate simulations to an external CRO's opaque autonomous agent across Entra tenants; (3) Expose internal Lab LIMS tools via MCP Toolbox with delegated Entra OAuth & HITL sign-off on reagent orders; (4) Bounded reflection loop + deterministic FDA dosage rules; (5) Distributed OpenTelemetry spans & GitHub Actions OIDC eval gates.",
+      "prompt": "Vanguard's multi-agent pipeline spans a Python coordinator, an MCP LIMS server, and an A2A remote agent. Engineering needs end-to-end distributed trace correlation across all hops AND automated GitHub Actions PR gates failing if ToolCallAccuracy < 0.90 without storing Azure secrets. What pairing works?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "distributed trace correlation",
+        "MCP + A2A hops",
+        "PR gate ToolCallAccuracy < 0.90",
+        "zero Azure secrets"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Instrument with azure-monitor-opentelemetry emitting gen_ai.* spans with W3C traceparent propagation to Application Insights, and run microsoft/ai-agent-evals in GitHub Actions via Entra ID OIDC Federated Credentials gating ToolCallAccuracy."
+        },
+        {
+          "key": "B",
+          "text": "Enable browser network logging in the Foundry Playground and merge PRs manually after visual inspection."
+        },
+        {
+          "key": "C",
+          "text": "Use Application Insights page-view tracking only and run unit tests with mocked strings instead of agent evaluations."
+        },
+        {
+          "key": "D",
+          "text": "Print local Python timestamps to stdout and store a static Azure service principal password in GitHub repo variables."
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "OpenTelemetry with azure-monitor-opentelemetry correlates coordinator, MCP, and A2A spans via W3C traceparent and gen_ai.* attributes in Application Insights, while Entra ID OIDC + microsoft/ai-agent-evals enforces passwordless automated PR quality gates.",
+      "distractor_eliminations": {
+        "B": "Manual Playground inspection cannot provide distributed production tracing or automated PR merge gates.",
+        "C": "Page-view logs miss gen_ai tool spans, and mocked string unit tests cannot measure real ToolCallAccuracy.",
+        "D": "Local stdout lacks distributed correlation across services, and static passwords violate zero-secret CI/CD."
+      },
+      "learn_topic": "Distributed OpenTelemetry GenAI tracing and GitHub Actions OIDC eval gates (D2.15, D1.8)"
+    },
+    {
+      "id": "Q20",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.7",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "Complete this Microsoft Foundry Python SDK v2 snippet to create a versioned declarative Prompt Agent and invoke it through the project's OpenAI Responses client using an agent reference.",
+      "code_snippet": "agent = project_client.agents.<BLANK_1>(\n    agent_name=\"helios-customs-agent\",\n    definition=<BLANK_2>(model=\"gpt-4.1-mini\", instructions=\"Verify HS tariff codes.\"),\n)\noai = project_client.get_openai_client()\nresp = oai.responses.create(\n    input=\"Classify lithium-ion cargo battery pack UN3480.\",\n    extra_body={\"agent_reference\": {\"name\": agent.name, \"type\": \"agent_reference\"}},\n)",
+      "constraint_keywords": [
+        "azure-ai-projects v2",
+        "versioned Prompt Agent",
+        "agent_reference"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: create_version   |   <BLANK_2>: PromptAgentDefinition"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: register_container   |   <BLANK_2>: HostedImageSpec"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: deploy_assistant   |   <BLANK_2>: LegacyThreadConfig"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: publish_prompt   |   <BLANK_2>: ChatCompletionAgent"
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "In azure-ai-projects v2, project_client.agents.create_version(..., definition=PromptAgentDefinition(...)) registers an immutable versioned declarative agent that is invoked via get_openai_client().responses.create with extra_body agent_reference.",
+      "distractor_eliminations": {
+        "B": "HostedImageSpec refers to custom containerized hosted agents, not declarative prompt agents.",
+        "C": "deploy_assistant and LegacyThreadConfig are not azure-ai-projects v2 APIs.",
+        "D": "publish_prompt and ChatCompletionAgent are not valid Foundry SDK v2 agent creation methods."
+      },
+      "learn_topic": "Creating and invoking versioned Prompt Agents in azure-ai-projects v2 (D2.7)"
+    },
+    {
+      "id": "Q21",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.7",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "Your quant engineering team already built a stateful Python + Microsoft Agent Framework agent packaged as an OCI container image with compiled C++ risk libraries, and wants Foundry Agent Service to provide managed scaling, Entra ID identity, tracing, and a unified invocation endpoint. Which Foundry agent hosting model fits?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "existing OCI container",
+        "compiled C++ libraries",
+        "managed scaling & tracing in Foundry"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Visual Foundry Workflow composed strictly of no-code prompt nodes."
+        },
+        {
+          "key": "B",
+          "text": "Static OpenAPI 3.0 tool connection pointing at an Azure Storage blob."
+        },
+        {
+          "key": "C",
+          "text": "Foundry Hosted Agent deployed from the containerized custom agent image onto Foundry Agent Service managed runtime."
+        },
+        {
+          "key": "D",
+          "text": "Declarative Prompt Agent created with PromptAgentDefinition."
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "Foundry Hosted Agents let you bring custom-coded, containerized agents (including frameworks like Microsoft Agent Framework or LangGraph and native compiled dependencies) directly onto Foundry Agent Service with managed scaling, Entra ID identity, and unified tracing.",
+      "distractor_eliminations": {
+        "A": "No-code visual Foundry Workflows do not run arbitrary custom container runtimes with C++ libraries.",
+        "B": "A Storage blob is static file storage and cannot execute a stateful container agent.",
+        "D": "Declarative Prompt Agents only configure prompts, models, and attached tools; they cannot execute custom compiled C++ binaries."
+      },
+      "learn_topic": "Choosing among Prompt Agents, Foundry Workflows, and Hosted Agents (D2.7)"
+    },
+    {
+      "id": "Q22",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.10",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "An enterprise IT helpdesk system greets callers with a Frontline Triage Agent. Once the issue is identified as VPN routing or SAP billing, full conversation control must transfer directly to the matching specialist agent so it converses with the user without routing every reply back through Triage. Which Microsoft Agent Framework topology fits?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "transfer full conversation control",
+        "specialist converses directly",
+        "without routing back through Triage"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Handoff orchestration."
+        },
+        {
+          "key": "B",
+          "text": "Magentic (Hub-and-Spoke task ledger) orchestration."
+        },
+        {
+          "key": "C",
+          "text": "Sequential pipeline orchestration."
+        },
+        {
+          "key": "D",
+          "text": "Concurrent (Fan-Out / Fan-In) orchestration."
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "Handoff orchestration dynamically transfers active conversation control from a triage agent straight to the appropriate specialist agent, allowing direct user-specialist turns without bouncing every message through a central hub.",
+      "distractor_eliminations": {
+        "B": "Magentic keeps a central manager coordinating a dynamic task ledger across agents rather than handing off direct conversation ownership.",
+        "C": "Sequential executes a fixed linear chain A -> B -> C regardless of user routing intent.",
+        "D": "Concurrent runs multiple specialists in parallel on the same input and aggregates outputs rather than transferring conversational control."
+      },
+      "learn_topic": "Microsoft Agent Framework multi-agent topologies: Handoff vs Sequential/Concurrent/Magentic (D2.10)"
+    },
+    {
+      "id": "Q23",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.10",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "During a zero-day production outage, no fixed playbook exists: a manager agent must iteratively build and update a dynamic task ledger, assign ad-hoc subtasks across LogAnalyst, PacketInspector, and PatchCoder specialists, detect stalled progress, and replan until root cause is proven. Which topology is built for this?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "no fixed playbook",
+        "dynamic task ledger",
+        "detect stalled progress and replan"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Sequential orchestration."
+        },
+        {
+          "key": "B",
+          "text": "Magentic orchestration."
+        },
+        {
+          "key": "C",
+          "text": "Single-turn prompt chaining."
+        },
+        {
+          "key": "D",
+          "text": "Handoff orchestration."
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "Magentic orchestration uses a manager agent maintaining an evolving task and progress ledger—delegating open-ended subtasks to specialist agents, detecting stalls, and dynamically replanning until completion.",
+      "distractor_eliminations": {
+        "A": "Sequential requires a predetermined fixed order and cannot dynamically replan open-ended investigations.",
+        "C": "Single-turn prompt chaining lacks autonomous progress tracking, stall detection, and multi-agent replanning.",
+        "D": "Handoff transfers control one-to-one between specialists rather than managing an iterative multi-specialist task ledger."
+      },
+      "learn_topic": "Open-ended multi-agent planning with Magentic orchestration (D2.10)"
+    },
+    {
+      "id": "Q24",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.11",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "A Foundry agent paused on a privileged MCP tool call and returned an mcp_approval_request item in resp.output. Complete the Python code to submit the human operator's decision and resume the exact paused turn cleanly.",
+      "code_snippet": "req = next(i for i in resp.output if getattr(i, \"type\", \"\") == \"mcp_approval_request\")\nresumed = oai.responses.create(\n    model=\"gpt-4.1-mini\",\n    <BLANK_1>=resp.id,\n    input=[{\n        \"type\": \"<BLANK_2>\",\n        \"approval_request_id\": req.id,\n        \"approve\": operator_approved,\n    }],\n)",
+      "constraint_keywords": [
+        "mcp_approval_request",
+        "resume paused turn",
+        "operator decision"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: conversation_seed   |   <BLANK_2>: hitl_grant"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: thread_checkpoint_id   |   <BLANK_2>: function_call_ack"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: previous_response_id   |   <BLANK_2>: mcp_approval_response"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: parent_span_id   |   <BLANK_2>: tool_override"
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "Resuming a server-side MCP approval pause passes previous_response_id=resp.id alongside an input item of type 'mcp_approval_response' referencing approval_request_id=req.id and boolean approve.",
+      "distractor_eliminations": {
+        "A": "conversation_seed and hitl_grant are invalid parameter and item type names.",
+        "B": "thread_checkpoint_id and function_call_ack are not valid Responses API fields.",
+        "D": "parent_span_id is for tracing, not Responses API turn continuation, and tool_override does not exist."
+      },
+      "learn_topic": "Resuming server-side MCP human-in-the-loop approvals on Responses API (D2.11)"
+    },
+    {
+      "id": "Q25",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.11",
+      "type": "multi",
+      "case_study_brief": null,
+      "prompt": "A semi-autonomous research and deployment agent occasionally enters a recursive tool-calling loop when an external API returns flaky errors, burning thousands of tokens and issuing duplicate write actions. Choose TWO production safeguards to eliminate both risks.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "recursive tool-calling loop",
+        "burning tokens",
+        "duplicate write actions",
+        "Choose TWO"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Disable all error messages returned by tools so the agent assumes every call succeeded."
+        },
+        {
+          "key": "B",
+          "text": "Require idempotency keys on mutating tools and gate high-impact writes behind human-in-the-loop approval policies."
+        },
+        {
+          "key": "C",
+          "text": "Enforce explicit max-step / recursion limits, total token budgets, and per-tool timeouts with deterministic circuit-breaker termination."
+        },
+        {
+          "key": "D",
+          "text": "Remove token usage telemetry so billing alerts stop firing."
+        },
+        {
+          "key": "E",
+          "text": "Set temperature to 2.0 so the agent guesses different random arguments on every retry."
+        }
+      ],
+      "correct_answers": [
+        "B",
+        "C"
+      ],
+      "why_correct": "Step/recursion limits, token budgets, and per-tool timeouts cap runaway loops deterministically, while idempotency keys and HITL approval gates guarantee flaky retries never trigger duplicate or unauthorized write mutations.",
+      "distractor_eliminations": {
+        "A": "Swallowing tool errors causes the agent to hallucinate successful mutations when operations failed.",
+        "D": "Removing telemetry hides cost spikes instead of preventing runaway loops.",
+        "E": "High temperature makes tool arguments erratic and increases loop failure rates."
+      },
+      "learn_topic": "Safeguards, recursion budgets, timeouts, and idempotency in autonomous agents (D2.11)"
+    },
+    {
+      "id": "Q26",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.13",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "Your Responses API call to an o4-mini reasoning model returns empty output text even though HTTP 200 succeeded because hidden reasoning tokens exhausted max_output_tokens=256. Complete the diagnostic check and production fix.",
+      "code_snippet": "resp = oai.responses.create(\n    model=\"o4-mini\",\n    input=complex_architecture_prompt,\n    reasoning={\"effort\": \"medium\"},\n    <BLANK_1>=2500,\n)\nif resp.status == \"<BLANK_2>\":\n    log_truncation(resp.incomplete_details.reason)",
+      "constraint_keywords": [
+        "o4-mini reasoning model",
+        "empty output text",
+        "hidden reasoning tokens exhausted budget"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: max_prompt_chars   |   <BLANK_2>: cancelled"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: temperature_cap   |   <BLANK_2>: failed_auth"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: top_k_budget   |   <BLANK_2>: throttled"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: max_output_tokens   |   <BLANK_2>: incomplete"
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "On OpenAI reasoning models via the Responses API, max_output_tokens caps BOTH hidden reasoning tokens and visible answer tokens combined. Raising max_output_tokens gives room for the visible reply, and checking resp.status == 'incomplete' detects truncation cleanly.",
+      "distractor_eliminations": {
+        "A": "max_prompt_chars is invalid and truncation reports status 'incomplete', not 'cancelled'.",
+        "B": "temperature_cap is invalid and empty reasoning output is not an authentication failure.",
+        "C": "top_k_budget does not exist in the Responses API and HTTP 200 exhaustion is not throttling."
+      },
+      "learn_topic": "Reasoning model token budgets (max_output_tokens) and incomplete status handling (D2.13)"
+    },
+    {
+      "id": "Q27",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.8",
+      "type": "multi",
+      "case_study_brief": null,
+      "prompt": "A long-running Foundry support agent suffers severe latency and token bloat after 40 conversation turns, yet still forgets each customer's preferred language and site ID when they open a new support session next week. Choose TWO memory improvements.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "token bloat after 40 turns",
+        "forgets preferences next week",
+        "Choose TWO"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine-tune the base LLM hourly whenever a customer updates their preferred language."
+        },
+        {
+          "key": "B",
+          "text": "Concatenate every past user conversation from the last 12 months into every system prompt."
+        },
+        {
+          "key": "C",
+          "text": "Apply sliding-window or rolling-summary compaction to short-term conversation history so per-turn context stays within a fixed token budget."
+        },
+        {
+          "key": "D",
+          "text": "Disable conversation state completely so every turn is answered in isolation without prior context."
+        },
+        {
+          "key": "E",
+          "text": "Store durable user profile facts (language, site ID) in a scoped long-term agent Memory store retrieved selectively at session start."
+        }
+      ],
+      "correct_answers": [
+        "C",
+        "E"
+      ],
+      "why_correct": "Short-term history compaction or windowing prevents 40-turn token bloat and latency spikes, while a dedicated long-term Memory store preserves durable cross-session facts without stuffing raw transcripts into prompts.",
+      "distractor_eliminations": {
+        "A": "Hourly fine-tuning is slow, expensive, and leaks user preferences across tenants.",
+        "B": "Concatenating 12 months of chats makes context bloat and cost orders of magnitude worse.",
+        "D": "Disabling state breaks multi-turn troubleshooting within an active support session."
+      },
+      "learn_topic": "Short-term conversation compaction vs long-term cross-session agent memory (D2.8)"
+    },
+    {
+      "id": "Q28",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.12",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "Complete this keyless azure-ai-evaluation snippet that instantiates the three core agent-behavior evaluators measuring whether the agent understood the user's goal, invoked tools accurately, and followed system rules.",
+      "code_snippet": "from azure.ai.evaluation import (\n    <BLANK_1>,\n    <BLANK_2>,\n    TaskAdherenceEvaluator,\n)\nintent_eval = <BLANK_1>(model_config=model_cfg, credential=DefaultAzureCredential())\ntool_eval = <BLANK_2>(model_config=model_cfg, credential=DefaultAzureCredential())",
+      "constraint_keywords": [
+        "azure-ai-evaluation",
+        "understood user goal",
+        "invoked tools accurately",
+        "keyless"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: TokenLatencyEvaluator   |   <BLANK_2>: HttpStatusEvaluator"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: BleuScoreEvaluator   |   <BLANK_2>: RougeLengthEvaluator"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: IntentResolutionEvaluator   |   <BLANK_2>: ToolCallAccuracyEvaluator"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: SentimentPolarityEvaluator   |   <BLANK_2>: RegexMatchEvaluator"
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "azure-ai-evaluation provides IntentResolutionEvaluator, ToolCallAccuracyEvaluator, and TaskAdherenceEvaluator specifically to score agent goal understanding, tool selection/arguments, and instruction adherence with Entra ID credentials.",
+      "distractor_eliminations": {
+        "A": "TokenLatencyEvaluator and HttpStatusEvaluator are not built-in azure-ai-evaluation agent behavior classes.",
+        "B": "BLEU and ROUGE measure n-gram text overlap against reference strings, not agent intent or tool-call accuracy.",
+        "D": "Sentiment and regex checks do not evaluate multi-step agent intent resolution or tool parameter accuracy."
+      },
+      "learn_topic": "Agent behavior evaluation with IntentResolution, ToolCallAccuracy, and TaskAdherence (D2.12, D2.4)"
+    },
+    {
+      "id": "Q29",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.12",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "Your Foundry agent evaluation scorecard shows IntentResolution = 4.8 / 5.0 and Fluency = 4.9 / 5.0, yet ToolCallAccuracy = 2.1 / 5.0 and TaskAdherence = 2.3 / 5.0. What is the most likely root cause and highest-leverage engineering fix?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "IntentResolution 4.8",
+        "ToolCallAccuracy 2.1",
+        "TaskAdherence 2.3",
+        "highest-leverage fix"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Remove all system prompt constraints so the agent improvises freely."
+        },
+        {
+          "key": "B",
+          "text": "The agent grasps user intent but chooses the wrong tool or passes malformed arguments; tighten JSON tool schemas with strict parameter descriptions, enums, and concrete tool-usage examples in instructions."
+        },
+        {
+          "key": "C",
+          "text": "The model cannot write fluent English; switch to a larger creative-writing model and raise top_p."
+        },
+        {
+          "key": "D",
+          "text": "Increase Azure AI Search replica count to double query throughput."
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "High IntentResolution + Fluency paired with low ToolCallAccuracy + TaskAdherence pinpoints ambiguous tool definitions or weak parameter schemas. Tightening JSON schemas, adding enums/descriptions, and giving concrete tool-use instructions fixes tool invocation directly.",
+      "distractor_eliminations": {
+        "A": "Removing system constraints degrades TaskAdherence even further.",
+        "C": "Fluency is already 4.9/5.0, and raising top_p makes structured tool-call parameters less reliable.",
+        "D": "Scaling search replicas improves query QPS, not malformed agent tool schemas."
+      },
+      "learn_topic": "Systematic agent error analysis from Foundry evaluation metrics (D2.12)"
+    },
+    {
+      "id": "Q30",
+      "domain": "D2",
+      "domain_name": "Implement Generative AI & Agent Solutions",
+      "objective": "D2.3",
+      "type": "order",
+      "case_study_brief": null,
+      "prompt": "In a single Responses API turn, your diagnostics model emits TWO parallel function_call items (get_sensor_temp with call_id='c1' and get_valve_state with call_id='c2'). Select the correct execution sequence to complete the turn cleanly.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "TWO parallel function_call items",
+        "call_id c1 and c2",
+        "Responses API",
+        "correct sequence"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1. Submit previous_response_id before running any function -> 2. Execute functions after the model replies -> 3. Discard outputs."
+        },
+        {
+          "key": "B",
+          "text": "1. Inspect resp.output for both function_call items -> 2. Execute both Python functions (optionally concurrently) -> 3. Submit BOTH function_call_output items matched by their exact call_id alongside previous_response_id=resp.id -> 4. Receive the final synthesized response."
+        },
+        {
+          "key": "C",
+          "text": "1. Concatenate both JSON outputs into a single user message string -> 2. Omit call_id -> 3. Re-register the agent -> 4. Stream audio."
+        },
+        {
+          "key": "D",
+          "text": "1. Send only c1 output -> 2. Ignore c2 -> 3. Create a brand new conversation without previous_response_id -> 4. Parse text."
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "When the Responses API emits parallel function_call items, the client must execute every requested function and return a matching function_call_output item for EACH call_id in the follow-up request chained via previous_response_id.",
+      "distractor_eliminations": {
+        "A": "You cannot supply tool results to the model before executing the functions.",
+        "C": "Responses API expects structured function_call_output items keyed by call_id, not concatenated user prose.",
+        "D": "Omitting c2 leaves an unresolved tool call and fails the stateful continuation."
+      },
+      "learn_topic": "Parallel function calling and call_id pairing on the Responses API (D2.3)"
+    },
+    {
+      "id": "Q31",
+      "domain": "D3",
+      "domain_name": "Implement Computer Vision & Multimodal Solutions",
+      "objective": "D3.3",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "You are building a mask-based inpainting workflow with gpt-image-1.5 to replace ONLY the safety warning banner inside EDIT_BOX while keeping the rest of the schematic intact. Complete the Pillow RGBA mask construction and edit call.",
+      "code_snippet": "mask = Image.new(\"RGBA\", base.size, (255, 255, 255, <BLANK_1>))\nImageDraw.Draw(mask).rectangle(EDIT_BOX, fill=(0, 0, 0, <BLANK_2>))\nmask.save(\"banner_mask.png\", format=\"PNG\")\n\nresult = oai.images.edit(\n    model=\"gpt-image-1.5\",\n    image=open(\"schematic.png\", \"rb\"),\n    mask=open(\"banner_mask.png\", \"rb\"),\n    prompt=\"Replace the masked banner with green LOTO VERIFIED text.\",\n)",
+      "constraint_keywords": [
+        "gpt-image-1.5",
+        "mask-based inpainting",
+        "replace ONLY EDIT_BOX",
+        "preserve rest"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: 128   |   <BLANK_2>: 128"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: 0   |   <BLANK_2>: 255"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: 255   |   <BLANK_2>: 0"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: 1   |   <BLANK_2>: 1"
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "In gpt-image-1.5 mask inpainting, opaque pixels (alpha = 255) preserve the original image region, while fully transparent pixels (alpha = 0) unlock the edit zone to be regenerated from the prompt.",
+      "distractor_eliminations": {
+        "A": "Uniform alpha 128 creates no distinct edit boundary between preserved and edited pixels.",
+        "B": "Reversing alpha (0 outside, 255 inside) regenerates the entire schematic and locks EDIT_BOX unchanged.",
+        "D": "Alpha 1 is nearly transparent across the entire image and leaves no solid preservation region."
+      },
+      "learn_topic": "Mask-based image inpainting with RGBA alpha=0 edit zones on gpt-image-1.5 (D3.3)"
+    },
+    {
+      "id": "Q32",
+      "domain": "D3",
+      "domain_name": "Implement Computer Vision & Multimodal Solutions",
+      "objective": "D3.1",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "A hardware marketing team must generate web-ready product icons depicting an exact proprietary turbine rotor from two reference CAD photos, with a strictly transparent background so designers can composite them over dark and light web pages. Which Foundry image setup satisfies all requirements?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "two reference CAD photos",
+        "strictly transparent background",
+        "web compositing"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Use Azure AI Vision Read OCR to extract pixel colors from the CAD photos and output a BMP."
+        },
+        {
+          "key": "B",
+          "text": "Use Sora video generation and take a random JPEG screenshot of frame 1."
+        },
+        {
+          "key": "C",
+          "text": "Use gpt-image-1.5 with the reference photos supplied to the edit/reference-media endpoint, setting background='transparent' and output_format='png' (or 'webp')."
+        },
+        {
+          "key": "D",
+          "text": "Use text-only generation with output_format='jpeg' and ask for 'transparent' in the prompt text."
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "gpt-image-1.5 accepts reference media to preserve proprietary product geometry and supports native RGBA alpha transparency when background='transparent' is paired with an alpha-capable format like PNG or WebP.",
+      "distractor_eliminations": {
+        "A": "Vision Read OCR extracts text, not generative product icons, and standard BMP lacks web-optimized alpha workflow.",
+        "B": "Sora generates video clips and JPEG frames cannot preserve transparent alpha backgrounds.",
+        "D": "JPEG does not support an alpha channel, and text-only prompts cannot match exact proprietary CAD geometry."
+      },
+      "learn_topic": "Reference-media image generation and transparent background controls (D3.1, D3.5)"
+    },
+    {
+      "id": "Q33",
+      "domain": "D3",
+      "domain_name": "Implement Computer Vision & Multimodal Solutions",
+      "objective": "D3.4",
+      "type": "multi",
+      "case_study_brief": null,
+      "prompt": "Your Python media pipeline uses Sora in Microsoft Foundry to produce 10-second safety briefing clips and then iterate on lighting without rebuilding the scene from scratch. Choose TWO correct engineering practices for Sora generation and editing workflows.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "Sora",
+        "10-second clips",
+        "iterate on lighting",
+        "Choose TWO"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Submit video generation as an asynchronous job (/openai/v1/video/generations/jobs) and poll job status with backoff until succeeded before downloading the asset."
+        },
+        {
+          "key": "B",
+          "text": "Use Sora's video remix/edit workflow referencing the existing generation ID with a targeted modification prompt while enforcing duration, aspect ratio, and content-filter controls."
+        },
+        {
+          "key": "C",
+          "text": "Disable Foundry content moderation on Sora deployments so safety clips render faster."
+        },
+        {
+          "key": "D",
+          "text": "Open a single synchronous 5-second HTTP timeout expecting raw MP4 bytes in the initial POST body."
+        },
+        {
+          "key": "E",
+          "text": "Pass raw MP4 video bytes into the text Embeddings API to brighten the clip lighting."
+        }
+      ],
+      "correct_answers": [
+        "A",
+        "B"
+      ],
+      "why_correct": "Sora video synthesis is long-running and asynchronous—requiring job creation, status polling, and asset download—and iterative clip edits use the remix/edit workflow anchored to the prior generation ID with explicit duration and safety controls.",
+      "distractor_eliminations": {
+        "C": "Content safety policies remain mandatory for enterprise video generation and do not accelerate rendering.",
+        "D": "Video rendering takes tens of seconds; a 5-second synchronous HTTP call always times out and jobs return metadata first.",
+        "E": "Embeddings models emit numeric vectors for search and cannot edit video frames."
+      },
+      "learn_topic": "Asynchronous Sora video generation, polling, and remix editing workflows (D3.2, D3.4, D3.5)"
+    },
+    {
+      "id": "Q34",
+      "domain": "D3",
+      "domain_name": "Implement Computer Vision & Multimodal Solutions",
+      "objective": "D3.13",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "An automated fulfillment center needs two visual capabilities on the same conveyor camera feed: (1) exact pixel bounding-box coordinates for 30 cartons per frame in under 250 ms to steer a robotic arm, and (2) grounded natural-language Q&A explaining to supervisors why a stacked pallet looks unsafe. Which architecture fits?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "exact pixel bounding boxes",
+        "under 250 ms",
+        "30 cartons",
+        "natural-language safety Q&A"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Send every conveyor frame to a frontier reasoning LLM asking it to guess 30 pixel coordinates in prose."
+        },
+        {
+          "key": "B",
+          "text": "Use Azure AI Vision Image Analysis 4.0 alone to write multi-paragraph OSHA pallet-stability explanations."
+        },
+        {
+          "key": "C",
+          "text": "Use Azure AI Vision Image Analysis 4.0 / custom object detection for fast, exact bounding-box coordinates, and invoke a vision-capable Multimodal LLM via Responses API for supervisor visual Q&A reasoning."
+        },
+        {
+          "key": "D",
+          "text": "Use Azure Translator to convert camera pixels into bounding boxes."
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "Specialized Azure AI Vision object detection delivers deterministic, sub-second pixel coordinates for robotics, whereas a Multimodal LLM excels at open-ended grounded visual reasoning and safety explanations.",
+      "distractor_eliminations": {
+        "A": "Frontier reasoning LLMs exceed 250 ms latency and produce imprecise prose coordinates unsuitable for robotic pickup.",
+        "B": "Vision 4.0 outputs tags, short captions, and boxes—not nuanced multi-paragraph visual safety Q&A.",
+        "D": "Azure Translator translates text and documents; it does not perform object detection."
+      },
+      "learn_topic": "Combining Azure AI Vision bounding boxes with Multimodal LLM Visual Q&A (D3.6, D3.8, D3.13)"
+    },
+    {
+      "id": "Q35",
+      "domain": "D3",
+      "domain_name": "Implement Computer Vision & Multimodal Solutions",
+      "objective": "D3.9",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "A public healthcare portal publishes complex multi-series clinical trend charts alongside purely decorative section divider icons. How should your multimodal accessibility pipeline generate WCAG-aligned image descriptions?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "multi-series clinical charts",
+        "purely decorative icons",
+        "WCAG-aligned"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Emit empty alt='' for purely decorative icons so screen readers skip them, and generate both concise alt-text (~125 chars summarizing the main insight) plus a structured extended description detailing axes, data values, and trends for complex charts."
+        },
+        {
+          "key": "B",
+          "text": "Generate a 300-word alt attribute for every decorative icon and chart alike so nothing is missed."
+        },
+        {
+          "key": "C",
+          "text": "Set alt='image' on every graphic and omit extended descriptions to keep HTML small."
+        },
+        {
+          "key": "D",
+          "text": "Run Read OCR only and dump unsorted axis numbers into the alt attribute."
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "WCAG accessibility guidelines require empty alt='' on decorative graphics to avoid screen-reader noise, while complex data charts need concise alt-text for quick orientation paired with an extended description conveying full quantitative trends.",
+      "distractor_eliminations": {
+        "B": "Verbose alt text on decorative icons creates severe screen-reader fatigue and violates WCAG best practices.",
+        "C": "Generic alt='image' labels fail accessibility compliance and deny blind users clinical chart data.",
+        "D": "Unsorted OCR tokens lose series-to-axis relationships and fail to explain clinical trends."
+      },
+      "learn_topic": "WCAG-aligned alt-text and extended descriptions for multimodal accessibility (D3.9, D3.7)"
+    },
+    {
+      "id": "Q36",
+      "domain": "D3",
+      "domain_name": "Implement Computer Vision & Multimodal Solutions",
+      "objective": "D3.12",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "An insurance claims analyzer in Azure Content Understanding must inspect a 3-minute dashcam video AND cross-reference it against an uploaded PDF police report and repair estimate to flag timeline contradictions across all three files. Which Content Understanding pipeline mode is required?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "3-minute dashcam video",
+        "cross-reference PDF police report",
+        "contradictions across multiple files"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Azure AI Language Key Phrase Extraction on the video filename."
+        },
+        {
+          "key": "B",
+          "text": "Document Intelligence prebuilt-read running on MP4 frames."
+        },
+        {
+          "key": "C",
+          "text": "Standard single-task analyzer mode running independently on the video file alone."
+        },
+        {
+          "key": "D",
+          "text": "Pro mode (and its GA successor, agentic workflow mode config.workflow='agentic'), which performs multi-step, cross-file reasoning and discrepancy detection across multimodal inputs."
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "Standard single-task Content Understanding analyzers process one file in isolation, whereas Pro mode (and GA agentic mode config.workflow='agentic') unlocks multi-step, multi-document/cross-modal reasoning to catch contradictions between video and PDFs.",
+      "distractor_eliminations": {
+        "A": "Key Phrase Extraction over a filename ignores all video and document content.",
+        "B": "Document Intelligence prebuilt-read does not analyze dashcam video segments or cross-file timeline logic.",
+        "C": "Single-task mode cannot cross-reference discrepancies across a video and multiple companion PDF documents."
+      },
+      "learn_topic": "Content Understanding single-task vs Pro / GA agentic workflow mode (D3.10, D3.11, D3.12)"
+    },
+    {
+      "id": "Q37",
+      "domain": "D3",
+      "domain_name": "Implement Computer Vision & Multimodal Solutions",
+      "objective": "D3.15",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "Complete this multimodal security gatekeeper so uploaded photos are first screened for visual harm via Azure AI Content Safety and then checked for hidden Visual Indirect Prompt Injection (XPIA) text via Prompt Shields.",
+      "code_snippet": "img_res = safety_client.<BLANK_1>(\n    AnalyzeImageOptions(image=ImageData(content=raw_bytes))\n)\nocr_text = extract_ocr_text(raw_bytes)\nshield_payload = {\"userPrompt\": user_question, \"<BLANK_2>\": [ocr_text]}\nshield_res = call_prompt_shields(shield_payload)",
+      "constraint_keywords": [
+        "visual harm screening",
+        "Visual XPIA",
+        "Prompt Shields",
+        "OCR text"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: analyze_text   |   <BLANK_2>: systemInstructions"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: filter_video   |   <BLANK_2>: userPrompt"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: scan_watermark   |   <BLANK_2>: embeddings"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: analyze_image   |   <BLANK_2>: documents"
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "ContentSafetyClient.analyze_image screens pixels for harm categories, and Prompt Shields expects untrusted third-party text—including OCR extracted from uploaded images—inside the 'documents' array to trigger indirect XPIA detection.",
+      "distractor_eliminations": {
+        "A": "analyze_text inspects strings rather than image bytes, and systemInstructions is not the Prompt Shields indirect-attack field.",
+        "B": "filter_video is invalid, and placing OCR text in userPrompt checks direct attacks instead of indirect document attacks.",
+        "C": "scan_watermark and embeddings are not valid Content Safety / Prompt Shields API calls."
+      },
+      "learn_topic": "Content Safety Image API + OCR + Prompt Shields Document Attack mitigation (D3.14, D3.15)"
+    },
+    {
+      "id": "Q38",
+      "domain": "D4",
+      "domain_name": "Implement Natural Language Processing & Speech Solutions",
+      "objective": "D4.2",
+      "type": "multi",
+      "case_study_brief": null,
+      "prompt": "A retail CX platform must deterministically know whether reviews praise 'battery life' while criticizing 'shipping speed', redact customer phone numbers and SSNs before any LLM sees the text, and let a Foundry agent invoke these Language tools dynamically without custom wrapper code. Choose TWO Azure AI Language capabilities.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "aspect-level sentiment",
+        "redact PII before LLM",
+        "Foundry agent dynamically",
+        "Choose TWO"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Call Azure AI Language analyze_sentiment(show_opinion_mining=True) for target-level opinions and recognize_pii_entities before forwarding redacted text to the LLM."
+        },
+        {
+          "key": "B",
+          "text": "Send unredacted customer SSNs straight to a frontier LLM and ask it to promise not to remember them."
+        },
+        {
+          "key": "C",
+          "text": "Use Document Intelligence prebuilt-receipt to mine aspect-level product opinions."
+        },
+        {
+          "key": "D",
+          "text": "Use Azure Translator language detection to mask phone numbers and SSNs."
+        },
+        {
+          "key": "E",
+          "text": "Connect the Foundry agent to the hosted Azure Language MCP server (language-mcp) so the agent invokes deterministic PII redaction and entity analysis dynamically."
+        }
+      ],
+      "correct_answers": [
+        "A",
+        "E"
+      ],
+      "why_correct": "Opinion mining (show_opinion_mining=True) pairs aspect targets like 'battery life' with granular polarity, recognize_pii_entities deterministically strips PII prior to LLM inference, and language-mcp exposes Azure AI Language natively to Foundry agents.",
+      "distractor_eliminations": {
+        "B": "Sending raw SSNs to an LLM violates PII-before-LLM compliance even if prompted politely.",
+        "C": "Document Intelligence prebuilt-receipt parses store receipts, not aspect-based sentiment mining.",
+        "D": "Language detection identifies spoken/written language codes and does not redact PII."
+      },
+      "learn_topic": "Azure AI Language opinion mining, PII-before-LLM, and Hosted Language MCP (D4.1, D4.2)"
+    },
+    {
+      "id": "Q39",
+      "domain": "D4",
+      "domain_name": "Implement Natural Language Processing & Speech Solutions",
+      "objective": "D4.3",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "A pharmaceutical enterprise must localize 12,000 regulatory clinical SOP PDFs into 8 languages while preserving exact tables and enforcing an approved drug-terminology table, AND adapt 15 marketing campaign taglines into playful regional idioms. Which hybrid translation strategy is best?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "12,000 SOP PDFs",
+        "preserve tables & approved terminology",
+        "15 playful idiomatic taglines"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Use Azure Translator Asynchronous Document Translation with a Custom Glossary for the 12,000 layout-preserved SOP PDFs, and an LLM translation flow with tone/register instructions for the 15 idiomatic taglines."
+        },
+        {
+          "key": "B",
+          "text": "Use Azure Translator plain text translation for the 15 creative idioms and skip glossaries on the SOP PDFs."
+        },
+        {
+          "key": "C",
+          "text": "Feed all 12,000 raw PDFs page by page into a frontier reasoning LLM to preserve PDF tables cheaply."
+        },
+        {
+          "key": "D",
+          "text": "Use Speech Translation to read all 12,000 PDFs aloud and re-transcribe them in 8 languages."
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "Azure Translator Document Translation handles bulk multi-format documents at low cost while preserving PDF layout and enforcing deterministic custom glossaries, whereas LLM flows excel at low-volume creative localization requiring cultural register and idiom adaptation.",
+      "distractor_eliminations": {
+        "B": "Skipping glossaries risks mistranslating regulated drug names, and literal machine translation flattens playful marketing idioms.",
+        "C": "Translating 12,000 PDFs through a reasoning LLM destroys native PDF layout and explodes token cost.",
+        "D": "Converting text PDFs to audio and back introduces transcription errors and strips document layout."
+      },
+      "learn_topic": "Azure Translator Document Translation & Custom Glossaries vs LLM translation (D4.3, D4.4)"
+    },
+    {
+      "id": "Q40",
+      "domain": "D4",
+      "domain_name": "Implement Natural Language Processing & Speech Solutions",
+      "objective": "D4.5",
+      "type": "multi",
+      "case_study_brief": null,
+      "prompt": "A Foundry compliance agent must transcribe 2-hour recorded boardroom audio files with speaker diarization stored in a private Azure Blob container (public access disabled, storage account keys disabled) using Azure Speech / Hosted Speech MCP. Choose TWO correct design choices.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "2-hour audio files",
+        "speaker diarization",
+        "private Blob, keys disabled",
+        "Choose TWO"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Authorize private Blob access for Speech / Hosted Speech MCP using Entra ID Managed Identity or short-lived User Delegation SAS tokens rather than storage account keys or public containers."
+        },
+        {
+          "key": "B",
+          "text": "Embed a permanent storage AccountKey inside the agent's system prompt."
+        },
+        {
+          "key": "C",
+          "text": "Use Azure Speech Batch Transcription (asynchronous) rather than Fast Transcription, because Fast Transcription targets shorter audio under its duration/size ceiling while Batch handles multi-hour recordings with diarization."
+        },
+        {
+          "key": "D",
+          "text": "Use synchronous single-shot speech recognition expecting a 2-hour file to finish in a 15-second REST call."
+        },
+        {
+          "key": "E",
+          "text": "Enable anonymous public blob read access on the boardroom recordings container so Speech can download files without auth."
+        }
+      ],
+      "correct_answers": [
+        "A",
+        "C"
+      ],
+      "why_correct": "Batch Speech-to-Text asynchronously transcribes multi-hour recordings with speaker diarization, and User Delegation SAS (signed by Entra ID) or Managed Identity accesses private Blobs securely even when storage account keys are disabled.",
+      "distractor_eliminations": {
+        "B": "Account keys fail when shared-key access is disabled and must never enter prompts.",
+        "D": "Synchronous short-audio APIs reject or time out on 2-hour multi-speaker recordings.",
+        "E": "Making confidential boardroom recordings publicly readable creates a critical data leak."
+      },
+      "learn_topic": "Batch vs Fast Speech-to-Text and User Delegation SAS with Hosted Speech MCP (D4.5)"
+    },
+    {
+      "id": "Q41",
+      "domain": "D4",
+      "domain_name": "Implement Natural Language Processing & Speech Solutions",
+      "objective": "D4.6",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "Complete this Microsoft Foundry Voice Live API WebSocket handler so a noisy-factory hands-free voice agent uses semantic voice activity detection, removes speaker feedback echo, and stops agent playback cleanly the instant a technician barges in.",
+      "code_snippet": "await ws.send_json({\n    \"type\": \"session.update\",\n    \"session\": {\n        \"turn_detection\": {\"type\": \"<BLANK_1>\"},\n        \"input_audio_echo_cancellation\": {\"type\": \"server_echo_cancellation\"},\n    },\n})\n# When technician interrupts mid-sentence:\nif evt.get(\"type\") == \"input_audio_buffer.speech_started\":\n    await ws.send_json({\"type\": \"<BLANK_2>\"})",
+      "constraint_keywords": [
+        "Voice Live API",
+        "semantic VAD",
+        "server_echo_cancellation",
+        "barge-in interruption"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: fixed_silence_10s   |   <BLANK_2>: session.terminate"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: azure_semantic_vad   |   <BLANK_2>: response.cancel"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: keyword_spotter   |   <BLANK_2>: buffer.flush_disk"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: batch_diarization   |   <BLANK_2>: audio.mute_all"
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "Foundry Voice Live API uses turn_detection type 'azure_semantic_vad' (paired with server_echo_cancellation and deep noise suppression) for natural turn-taking, and sends 'response.cancel' on speech_started to execute crisp full-duplex barge-in.",
+      "distractor_eliminations": {
+        "A": "session.terminate kills the entire WebSocket session instead of interrupting only the current spoken reply.",
+        "C": "keyword_spotter and buffer.flush_disk are invalid Voice Live event types.",
+        "D": "batch_diarization and audio.mute_all are not Voice Live realtime WebSocket protocol values."
+      },
+      "learn_topic": "Voice Live API full-duplex session.update, azure_semantic_vad, and barge-in (D4.6)"
+    },
+    {
+      "id": "Q42",
+      "domain": "D4",
+      "domain_name": "Implement Natural Language Processing & Speech Solutions",
+      "objective": "D4.7",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "Technicians upload 30-second voice memos from a compressor room. Even when a technician verbally says 'Pump P-4 looks okay', a sharp metallic bearing whine and breathless vocal stress in the recording signal imminent failure. Why does a cascaded Speech-to-Text -> Text LLM pipeline miss this, and what should you deploy instead?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "metallic bearing whine",
+        "vocal stress",
+        "words say 'looks okay'",
+        "cascaded misses non-verbal cues"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Translate the transcript into German and back to English to amplify acoustic clues."
+        },
+        {
+          "key": "B",
+          "text": "Transcription discards non-verbal acoustic signals (bearing whine, pitch, vocal stress); send the raw audio directly to a multimodal audio reasoning model (such as gpt-audio-mini / gpt-audio) via input_audio."
+        },
+        {
+          "key": "C",
+          "text": "Switch the text LLM to a higher temperature so it guesses background machinery noise from plain transcripts."
+        },
+        {
+          "key": "D",
+          "text": "Run Azure AI Language Sentiment Analysis on the transcript 'Pump P-4 looks okay' to detect bearing whine."
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "A cascaded Speech-to-Text pipeline reduces rich audio to plain words, stripping acoustic anomalies and vocal urgency. Direct multimodal audio reasoning (gpt-audio-mini / gpt-audio) inspects raw audio waveforms jointly with speech content to flag both bearing noise and vocal stress.",
+      "distractor_eliminations": {
+        "A": "Round-trip text translation cannot reconstruct non-verbal audio signals.",
+        "C": "No text-only LLM parameter can recover acoustic bearing noise that was discarded during transcription.",
+        "D": "Text sentiment analysis over 'Pump P-4 looks okay' sees neutral/positive wording and has zero access to audio frequencies."
+      },
+      "learn_topic": "Direct multimodal audio reasoning (gpt-audio-mini) vs cascaded transcription (D4.7)"
+    },
+    {
+      "id": "Q43",
+      "domain": "D4",
+      "domain_name": "Implement Natural Language Processing & Speech Solutions",
+      "objective": "D4.8",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "An international aviation dispatch bridge uses Microsoft Foundry Live Interpreter v2 so speakers switch fluidly between English, French, and Mandarin mid-call. However, the tenant has NOT yet obtained Microsoft Limited Access approval for Personal Voice. What happens at runtime and how should you design for it?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "Live Interpreter v2",
+        "mid-call language switch",
+        "no Personal Voice Limited Access yet"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Live Interpreter v2 still performs automatic open-range language detection and real-time mid-session speech translation, falling back cleanly to standard Azure neural speech synthesis voices until Personal Voice Limited Access is approved."
+        },
+        {
+          "key": "B",
+          "text": "The app must disconnect and reconnect a new WebSocket session every time a speaker switches languages."
+        },
+        {
+          "key": "C",
+          "text": "You can bypass Limited Access approval by passing disableLocalAuth=false in the speech config."
+        },
+        {
+          "key": "D",
+          "text": "Live Interpreter v2 refuses all translation until Personal Voice approval is granted, forcing a fallback to text chat."
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "Personal Voice requires gated Microsoft Limited Access approval for responsible AI governance, but Live Interpreter v2 still delivers continuous mid-call language switching and real-time translation using standard Azure neural voices as a compliant fallback.",
+      "distractor_eliminations": {
+        "B": "Reconnecting sessions on every language change defeats Live Interpreter v2's continuous mid-session language detection.",
+        "C": "disableLocalAuth controls API-key auth and never bypasses Microsoft Limited Access gating.",
+        "D": "Live Interpreter v2 does not halt translation without Personal Voice; standard neural voices remain immediately available."
+      },
+      "learn_topic": "Live Interpreter v2 continuous switching and Personal Voice Limited Access fallback (D4.8)"
+    },
+    {
+      "id": "Q44",
+      "domain": "D5",
+      "domain_name": "Implement Information Extraction Solutions",
+      "objective": "D5.4",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "Complete this Foundry IQ (Azure AI Search) chunk-projection and keyless custom WebApiSkill configuration so ONLY child chunks are indexed (never raw parent blobs), parent-child soft-delete sync works cleanly, and the custom skill authenticates with Managed Identity.",
+      "code_snippet": "chunk_id = SearchField(\n    name=\"chunk_id\", type=\"Edm.String\", key=True, analyzer_name=\"<BLANK_1>\"\n)\nprojection = SearchIndexerIndexProjection(\n    selectors=[SearchIndexerIndexProjectionSelector(\n        target_index_name=IDX, parent_key_field_name=\"parent_id\", source_context=\"/document/pages/*\")],\n    parameters=SearchIndexerIndexProjectionsParameters(\n        projection_mode=IndexProjectionMode.<BLANK_2>),\n)\nskill = WebApiSkill(uri=FUNC_URL, auth_resource_id=APP_URI, inputs=ins, outputs=outs)",
+      "constraint_keywords": [
+        "index only child chunks",
+        "parent-child soft-delete sync",
+        "WebApiSkill auth_resource_id"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: whitespace   |   <BLANK_2>: MERGE_RAW_BLOBS"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: keyword   |   <BLANK_2>: SKIP_INDEXING_PARENT_DOCUMENTS"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: en.microsoft   |   <BLANK_2>: DROP_CHILD_CHUNKS"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: standard.lucene   |   <BLANK_2>: INCLUDE_INDEXING_PARENT_DOCUMENTS"
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "Azure AI Search index projections require the child key field (chunk_id) to use analyzer_name='keyword' for exact parent-child deletion tracking, and IndexProjectionMode.SKIP_INDEXING_PARENT_DOCUMENTS prevents redundant parent blob rows in the chunk index alongside keyless WebApiSkill auth_resource_id.",
+      "distractor_eliminations": {
+        "A": "whitespace analyzer is invalid for index-projection key fields and MERGE_RAW_BLOBS does not exist.",
+        "C": "en.microsoft stems keys and DROP_CHILD_CHUNKS is not a valid IndexProjectionMode enum value.",
+        "D": "standard.lucene tokenizes key characters and breaks projection validation, and INCLUDE indexes unwanted raw parent documents."
+      },
+      "learn_topic": "Foundry IQ SearchIndexerIndexProjection, keyword chunk_id, and keyless WebApiSkill (D5.1, D5.3, D5.4)"
+    },
+    {
+      "id": "Q45",
+      "domain": "D5",
+      "domain_name": "Implement Information Extraction Solutions",
+      "objective": "D5.2",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "A multi-tenant Foundry IQ index stores 500,000 legal chunks across 80 clients. Queries filtering client_id eq 'ACME' (0.8% of the index) with k_nearest_neighbors=10 and VectorFilterMode.POST_FILTER return 0 or 1 result despite 4,000 relevant ACME chunks existing. Why did recall collapse and what fixes it?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "0.8% selective filter",
+        "k_nearest_neighbors=10",
+        "VectorFilterMode.POST_FILTER",
+        "returns 0-1 results"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "POST_FILTER retrieves only the global top-10 neighbors across all 80 clients first and discards non-ACME rows afterward; switch to VectorFilterMode.PRE_FILTER so Azure AI Search applies the client_id filter before HNSW neighbor evaluation."
+        },
+        {
+          "key": "B",
+          "text": "Remove the client_id filter completely and rely on the LLM prompt to hide other clients' contracts."
+        },
+        {
+          "key": "C",
+          "text": "Switch the chunk_id field from Edm.String to Edm.Int64."
+        },
+        {
+          "key": "D",
+          "text": "Lower k_nearest_neighbors from 10 to 2 so HNSW finishes faster."
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "With a highly selective filter (0.8%), POST_FILTER picks k=10 vectors globally before filtering, leaving almost zero matching client rows. Switching to VectorFilterMode.PRE_FILTER evaluates the OData filter first so all k=10 neighbors come from ACME.",
+      "distractor_eliminations": {
+        "B": "Removing metadata security filters exposes confidential multi-tenant contracts to the model context and risks cross-tenant leaks.",
+        "C": "Changing chunk_id data type has no effect on pre-filter vs post-filter vector recall.",
+        "D": "Reducing k to 2 makes post-filter recall collapse even more severe."
+      },
+      "learn_topic": "VectorFilterMode.PRE_FILTER vs POST_FILTER recall collapse in Foundry IQ (D5.2)"
+    },
+    {
+      "id": "Q46",
+      "domain": "D5",
+      "domain_name": "Implement Information Extraction Solutions",
+      "objective": "D5.2",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "Your 2-million-chunk legal discovery index uses HNSW vector indexing and shows slightly lower recall than expected on nuanced queries. You want to raise vector recall immediately at query time WITHOUT rebuilding the entire index or incurring Exhaustive KNN brute-force latency across 2 million vectors. What should you adjust?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "2-million-chunk HNSW",
+        "raise recall without rebuilding index",
+        "avoid Exhaustive KNN latency"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase query-time HNSW efSearch (and oversampling if compressed) to expand the candidate search list without re-indexing, reserving Exhaustive KNN for small indexes or offline ground-truth recall benchmarks."
+        },
+        {
+          "key": "B",
+          "text": "Switch every production user query on the 2-million-chunk index to Exhaustive KNN."
+        },
+        {
+          "key": "C",
+          "text": "Rebuild the index daily with a lower HNSW m parameter (m=2) to cut graph connectivity."
+        },
+        {
+          "key": "D",
+          "text": "Truncate every embedding vector from 1536 dimensions to 8 dimensions."
+        }
+      ],
+      "correct_answers": [
+        "A"
+      ],
+      "why_correct": "HNSW efSearch controls the dynamic candidate list explored at query time—raising it improves recall immediately with modest latency cost and zero re-indexing, while Exhaustive KNN scans every vector linearly and fits small datasets or offline ground-truth benchmarking.",
+      "distractor_eliminations": {
+        "B": "Exhaustive KNN computes brute-force distances over all 2 million vectors per query, causing severe latency spikes at scale.",
+        "C": "Lowering m reduces graph edges, requires a full index rebuild, and worsens recall rather than improving it.",
+        "D": "Truncating embeddings to 8 dimensions destroys semantic fidelity and collapses search relevance."
+      },
+      "learn_topic": "Tuning HNSW efSearch vs Exhaustive KNN in Azure AI Search / Foundry IQ (D5.2)"
+    },
+    {
+      "id": "Q47",
+      "domain": "D5",
+      "domain_name": "Implement Information Extraction Solutions",
+      "objective": "D5.5",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "Complete this Foundry Agent AzureAISearchTool configuration so the agent combines BM25 exact drug-code matching ('NDC-0071-0155'), dense vector recall via Reciprocal Rank Fusion (RRF), and L2 Semantic Ranker reranking over a keyless project connection.",
+      "code_snippet": "search_tool = AzureAISearchTool(\n    azure_ai_search=AzureAISearchToolResource(\n        indexes=[AISearchIndexResource(\n            <BLANK_1>=search_conn.id,\n            index_name=\"idx-clinical-iq\",\n            query_type=AzureAISearchQueryType.<BLANK_2>,\n            top_k=5,\n        )]\n    )\n)",
+      "constraint_keywords": [
+        "exact drug codes + conceptual queries",
+        "RRF + L2 Semantic Ranker",
+        "keyless project connection"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: storage_blob_uri   |   <BLANK_2>: SEMANTIC"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: admin_api_key   |   <BLANK_2>: SIMPLE"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: project_connection_id   |   <BLANK_2>: VECTOR_SEMANTIC_HYBRID"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: public_sas_url   |   <BLANK_2>: VECTOR"
+        }
+      ],
+      "correct_answers": [
+        "C"
+      ],
+      "why_correct": "AISearchIndexResource binds keyless Foundry Search access via project_connection_id, while AzureAISearchQueryType.VECTOR_SEMANTIC_HYBRID combines BM25 exact drug-code matching, dense vector RRF fusion, and L2 Semantic Ranker reranking.",
+      "distractor_eliminations": {
+        "A": "storage_blob_uri is not a Search connection parameter, and SEMANTIC omits dense vector retrieval.",
+        "B": "admin_api_key violates keyless Foundry connections, and SIMPLE runs keyword-only queries without vector or semantic ranking.",
+        "D": "public_sas_url is invalid for Search connections, and VECTOR misses exact drug codes like NDC-0071-0155."
+      },
+      "learn_topic": "Grounding Foundry Agents with AzureAISearchTool VECTOR_SEMANTIC_HYBRID (D5.5, D5.2)"
+    },
+    {
+      "id": "Q48",
+      "domain": "D5",
+      "domain_name": "Implement Information Extraction Solutions",
+      "objective": "D5.6",
+      "type": "multi",
+      "case_study_brief": null,
+      "prompt": "An insurance carrier processes 45 fixed-layout claim forms plus 8 variable-layout hospital discharge summaries through ONE unified endpoint ID, and must prevent low-confidence OCR values from silently corrupting payouts. Choose TWO Azure AI Document Intelligence design decisions.",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "45 fixed forms + 8 variable layouts",
+        "ONE unified endpoint ID",
+        "prevent silent payout corruption",
+        "Choose TWO"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Use prebuilt-read plain OCR to auto-approve insurance payouts without field extraction or confidence thresholds."
+        },
+        {
+          "key": "B",
+          "text": "Train a single Custom Template model on all 53 wildly different layouts and disable confidence score inspection."
+        },
+        {
+          "key": "C",
+          "text": "Split the 53 models across 10 separate Composed models because Composed models allow at most 5 sub-models."
+        },
+        {
+          "key": "D",
+          "text": "Implement a 3-tier confidence router over per-field confidence scores (e.g., >=0.90 auto-approve, 0.75-0.89 LLM cross-check against prebuilt-layout Markdown, <0.75 escalate to human review)."
+        },
+        {
+          "key": "E",
+          "text": "Train Custom Template models for the 45 fixed-layout forms, Custom Neural models for the 8 varied-layout summaries, and combine all 53 into one Composed model (within the 100-model limit) for automatic routing."
+        }
+      ],
+      "correct_answers": [
+        "D",
+        "E"
+      ],
+      "why_correct": "Custom Template models excel on fixed forms, Custom Neural models generalize across varied layouts, and one Composed model supports up to 100 sub-models behind a single auto-routing ID—while 3-tier confidence routing catches noisy fields safely.",
+      "distractor_eliminations": {
+        "A": "prebuilt-read returns raw text lines without structured fields, tables, or field-level confidence routing.",
+        "B": "Custom Template models fail on variable multi-layout narratives, and ignoring confidence scores corrupts payouts.",
+        "C": "Composed models support up to 100 custom models, not 5, so all 53 fit cleanly in one composed ID."
+      },
+      "learn_topic": "Document Intelligence Custom Template, Custom Neural, Composed (<=100), and 3-tier confidence routing (D5.6)"
+    },
+    {
+      "id": "Q49",
+      "domain": "D5",
+      "domain_name": "Implement Information Extraction Solutions",
+      "objective": "D5.7",
+      "type": "single",
+      "case_study_brief": null,
+      "prompt": "You have two distinct document pipelines: Pipeline 1 extracts deterministic invoice totals, bounding polygons, and safety checkbox marks for ERP auditing; Pipeline 2 converts 200-page engineering manuals packed with embedded bar charts, schematics, and photos into semantic RAG Markdown describing every figure. Which service assignment is optimal?",
+      "code_snippet": null,
+      "constraint_keywords": [
+        "deterministic totals & checkboxes",
+        "200-page manuals with charts & photos",
+        "semantic RAG Markdown with figure descriptions"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Use Sora video remixing for Pipeline 2 and Azure Translator for Pipeline 1."
+        },
+        {
+          "key": "B",
+          "text": "Use Azure AI Language NER for both pipelines to extract embedded schematics and checkboxes."
+        },
+        {
+          "key": "C",
+          "text": "Use Document Intelligence prebuilt-read for both pipelines because plain OCR describes bar charts automatically."
+        },
+        {
+          "key": "D",
+          "text": "Use Azure AI Document Intelligence (prebuilt-invoice / prebuilt-layout) for Pipeline 1's deterministic fields, polygons, and selection marks, and Azure Content Understanding (prebuilt-documentSearch) for Pipeline 2's chart-rich RAG Markdown with figure descriptions."
+        }
+      ],
+      "correct_answers": [
+        "D"
+      ],
+      "why_correct": "Document Intelligence prebuilt-invoice and prebuilt-layout provide fast, deterministic structured fields, selection marks, and polygons for ERP compliance, whereas Content Understanding prebuilt-documentSearch natively generates rich natural-language descriptions of embedded figures and charts inside clean RAG Markdown.",
+      "distractor_eliminations": {
+        "A": "Sora and Translator do not perform multimodal document extraction or layout parsing.",
+        "B": "Azure AI Language NER operates on plain text and cannot parse PDF layout, figures, or selection marks.",
+        "C": "prebuilt-read only extracts text strings and cannot describe visual bar charts, schematics, or checkbox states."
+      },
+      "learn_topic": "Document Intelligence prebuilt-layout vs Content Understanding prebuilt-documentSearch (D5.6, D5.7)"
+    },
+    {
+      "id": "Q50",
+      "domain": "D5",
+      "domain_name": "Implement Information Extraction Solutions",
+      "objective": "D5.8",
+      "type": "code",
+      "case_study_brief": null,
+      "prompt": "Complete this custom Azure Content Understanding document analyzer config so verbatim document values use extraction, synthesized compliance summaries use generation, and every field emits confidence scores plus D(page, polygon) grounding coordinates.",
+      "code_snippet": "analyzer_config = ContentAnalyzerConfig(\n    <BLANK_1>=True,\n    enable_layout=True,\n)\nfields = {\n    \"PolicyNumber\": ContentFieldDefinition(\n        type=\"string\", method=GenerationMethod.<BLANK_2>),\n    \"RiskSummary\": ContentFieldDefinition(\n        type=\"string\", method=GenerationMethod.GENERATE),\n}",
+      "constraint_keywords": [
+        "D(page, polygon) grounding",
+        "confidence scores",
+        "verbatim PolicyNumber",
+        "synthesized RiskSummary"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "<BLANK_1>: force_ocr_only   |   <BLANK_2>: TRANSLATE"
+        },
+        {
+          "key": "B",
+          "text": "<BLANK_1>: estimate_field_source_and_confidence   |   <BLANK_2>: EXTRACT"
+        },
+        {
+          "key": "C",
+          "text": "<BLANK_1>: disable_grounding_spans   |   <BLANK_2>: GENERATE"
+        },
+        {
+          "key": "D",
+          "text": "<BLANK_1>: include_raw_pixels   |   <BLANK_2>: CLASSIFY"
+        }
+      ],
+      "correct_answers": [
+        "B"
+      ],
+      "why_correct": "Setting estimate_field_source_and_confidence=True (estimateFieldSourceAndConfidence in REST) outputs per-field confidence and D(page, polygon) source grounding spans, while GenerationMethod.EXTRACT captures verbatim text fields alongside GenerationMethod.GENERATE for synthesized summaries.",
+      "distractor_eliminations": {
+        "A": "force_ocr_only and GenerationMethod.TRANSLATE are not valid Content Understanding SDK properties.",
+        "C": "disable_grounding_spans does not exist and GENERATE synthesizes text rather than extracting verbatim policy numbers.",
+        "D": "include_raw_pixels is invalid and CLASSIFY picks from fixed enum labels rather than extracting verbatim IDs."
+      },
+      "learn_topic": "Custom Content Understanding analyzers: estimate_field_source_and_confidence & GenerationMethod (D5.8)"
+    }
+  ]
+}
