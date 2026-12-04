@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian FieldOps AI — Multilingual Translation &amp; Domain Compliance Customization</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1018; color: #f0f6fc;
+    font-family: "Ubuntu Sans", "IPAGothic", "VL Gothic", system-ui, sans-serif;
+    width: 100vw; height: 100vh; overflow: hidden;
+    padding: 8px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid #1f2937; padding-bottom: 5px; flex-shrink: 0;
+  }
+  header h1 { font-size: 14.5px; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  header .pill {
+    background: #132a1e; border: 1px solid #3fb950; color: #56d364;
+    font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 8px; flex: 1; min-height: 0;
+  }
+  .card {
+    background: #111824; border: 1px solid #263244; border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .card.blue { border-color: #58a6ff; }
+  .card.ok { border-color: #3fb950; }
+  .card.purple { border-color: #bc8cff; }
+  .card.amber { border-color: #d29922; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card h2 { font-size: 13px; font-weight: 700; color: #f0f6fc; white-space: nowrap; }
+  .tag {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 9.6px; font-weight: 700;
+    padding: 2px 6px; border-radius: 4px; white-space: nowrap;
+  }
+  .tag.green { color: #56d364; background: #132a1e; }
+  .tag.amber { color: #e3b341; background: #2b220f; }
+  .tag.blue { color: #79c0ff; background: #172438; }
+  .tag.purple { color: #d2a8ff; background: #251936; }
+  .tag.red { color: #ff7b72; background: #311518; }
+  .box {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 6px;
+    padding: 4px 7px; font-size: 9.4px; line-height: 1.28; color: #d0d7de;
+  }
+  .box.redacted {
+    border-color: #238636; color: #c9f7d5;
+    font-family: "Ubuntu Sans Mono", "IPAGothic", monospace; font-size: 8.9px; line-height: 1.24;
+  }
+  .box.json {
+    border-color: #6e40c9; color: #e6edf3;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 8.9px; line-height: 1.26;
+  }
+  .label {
+    font-size: 8.8px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: #8b949e; margin-bottom: 1px;
+  }
+  .lock {
+    background: #132a1e; color: #56d364; border: 1px solid #238636;
+    padding: 0 3px; border-radius: 3px; font-weight: 700;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip {
+    background: #172438; border: 1px solid #2b4466; color: #c9d1d9;
+    font-size: 9px; padding: 1px 6px; border-radius: 4px;
+    font-family: "Ubuntu Sans Mono", monospace;
+  }
+  .chip.tax { background: #251936; border-color: #6e40c9; color: #e2c5ff; }
+  .row { display: flex; gap: 6px; align-items: stretch; }
+  .row > div { flex: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.1px; }
+  th, td { text-align: left; padding: 3px 5px; border-bottom: 1px solid #1f2937; }
+  th { color: #8b949e; font-size: 8.6px; text-transform: uppercase; }
+  td.svc { color: #79c0ff; font-weight: 700; white-space: nowrap; }
+  .metric-strip {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #080c14; border: 1px solid #2b4466; border-radius: 6px;
+    padding: 4px 8px; font-size: 9.3px; font-family: "Ubuntu Sans Mono", monospace;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meridian FieldOps AI — Multilingual Translation &amp; Domain Compliance (AI-103 D4.2–D4.4)</h1>
+  <span class="pill">KEYLESS ENTRA ID · aif-meridian-ai103-2rnjgv · 26.5s · $0.00/DAY IDLE</span>
+</header>
+
+<div class="grid">
+  <!-- CARD 1: Azure Translator + Dynamic Dictionary -->
+  <section class="card blue">
+    <div class="card-head">
+      <h2>1. Azure Translator + Dynamic Dictionary (DE / ES / JA &rarr; EN + FR)</h2>
+      <span class="tag blue">4783ms · 1547 chars · 4/4 LOCKED</span>
+    </div>
+    <div class="box">
+      <div class="label">DE-01 Munich (de 1.0) &rarr; EN (Dynamic Dictionary Locked)</div>
+      On <span class="lock">PUMP-P14</span>, the <span class="lock">Mechanical Seal</span> is leaking at 142 PSI. Before the repair, <span class="lock">LOTO</span> is <span class="lock">OSHA 1910.147</span> mandatory. We&#x27;re up to our necks in water because the...
+    </div>
+    <div class="box">
+      <div class="label">DE-01 Multi-Target Executive Brief &rarr; FR</div>
+      <span class="lock">PUMP-P14</span>, le <span class="lock">Mechanical Seal</span> fuit à 142 PSI. Avant la réparation, le <span class="lock">LOTO</span> est <span class="lock">OSHA 1910.147</span> obligatoire. Nous sommes jusqu’au...
+    </div>
+    <div class="row">
+      <div class="box">
+        <div class="label">ES-02 Madrid (es 1.0) &rarr; EN</div>
+        reports critical failure on the <span class="lock">Mechanical Seal</span> of <span class="lock">PUMP-P14</span>. We demand <span class="lock">LOTO</span> according to <span class="lock">OSHA 1910.147</span> before...
+      </div>
+      <div class="box">
+        <div class="label">JA-03 Osaka (ja 1.0) &rarr; EN</div>
+        <span class="lock">PUMP-P14</span>. Based on the <span class="lock">OSHA 1910.147</span>, <span class="lock">LOTO</span> has been conducted. As a precaution, inspections should be completed before...
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 2: Multilingual PII Redaction + Sentiment & Safety -->
+  <section class="card ok">
+    <div class="card-head">
+      <h2>2. Multilingual PII Gate, Sentiment &amp; Content Safety (D4.2)</h2>
+      <span class="tag green">0/9 PII LEAKED · ALL 3 SAFE</span>
+    </div>
+    <div class="box redacted">
+      <div class="label">DE-01 Redacted Pre-LLM (3 fields masked · 3257ms)</div>
+      Techniker *********** (Tel. ************, *****************************) meldet: An PUMP-P14 leckt die Gleitringdichtung bei 142 PSI. Vor der Repara...
+    </div>
+    <div class="box redacted">
+      <div class="label">ES-02 Redacted Pre-LLM (3 fields masked · 192ms)</div>
+      Ingeniera ************* (************, ***************************) informa fallo critico en el sello mecanico de PUMP-P14. Exigimos bloqu...
+    </div>
+    <div class="box redacted">
+      <div class="label">JA-03 Redacted Pre-LLM (3 fields masked · 462ms)</div>
+      担当者 ********** (************, ***************************) より報告: PUMP-P14のメカニカルシールに微小な漏れを確認。OSHA 1910.147に基づきロックアウト...
+    </div>
+    <div class="metric-strip">
+      <span>Sentiment: <strong>DE=NEGATIVE</strong> · <strong>ES=MIXED</strong> · <strong>JA=NEGATIVE</strong></span>
+      <span style="color:#56d364;">Safety (0..7): H:0 SH:0 Sx:0 V:0</span>
+    </div>
+  </section>
+
+  <!-- CARD 3: gpt-4.1-mini Few-Shot Idiom & Compliance JSON -->
+  <section class="card purple">
+    <div class="card-head">
+      <h2>3. gpt-4.1-mini Domain Compliance &amp; Few-Shot JSON (D4.3–D4.4)</h2>
+      <span class="tag purple">8731ms · 3589 tok · PYDANTIC</span>
+    </div>
+    <div class="box json">
+      <div class="label">DE-01 Idiomatic Translation (vs Literal "up to our necks in water")</div>
+      A technician reports a <span class="lock">Mechanical Seal</span> leak on <span class="lock">PUMP-P14</span> at 142 PSI. <span class="lock">LOTO</span> under <span class="lock">OSHA 1910.147</span> is mandatory before repair. We&#x27;re in deep trouble due to the terrible seal, but the safety team is responding quickly.
+    </div>
+    <div class="chips"><span class="chip tax">ASSET:PUMP-P14</span><span class="chip tax">COMPONENT:Mechanical Seal</span><span class="chip tax">METRIC:142 PSI</span><span class="chip tax">STANDARD:OSHA 1910.147</span><span class="chip tax">HAZARD:seal leak</span></div>
+    <div class="box">
+      <div class="label">Executive Compliance Summaries (Zero-Shot 2/4 vs Few-Shot 4/4)</div>
+      <strong>DE (CRITICAL):</strong> Critical Mechanical Seal leak on PUMP-P14 at 142 PSI requires mandatory OSHA 1910.147 LOTO before repair; safety team responding promptly.<br>
+      <strong>JA (MEDIUM):</strong> Minor Mechanical Seal leak on PUMP-P14 secured under OSHA 1910.147 LOTO; inspection scheduled before night peak.
+    </div>
+    <div class="metric-strip">
+      <span>Framework: <strong style="color:#79c0ff;">OSHA 1910.147</strong></span>
+      <span>Glossary: <strong style="color:#56d364;">4/4</strong> · pii_clean: <strong style="color:#56d364;">True</strong></span>
+    </div>
+  </section>
+
+  <!-- CARD 4: Exam AI-103 D4.2-D4.4 Architecture Decision Matrix -->
+  <section class="card amber">
+    <div class="card-head">
+      <h2>4. Exam AI-103 D4.2–D4.4 Architecture Decision Matrix</h2>
+      <span class="tag amber">EXAM BLUEPRINT</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Workload Requirement</th><th>Azure Service / Pattern</th><th>Key Advantage</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Real-time high-volume text (100+ langs)</td>
+          <td class="svc">Azure Translator Text</td>
+          <td>Deterministic NMT, per-char, Dynamic Dict</td>
+        </tr>
+        <tr>
+          <td>Multi-page PDF / DOCX preserving layout</td>
+          <td class="svc">Document Translation</td>
+          <td>Async Blob-to-Blob batch, intact formatting</td>
+        </tr>
+        <tr>
+          <td>Dedicated industry NMT on parallel data</td>
+          <td class="svc">Custom Translator</td>
+          <td>Trained custom NMT model endpoint</td>
+        </tr>
+        <tr>
+          <td>Idioms, register &amp; compliance JSON</td>
+          <td class="svc">PII Gate &rarr; LLM Few-Shot</td>
+          <td>Taxonomy, schema lock, register fidelity</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="metric-strip">
+      <span>Translator: <strong style="color:#79c0ff;">4783ms</strong> (1547 chars)</span>
+      <span>gpt-4.1-mini: <strong style="color:#d2a8ff;">8731ms</strong> (3589 tok)</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "elapsed_s": 14.7,
+  "posture": {
+    "disableLocalAuth": true,
+    "kind": "AIServices",
+    "location": "eastus2",
+    "sku": "S0"
+  },
+  "dynamic_dictionary": {
+    "ms": 4145,
+    "plain_en": "PUMP-P14: Locking mechanism for mechanical seal according to OSHA 1910.147 is mandatory.",
+    "locked_en": "PUMP-P14: LOTO for Mechanical Seal according to OSHA 1910.147 is mandatory.",
+    "plain_hits": 2,
+    "locked_hits": 4
+  },
+  "pii_gate": {
+    "total_markers": 9,
+    "leaked_markers": 0
+  },
+  "zero_shot": {
+    "ms": 3774,
+    "glossary_hits": 2,
+    "taxonomy_ok": false
+  },
+  "few_shot": {
+    "ms": 2537,
+    "glossary_hits": 4,
+    "taxonomy_ok": true,
+    "entity_count": 5
+  }
+}

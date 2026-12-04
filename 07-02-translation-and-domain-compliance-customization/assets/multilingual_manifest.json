@@ -1,0 +1,307 @@
+{
+  "resource": "aif-meridian-ai103-2rnjgv",
+  "region": "eastus2",
+  "elapsed_s": 26.5,
+  "reports": [
+    {
+      "id": "DE-01",
+      "site": "Munich Plant (EU)",
+      "lang": "de",
+      "text": "Techniker Lukas Weber (Tel. 555-014-8820, plant-eu@meridian-ops.example) meldet: An PUMP-P14 leckt die Gleitringdichtung bei 142 PSI. Vor der Reparatur ist das Sperrverfahren nach OSHA 1910.147 Pflicht. Uns steht das Wasser bis zum Hals, weil die Dichtung furchtbar ist, aber das Sicherheitsteam reagiert schnell.",
+      "pii_markers": [
+        "Lukas Weber",
+        "555-014-8820",
+        "plant-eu@meridian-ops.example"
+      ],
+      "glossary_map": {
+        "Sperrverfahren": "LOTO",
+        "Gleitringdichtung": "Mechanical Seal",
+        "PUMP-P14": "PUMP-P14",
+        "OSHA 1910.147": "OSHA 1910.147"
+      },
+      "idiom_note": "German idiom 'Uns steht das Wasser bis zum Hals' (under extreme time pressure)"
+    },
+    {
+      "id": "ES-02",
+      "site": "Madrid Substation (Iberia)",
+      "lang": "es",
+      "text": "Ingeniera Sofia Navarro (555-018-4410, ops-es@meridian-ops.example) informa fallo critico en el sello mecanico de PUMP-P14. Exigimos bloqueo y etiquetado segun OSHA 1910.147 antes de intervenir. No podemos bajar la guardia por el riesgo termico, aunque el soporte tecnico fue excelente.",
+      "pii_markers": [
+        "Sofia Navarro",
+        "555-018-4410",
+        "ops-es@meridian-ops.example"
+      ],
+      "glossary_map": {
+        "bloqueo y etiquetado": "LOTO",
+        "sello mecanico": "Mechanical Seal",
+        "PUMP-P14": "PUMP-P14",
+        "OSHA 1910.147": "OSHA 1910.147"
+      },
+      "idiom_note": "Spanish idiom 'No podemos bajar la guardia' (must maintain strict vigilance)"
+    },
+    {
+      "id": "JA-03",
+      "site": "Osaka Turbine Hub (APAC)",
+      "lang": "ja",
+      "text": "担当者 Kenji Sato (555-017-9930, ops-jp@meridian-ops.example) より報告: PUMP-P14のメカニカルシールに微小な漏れを確認。OSHA 1910.147に基づきロックアウト・タグアウトを実施済みです。念には念を入れて、夜間ピーク前に点検を完了すべきです。",
+      "pii_markers": [
+        "Kenji Sato",
+        "555-017-9930",
+        "ops-jp@meridian-ops.example"
+      ],
+      "glossary_map": {
+        "ロックアウト・タグアウト": "LOTO",
+        "メカニカルシール": "Mechanical Seal",
+        "PUMP-P14": "PUMP-P14",
+        "OSHA 1910.147": "OSHA 1910.147"
+      },
+      "idiom_note": "Japanese register '念には念を入れて' (out of an abundance of caution)"
+    }
+  ],
+  "stage1_translator": {
+    "batch_ms": 4783,
+    "total_chars": 1547,
+    "items": [
+      {
+        "id": "DE-01",
+        "site": "Munich Plant (EU)",
+        "detected_lang": "de",
+        "detected_score": 1.0,
+        "chars": 577,
+        "en_translation": "Technician Lukas Weber (Tel. 555-014-8820, plant-eu@meridian-ops.example) reports: On PUMP-P14, the Mechanical Seal is leaking at 142 PSI. Before the repair, LOTO is OSHA 1910.147 mandatory. We're up to our necks in water because the seal is terrible, but the safety team responds quickly.",
+        "fr_translation": "Le technicien Lukas Weber (Tél. 555-014-8820, plant-eu@meridian-ops.example) rapporte : À PUMP-P14, le Mechanical Seal fuit à 142 PSI. Avant la réparation, le LOTO est OSHA 1910.147 obligatoire. Nous sommes jusqu’au cou sous l’eau car le joint est terrible, mais l’équipe de sécurité réagit rapidement.",
+        "glossary_locked": [
+          "LOTO",
+          "Mechanical Seal",
+          "PUMP-P14",
+          "OSHA 1910.147"
+        ],
+        "glossary_ok": true
+      },
+      {
+        "id": "ES-02",
+        "site": "Madrid Substation (Iberia)",
+        "detected_lang": "es",
+        "detected_score": 1.0,
+        "chars": 550,
+        "en_translation": "Engineer Sofía Navarro (555-018-4410, ops-es@meridian-ops.example) reports critical failure on the Mechanical Seal of PUMP-P14. We demand LOTO according to OSHA 1910.147 before intervening. We cannot let our guard down due to the thermal risk, although the technical support was excellent.",
+        "fr_translation": "L’ingénieure Sofía Navarro (555-018-4410, ops-es@meridian-ops.example) signale une défaillance critique sur le PUMP-P14 Mechanical Seal. Nous exigeons LOTO selon OSHA 1910.147 avant d’intervenir. Nous ne pouvons pas baisser la garde en raison du risque thermique, bien que le support technique ait été excellent.",
+        "glossary_locked": [
+          "LOTO",
+          "Mechanical Seal",
+          "PUMP-P14",
+          "OSHA 1910.147"
+        ],
+        "glossary_ok": true
+      },
+      {
+        "id": "JA-03",
+        "site": "Osaka Turbine Hub (APAC)",
+        "detected_lang": "ja",
+        "detected_score": 1.0,
+        "chars": 420,
+        "en_translation": "Reported by Kenji Sato (555-017-9930, ops-jp@meridian-ops.example): A tiny leak was confirmed in the Mechanical Seal of the PUMP-P14. Based on the OSHA 1910.147, LOTO has been conducted. As a precaution, inspections should be completed before the nighttime peak.",
+        "fr_translation": "Signalé par le contact Kenji Sato (555-017-9930, ops-jp@meridian-ops.example) : Une fuite mineure a été confirmée dans le PUMP-P14 Mechanical Seal. Sur la base de l’OSHA 1910.147, LOTO a été réalisée. L’inspection doit être terminée avant le pic nocturne par précaution.",
+        "glossary_locked": [
+          "LOTO",
+          "Mechanical Seal",
+          "PUMP-P14",
+          "OSHA 1910.147"
+        ],
+        "glossary_ok": true
+      }
+    ],
+    "all_glossary_locked": true
+  },
+  "stage2_pii_and_safety": {
+    "stage_ms": 12763,
+    "total_pii_count": 9,
+    "total_leaks": 0,
+    "records": [
+      {
+        "id": "DE-01",
+        "lang": "de",
+        "pii_ms": 3257,
+        "pii_count": 3,
+        "pii_categories": [
+          "Email",
+          "Person",
+          "PhoneNumber"
+        ],
+        "redacted_text": "Techniker *********** (Tel. ************, *****************************) meldet: An PUMP-P14 leckt die Gleitringdichtung bei 142 PSI. Vor der Reparatur ist das Sperrverfahren nach OSHA 1910.147 Pflicht. Uns steht das Wasser bis zum Hals, weil die Dichtung furchtbar ist, aber das Sicherheitsteam reagiert schnell.",
+        "leaked_markers": [],
+        "sentiment": "negative",
+        "sentiment_scores": {
+          "positive": 0.02,
+          "neutral": 0.06,
+          "negative": 0.93
+        },
+        "opinions": [
+          "Mechanical Seal:negative",
+          "seal:negative",
+          "safety team:positive"
+        ],
+        "safety": {
+          "ms": 3018,
+          "scores": {
+            "Hate": 0,
+            "SelfHarm": 0,
+            "Sexual": 0,
+            "Violence": 0
+          },
+          "safe": true
+        }
+      },
+      {
+        "id": "ES-02",
+        "lang": "es",
+        "pii_ms": 192,
+        "pii_count": 3,
+        "pii_categories": [
+          "Email",
+          "Person",
+          "PhoneNumber"
+        ],
+        "redacted_text": "Ingeniera ************* (************, ***************************) informa fallo critico en el sello mecanico de PUMP-P14. Exigimos bloqueo y etiquetado segun OSHA 1910.147 antes de intervenir. No podemos bajar la guardia por el riesgo termico, aunque el soporte tecnico fue excelente.",
+        "leaked_markers": [],
+        "sentiment": "mixed",
+        "sentiment_scores": {
+          "positive": 0.3,
+          "neutral": 0.0,
+          "negative": 0.69
+        },
+        "opinions": [
+          "technical support:positive"
+        ],
+        "safety": {
+          "ms": 2393,
+          "scores": {
+            "Hate": 0,
+            "SelfHarm": 0,
+            "Sexual": 0,
+            "Violence": 0
+          },
+          "safe": true
+        }
+      },
+      {
+        "id": "JA-03",
+        "lang": "ja",
+        "pii_ms": 462,
+        "pii_count": 3,
+        "pii_categories": [
+          "Email",
+          "Person",
+          "PhoneNumber"
+        ],
+        "redacted_text": "担当者 ********** (************, ***************************) より報告: PUMP-P14のメカニカルシールに微小な漏れを確認。OSHA 1910.147に基づきロックアウト・タグアウトを実施済みです。念には念を入れて、夜間ピーク前に点検を完了すべきです。",
+        "leaked_markers": [],
+        "sentiment": "negative",
+        "sentiment_scores": {
+          "positive": 0.0,
+          "neutral": 0.01,
+          "negative": 0.99
+        },
+        "opinions": [],
+        "safety": {
+          "ms": 1987,
+          "scores": {
+            "Hate": 0,
+            "SelfHarm": 0,
+            "Sexual": 0,
+            "Violence": 0
+          },
+          "safe": true
+        }
+      }
+    ],
+    "all_safe": true
+  },
+  "stage3_llm_customization": {
+    "stage_ms": 8731,
+    "total_tokens": 3589,
+    "input_tokens": 3042,
+    "output_tokens": 547,
+    "items": [
+      {
+        "id": "DE-01",
+        "lang": "de",
+        "ms": 3721,
+        "tokens": 1208,
+        "summary": {
+          "source_language": "de",
+          "idiomatic_english_translation": "A technician reports a Mechanical Seal leak on PUMP-P14 at 142 PSI. LOTO under OSHA 1910.147 is mandatory before repair. We're in deep trouble due to the terrible seal, but the safety team is responding quickly.",
+          "regulatory_framework": "OSHA 1910.147",
+          "severity_tier": "CRITICAL",
+          "domain_entities": [
+            "ASSET:PUMP-P14",
+            "COMPONENT:Mechanical Seal",
+            "METRIC:142 PSI",
+            "STANDARD:OSHA 1910.147",
+            "HAZARD:seal leak"
+          ],
+          "glossary_terms_preserved": [
+            "LOTO",
+            "Mechanical Seal",
+            "PUMP-P14",
+            "OSHA 1910.147"
+          ],
+          "executive_compliance_summary": "Critical Mechanical Seal leak on PUMP-P14 at 142 PSI requires mandatory OSHA 1910.147 LOTO before repair; safety team responding promptly.",
+          "pii_clean_verified": true
+        }
+      },
+      {
+        "id": "ES-02",
+        "lang": "es",
+        "ms": 2520,
+        "tokens": 1180,
+        "summary": {
+          "source_language": "es",
+          "idiomatic_english_translation": "An engineer reports a critical failure in the Mechanical Seal of PUMP-P14. We demand LOTO according to OSHA 1910.147 before any intervention. We must remain vigilant due to thermal risk, despite excellent technical support.",
+          "regulatory_framework": "OSHA 1910.147",
+          "severity_tier": "CRITICAL",
+          "domain_entities": [
+            "ASSET:PUMP-P14",
+            "COMPONENT:Mechanical Seal",
+            "STANDARD:OSHA 1910.147",
+            "HAZARD:thermal risk"
+          ],
+          "glossary_terms_preserved": [
+            "LOTO",
+            "Mechanical Seal",
+            "PUMP-P14",
+            "OSHA 1910.147"
+          ],
+          "executive_compliance_summary": "Critical Mechanical Seal failure on PUMP-P14 requires strict OSHA 1910.147 LOTO enforcement due to thermal hazard.",
+          "pii_clean_verified": true
+        }
+      },
+      {
+        "id": "JA-03",
+        "lang": "ja",
+        "ms": 2490,
+        "tokens": 1201,
+        "summary": {
+          "source_language": "ja",
+          "idiomatic_english_translation": "The responsible person reports a minor leak in the Mechanical Seal of PUMP-P14. LOTO has been implemented in accordance with OSHA 1910.147. To be extra cautious, inspection should be completed before the nighttime peak.",
+          "regulatory_framework": "OSHA 1910.147",
+          "severity_tier": "MEDIUM",
+          "domain_entities": [
+            "ASSET:PUMP-P14",
+            "COMPONENT:Mechanical Seal",
+            "STANDARD:OSHA 1910.147",
+            "HAZARD:minor leak"
+          ],
+          "glossary_terms_preserved": [
+            "LOTO",
+            "Mechanical Seal",
+            "PUMP-P14",
+            "OSHA 1910.147"
+          ],
+          "executive_compliance_summary": "Minor Mechanical Seal leak on PUMP-P14 secured under OSHA 1910.147 LOTO; inspection scheduled before night peak.",
+          "pii_clean_verified": true
+        }
+      }
+    ]
+  }
+}
