@@ -1,0 +1,148 @@
+{
+  "lesson": "07-04-voice-live-agents-custom-speech-and-audio-reasoning",
+  "resource": "aif-meridian-ai103-2rnjgv",
+  "region": "eastus2",
+  "elapsed_s": 43.2,
+  "idle_cost_per_day_usd": 0.0,
+  "stage1_voice_live": {
+    "model": "gpt-realtime-mini",
+    "voice": "en-US-Ava:DragonHDLatestNeural",
+    "vad": "azure_semantic_vad",
+    "noise_reduction": "azure_deep_noise_suppression",
+    "echo_cancellation": "server_echo_cancellation",
+    "session_id_prefix": "sess_ErA2gyAmc26",
+    "ws_handshake_ms": 1568,
+    "vad_auto_triggered": true,
+    "turn1_ttfab_ms": 399,
+    "cascaded_l73_ms": 12369,
+    "speedup_vs_cascaded_x": 31.0,
+    "turn1_response_id_prefix": "resp_ErA2hG9o7MQ",
+    "turn1_transcript": "Yes, pull the breaker MCC-4B-P14 to isolate the pump. Then lockout/tagout following OSHA 1910.147 before addressing valve V14.",
+    "reply_wav": {
+      "file": "voicelive_response.wav",
+      "sample_rate_hz": 24000,
+      "duration_s": 13.01,
+      "bytes": 624284,
+      "rms": 0.0627,
+      "hf_1650_4000hz_ratio": 0.0541
+    },
+    "barge_in": {
+      "cancelled_response_id_prefix": "resp_ErA2kFXnOUn",
+      "chunks_before_cancel": 4,
+      "cancel_ack_ms": 142,
+      "cancel_status": "cancelled",
+      "barge_reply_ttfab_ms": 479,
+      "barge_reply_transcript": "Understood. Confirm breaker MCC-4B-P14 is fully off, then apply your lockout/tagout devices following OSHA 1910.147 and verify the lock is secure. Let me know once that\u2019s done."
+    },
+    "events_observed": [
+      "input_audio_buffer.speech_started",
+      "input_audio_buffer.speech_stopped",
+      "input_audio_buffer.committed",
+      "conversation.item.created",
+      "response.created",
+      "response.output_item.added",
+      "response.content_part.added",
+      "response.audio_transcript.delta",
+      "response.audio.delta",
+      "response.audio.done",
+      "response.audio_transcript.done",
+      "response.content_part.done"
+    ]
+  },
+  "stage2_custom_speech": {
+    "api_version": "v3.2",
+    "api_ms": 2794,
+    "en_us_base_models_count": 59,
+    "adaptable_models_count": 17,
+    "latest_adaptable_model": "20250808",
+    "latest_adaptable_date": "2025-09-08",
+    "supports_adaptations_with": [
+      "Language",
+      "Acoustic",
+      "AudioFiles",
+      "LanguageMarkdown",
+      "Pronunciation",
+      "OutputFormatting"
+    ],
+    "custom_projects_count": 0,
+    "paid_hosting_endpoints_count": 0,
+    "idle_cost_per_day_usd": 0.0,
+    "jargon_datasets": {
+      "language_file": "custom_speech_jargon_dataset.txt",
+      "pronunciation_file": "custom_speech_pronunciation.tsv",
+      "terms": [
+        "MCC-4B-P14",
+        "OSHA 1910.147",
+        "LOTO",
+        "Gleitringdichtung",
+        "cavitation",
+        "PUMP-P14"
+      ]
+    },
+    "phrase_list_benchmark": {
+      "plain_text": "Inspect the glittering seal on MCC 4B, P 14 under OSHA 1910.147. LOTO after cavitation.",
+      "plain_ms": 3873,
+      "plain_hits": 3,
+      "boosted_text": "Inspect the Gleitringdichtung seal on MCC-4B-P14 under OSHA 1910.147. LOTO after cavitation.",
+      "boosted_ms": 3521,
+      "boosted_hits": 5
+    }
+  },
+  "stage3_audio_reasoning": {
+    "audio_deployment": "gpt-audio-mini",
+    "text_deployment": "gpt-4.1-mini",
+    "routine_wav": {
+      "file": "routine_check.wav",
+      "sample_rate_hz": 24000,
+      "duration_s": 7.14,
+      "bytes": 342646,
+      "rms": 0.0903,
+      "hf_1650_4000hz_ratio": 0.0293
+    },
+    "urgent_wav": {
+      "file": "urgent_cavitation_alert.wav",
+      "sample_rate_hz": 24000,
+      "duration_s": 7.33,
+      "bytes": 351960,
+      "rms": 0.1164,
+      "hf_1650_4000hz_ratio": 0.4458
+    },
+    "urgent_transcript": "Control, check pump E14 right now. Pressure is surging on the seal housing. Tell me if I shut it down.",
+    "text_only_pipeline": {
+      "stt_ms": 2335,
+      "llm_ms": 4523,
+      "assessment": {
+        "vocal_urgency": "ELEVATED",
+        "background_acoustic_anomaly": "Not observable (text-only)",
+        "equipment_risk_tier": "HIGH",
+        "recommended_action": "Immediately inspect pump E14 seal housing pressure; consider shutdown if surging persists.",
+        "nonverbal_cues_detected": []
+      }
+    },
+    "direct_audio_routine": {
+      "latency_ms": 2183,
+      "tokens": 290,
+      "assessment": {
+        "vocal_urgency": "CALM",
+        "background_acoustic_anomaly": "None",
+        "equipment_risk_tier": "LOW",
+        "recommended_action": "Continue regular monitoring and document current steady state.",
+        "nonverbal_cues_detected": []
+      }
+    },
+    "direct_audio_urgent": {
+      "latency_ms": 2051,
+      "tokens": 314,
+      "assessment": {
+        "vocal_urgency": "URGENT",
+        "background_acoustic_anomaly": "grinding noise, mechanical bearing anomaly",
+        "equipment_risk_tier": "CRITICAL",
+        "recommended_action": "Shut down immediately, inspect pump bearings, replace damaged components urgently.",
+        "nonverbal_cues_detected": [
+          "grinding noise",
+          "metal-on-metal sound"
+        ]
+      }
+    }
+  }
+}

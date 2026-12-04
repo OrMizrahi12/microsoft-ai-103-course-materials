@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian FieldOps AI — Voice Live, Custom Speech &amp; Multimodal Audio Reasoning</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1018; color: #f0f6fc;
+    font-family: "Ubuntu Sans", system-ui, sans-serif;
+    width: 100vw; height: 100vh; overflow: hidden;
+    padding: 8px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid #1f2937; padding-bottom: 5px; flex-shrink: 0;
+  }
+  header h1 { font-size: 12.6px; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  header .pill {
+    background: #132a1e; border: 1px solid #3fb950; color: #56d364;
+    font-size: 9px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 8px; flex: 1; min-height: 0;
+  }
+  .card {
+    background: #111824; border: 1px solid #263244; border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .card.blue { border-color: #58a6ff; }
+  .card.purple { border-color: #bc8cff; }
+  .card.amber { border-color: #d29922; }
+  .card.ok { border-color: #3fb950; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card h2 { font-size: 11.3px; font-weight: 700; color: #f0f6fc; white-space: nowrap; }
+  .tag {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 8.3px; font-weight: 700;
+    padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+  }
+  .tag.green { color: #56d364; background: #132a1e; }
+  .tag.amber { color: #e3b341; background: #2b220f; }
+  .tag.blue { color: #79c0ff; background: #172438; }
+  .tag.purple { color: #d2a8ff; background: #251936; }
+  .tag.red { color: #ff7b72; background: #31171b; }
+  .meta-row {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    font-size: 9px; color: #9fb1c8; font-family: "Ubuntu Sans Mono", monospace;
+  }
+  .bar-row { display: flex; flex-direction: column; gap: 3px; }
+  .bar-lbl {
+    display: flex; justify-content: space-between;
+    font-size: 8.8px; font-family: "Ubuntu Sans Mono", monospace; color: #c9d1d9;
+  }
+  .bar-track { background: #080c14; border: 1px solid #1f2937; border-radius: 4px; height: 11px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-fill.vl { background: linear-gradient(90deg, #2ea043, #56d364); }
+  .bar-fill.cas { background: linear-gradient(90deg, #9e6a03, #d29922); }
+  .box {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px;
+    padding: 4px 7px; font-size: 8.8px; line-height: 1.28; color: #d0d7de;
+  }
+  .box.ok { border-color: #238636; color: #c9f7d5; }
+  .box.warn { border-color: #9e6a03; color: #f6d38b; }
+  .kv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .kv { background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 4px 6px; }
+  .kv .k { font-size: 7.8px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.35px; }
+  .kv .v { font-size: 10.2px; font-weight: 700; color: #f0f6fc; font-family: "Ubuntu Sans Mono", monospace; margin-top: 1px; }
+  .kv .v.green { color: #56d364; }
+  .kv .v.blue { color: #79c0ff; }
+  .kv .v.purple { color: #d2a8ff; }
+  .kv .v.amber { color: #e3b341; }
+  .wave-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .wave-box {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 4px 6px;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .wave-box.hot { border-color: #9e6a03; }
+  .wave-title {
+    display: flex; justify-content: space-between; font-size: 7.9px; white-space: nowrap;
+    font-family: "Ubuntu Sans Mono", monospace; color: #c9d1d9; gap: 4px;
+  }
+  .pills { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+  .pill-sm {
+    background: #172438; border: 1px solid #2b4469; color: #79c0ff;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 8.2px;
+    padding: 1.5px 5px; border-radius: 4px;
+  }
+  .pill-sm.amber { background: #2b220f; border-color: #9e6a03; color: #e3b341; }
+  .pill-sm.green { background: #132a1e; border-color: #238636; color: #56d364; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.7px; }
+  th, td { text-align: left; padding: 3.3px 4.5px; border-bottom: 1px solid #1f2937; }
+  th { color: #8b949e; font-size: 8.1px; text-transform: uppercase; }
+  td.svc { color: #79c0ff; font-weight: 700; font-family: "Ubuntu Sans Mono", monospace; }
+  td.win { color: #56d364; font-family: "Ubuntu Sans Mono", monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meridian FieldOps AI — Voice Live, Custom Speech &amp; Direct Audio Reasoning (D4.6–D4.7)</h1>
+  <span class="pill">KEYLESS ENTRA ID · 43.2s LIVE · $0.00/DAY IDLE</span>
+</header>
+
+<div class="grid">
+  <!-- CARD 1: VOICE LIVE FULL-DUPLEX -->
+  <section class="card blue">
+    <div class="card-head">
+      <h2>1. Voice Live Full-Duplex WebSocket &amp; Barge-In</h2>
+      <span class="tag green">TTFAB 399ms (31.0x)</span>
+    </div>
+    <div class="meta-row">
+      <span>gpt-realtime-mini · azure_semantic_vad</span>
+      <span>|</span>
+      <span>DNS + Echo Cancel ON · WS 1568ms</span>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl"><span>Voice Live API (Full-Duplex WebSocket TTFAB)</span><span>399 ms</span></div>
+      <div class="bar-track"><div class="bar-fill vl" style="width:4.0%"></div></div>
+      <div class="bar-lbl"><span>L7.3 Cascaded (Fast STT + LLM + SSML Synthesis)</span><span>12,369 ms</span></div>
+      <div class="bar-track"><div class="bar-fill cas" style="width:100%"></div></div>
+    </div>
+    <div class="box">
+      <strong style="color:#79c0ff">Turn 1 Reply:</strong> &ldquo;Yes, pull the breaker MCC-4B-P14 to isolate the pump. Then lockout/tagout following OSHA 1910.147 before...&rdquo;
+    </div>
+    <div class="box ok">
+      <strong>Live Barge-In (response.cancel):</strong> cancelled after 4 chunks in <strong>142ms</strong> (cancelled) &rarr; Turn 2 TTFAB <strong>479ms</strong>: &ldquo;Understood. Confirm breaker MCC-4B-P14 is fully off, then apply your lockout/tagout...&rdquo;
+    </div>
+    <div class="pills">
+      <span class="pill-sm">en-US-Ava:DragonHDLatestNeural</span>
+      <span class="pill-sm">pcm16 24kHz</span>
+      <span class="pill-sm green">interrupt_response=True</span>
+    </div>
+  </section>
+
+  <!-- CARD 2: CUSTOM SPEECH v3.2 & JARGON ADAPTATION -->
+  <section class="card purple">
+    <div class="card-head">
+      <h2>2. Custom Speech REST v3.2 &amp; Jargon Adaptation</h2>
+      <span class="tag purple">0 PAID ENDPOINTS ($0/DAY)</span>
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><div class="k">en-US Base Models</div><div class="v blue">59 Live</div></div>
+      <div class="kv"><div class="k">Adaptable Base</div><div class="v purple">20250808</div></div>
+      <div class="kv"><div class="k">PhraseList Lift</div><div class="v green">3/5 &rarr; 5/5</div></div>
+    </div>
+    <div class="box warn">
+      <strong>Plain STT (3/5 jargon, 3873ms):</strong> &ldquo;Inspect the glittering seal on MCC 4B, P 14 under OSHA 1910.147. LOTO after cavitation.&rdquo;
+    </div>
+    <div class="box ok">
+      <strong>PhraseListGrammar (5/5 jargon, 3521ms):</strong> &ldquo;Inspect the Gleitringdichtung seal on MCC-4B-P14 under OSHA 1910.147. LOTO after cavitation.&rdquo;
+    </div>
+    <div class="meta-row">
+      <span>Escalation Path: PhraseList ($0) &rarr; Language/Pronunciation Data &rarr; Acoustic Audio Data</span>
+    </div>
+    <div class="pills">
+      <span class="pill-sm">MCC-4B-P14</span>
+      <span class="pill-sm">Gleitringdichtung</span>
+      <span class="pill-sm">OSHA 1910.147</span>
+      <span class="pill-sm">LOTO</span>
+      <span class="pill-sm">cavitation</span>
+    </div>
+  </section>
+
+  <!-- CARD 3: DIRECT MULTIMODAL AUDIO REASONING -->
+  <section class="card amber">
+    <div class="card-head">
+      <h2>3. Direct Multimodal Audio Reasoning (gpt-audio-mini)</h2>
+      <span class="tag amber">15.2x HF BEARING WHINE</span>
+    </div>
+    <div class="wave-grid">
+      <div class="wave-box">
+        <div class="wave-title"><span>routine_check.wav (7.14s)</span><span style="color:#56d364">HF 0.029</span></div>
+        <svg viewBox="0 0 308 34" width="100%" height="34" preserveAspectRatio="none" style="display:block"><rect x="0" y="12.7" width="5" height="8.6" rx="1.5" fill="#56d364"/><rect x="7" y="5.4" width="5" height="23.2" rx="1.5" fill="#56d364"/><rect x="14" y="7.1" width="5" height="19.8" rx="1.5" fill="#56d364"/><rect x="21" y="7.1" width="5" height="19.7" rx="1.5" fill="#56d364"/><rect x="28" y="6.5" width="5" height="20.9" rx="1.5" fill="#56d364"/><rect x="35" y="4.8" width="5" height="24.4" rx="1.5" fill="#56d364"/><rect x="42" y="4.4" width="5" height="25.1" rx="1.5" fill="#56d364"/><rect x="49" y="5.4" width="5" height="23.2" rx="1.5" fill="#56d364"/><rect x="56" y="6.9" width="5" height="20.1" rx="1.5" fill="#56d364"/><rect x="63" y="8.1" width="5" height="17.9" rx="1.5" fill="#56d364"/><rect x="70" y="5.6" width="5" height="22.8" rx="1.5" fill="#56d364"/><rect x="77" y="15.4" width="5" height="3.2" rx="1.5" fill="#56d364"/><rect x="84" y="15.3" width="5" height="3.3" rx="1.5" fill="#56d364"/><rect x="91" y="13.4" width="5" height="7.2" rx="1.5" fill="#56d364"/><rect x="98" y="8.3" width="5" height="17.3" rx="1.5" fill="#56d364"/><rect x="105" y="9.4" width="5" height="15.1" rx="1.5" fill="#56d364"/><rect x="112" y="6.5" width="5" height="21.1" rx="1.5" fill="#56d364"/><rect x="119" y="5.9" width="5" height="22.1" rx="1.5" fill="#56d364"/><rect x="126" y="12.6" width="5" height="8.8" rx="1.5" fill="#56d364"/><rect x="133" y="6.5" width="5" height="21.0" rx="1.5" fill="#56d364"/><rect x="140" y="9.9" width="5" height="14.3" rx="1.5" fill="#56d364"/><rect x="147" y="12.6" width="5" height="8.7" rx="1.5" fill="#56d364"/><rect x="154" y="15.2" width="5" height="3.6" rx="1.5" fill="#56d364"/><rect x="161" y="15.5" width="5" height="3.0" rx="1.5" fill="#56d364"/><rect x="168" y="15.5" width="5" height="3.0" rx="1.5" fill="#56d364"/><rect x="175" y="6.2" width="5" height="21.6" rx="1.5" fill="#56d364"/><rect x="182" y="2.0" width="5" height="30.0" rx="1.5" fill="#56d364"/><rect x="189" y="5.0" width="5" height="24.0" rx="1.5" fill="#56d364"/><rect x="196" y="11.0" width="5" height="12.1" rx="1.5" fill="#56d364"/><rect x="203" y="11.7" width="5" height="10.6" rx="1.5" fill="#56d364"/><rect x="210" y="12.5" width="5" height="8.9" rx="1.5" fill="#56d364"/><rect x="217" y="15.5" width="5" height="3.0" rx="1.5" fill="#56d364"/><rect x="224" y="15.5" width="5" height="3.0" rx="1.5" fill="#56d364"/><rect x="231" y="2.4" width="5" height="29.2" rx="1.5" fill="#56d364"/><rect x="238" y="8.8" width="5" height="16.4" rx="1.5" fill="#56d364"/><rect x="245" y="6.8" width="5" height="20.4" rx="1.5" fill="#56d364"/><rect x="252" y="8.4" width="5" height="17.1" rx="1.5" fill="#56d364"/><rect x="259" y="5.4" width="5" height="23.1" rx="1.5" fill="#56d364"/><rect x="266" y="11.1" width="5" height="11.8" rx="1.5" fill="#56d364"/><rect x="273" y="13.8" width="5" height="6.3" rx="1.5" fill="#56d364"/><rect x="280" y="14.8" width="5" height="4.4" rx="1.5" fill="#56d364"/><rect x="287" y="15.5" width="5" height="3.0" rx="1.5" fill="#56d364"/><rect x="294" y="15.5" width="5" height="3.0" rx="1.5" fill="#56d364"/><rect x="301" y="15.5" width="5" height="3.0" rx="1.5" fill="#56d364"/></svg>
+        <div class="wave-title"><span>Direct Audio:</span><span style="color:#56d364">CALM / LOW</span></div>
+      </div>
+      <div class="wave-box hot">
+        <div class="wave-title"><span>urgent_cavitation_alert.wav (7.33s)</span><span style="color:#f0883e">HF 0.446</span></div>
+        <svg viewBox="0 0 308 34" width="100%" height="34" preserveAspectRatio="none" style="display:block"><rect x="0" y="11.4" width="5" height="11.2" rx="1.5" fill="#f0883e"/><rect x="7" y="11.2" width="5" height="11.5" rx="1.5" fill="#f0883e"/><rect x="14" y="11.2" width="5" height="11.5" rx="1.5" fill="#f0883e"/><rect x="21" y="11.1" width="5" height="11.7" rx="1.5" fill="#f0883e"/><rect x="28" y="11.2" width="5" height="11.6" rx="1.5" fill="#f0883e"/><rect x="35" y="8.5" width="5" height="17.1" rx="1.5" fill="#f0883e"/><rect x="42" y="2.0" width="5" height="30.0" rx="1.5" fill="#f0883e"/><rect x="49" y="10.1" width="5" height="13.9" rx="1.5" fill="#f0883e"/><rect x="56" y="11.4" width="5" height="11.1" rx="1.5" fill="#f0883e"/><rect x="63" y="4.4" width="5" height="25.2" rx="1.5" fill="#f0883e"/><rect x="70" y="8.0" width="5" height="17.9" rx="1.5" fill="#f0883e"/><rect x="77" y="9.6" width="5" height="14.8" rx="1.5" fill="#f0883e"/><rect x="84" y="9.8" width="5" height="14.5" rx="1.5" fill="#f0883e"/><rect x="91" y="8.5" width="5" height="17.1" rx="1.5" fill="#f0883e"/><rect x="98" y="7.5" width="5" height="19.0" rx="1.5" fill="#f0883e"/><rect x="105" y="11.0" width="5" height="11.9" rx="1.5" fill="#f0883e"/><rect x="112" y="11.3" width="5" height="11.5" rx="1.5" fill="#f0883e"/><rect x="119" y="11.2" width="5" height="11.6" rx="1.5" fill="#f0883e"/><rect x="126" y="11.4" width="5" height="11.1" rx="1.5" fill="#f0883e"/><rect x="133" y="5.6" width="5" height="22.7" rx="1.5" fill="#f0883e"/><rect x="140" y="7.9" width="5" height="18.2" rx="1.5" fill="#f0883e"/><rect x="147" y="9.6" width="5" height="14.9" rx="1.5" fill="#f0883e"/><rect x="154" y="10.5" width="5" height="13.1" rx="1.5" fill="#f0883e"/><rect x="161" y="9.8" width="5" height="14.5" rx="1.5" fill="#f0883e"/><rect x="168" y="6.8" width="5" height="20.3" rx="1.5" fill="#f0883e"/><rect x="175" y="7.4" width="5" height="19.3" rx="1.5" fill="#f0883e"/><rect x="182" y="9.6" width="5" height="14.8" rx="1.5" fill="#f0883e"/><rect x="189" y="8.6" width="5" height="16.8" rx="1.5" fill="#f0883e"/><rect x="196" y="8.9" width="5" height="16.3" rx="1.5" fill="#f0883e"/><rect x="203" y="9.9" width="5" height="14.3" rx="1.5" fill="#f0883e"/><rect x="210" y="11.1" width="5" height="11.7" rx="1.5" fill="#f0883e"/><rect x="217" y="11.5" width="5" height="11.1" rx="1.5" fill="#f0883e"/><rect x="224" y="11.5" width="5" height="11.1" rx="1.5" fill="#f0883e"/><rect x="231" y="9.4" width="5" height="15.1" rx="1.5" fill="#f0883e"/><rect x="238" y="8.2" width="5" height="17.5" rx="1.5" fill="#f0883e"/><rect x="245" y="7.9" width="5" height="18.1" rx="1.5" fill="#f0883e"/><rect x="252" y="7.7" width="5" height="18.7" rx="1.5" fill="#f0883e"/><rect x="259" y="10.7" width="5" height="12.6" rx="1.5" fill="#f0883e"/><rect x="266" y="11.1" width="5" height="11.7" rx="1.5" fill="#f0883e"/><rect x="273" y="11.1" width="5" height="11.8" rx="1.5" fill="#f0883e"/><rect x="280" y="11.2" width="5" height="11.7" rx="1.5" fill="#f0883e"/><rect x="287" y="11.4" width="5" height="11.2" rx="1.5" fill="#f0883e"/><rect x="294" y="11.3" width="5" height="11.4" rx="1.5" fill="#f0883e"/><rect x="301" y="11.5" width="5" height="11.0" rx="1.5" fill="#f0883e"/></svg>
+        <div class="wave-title"><span>Direct Audio (2051ms):</span><span style="color:#ff7b72">URGENT / CRITICAL</span></div>
+      </div>
+    </div>
+    <div class="box">
+      <span class="tag red">TEXT-ONLY BOTTLENECK</span>
+      STT (2335ms) &rarr; gpt-4.1-mini (4523ms):
+      urgency=<strong>ELEVATED</strong> · anomaly=<strong>Not observable (text-only)</strong> · cues=<strong>0</strong>
+    </div>
+    <div class="box ok">
+      <span class="tag green">RAW AUDIO INPUT</span>
+      gpt-audio-mini (2051ms):
+      urgency=<strong>URGENT</strong> · anomaly=<strong>&ldquo;grinding noise, mechanical bearing anomaly&rdquo;</strong>
+    </div>
+    <div class="pills"><span class='pill-sm amber'>grinding noise</span><span class='pill-sm amber'>metal-on-metal sound</span></div>
+  </section>
+
+  <!-- CARD 4: EXAM AI-103 D4.6-D4.7 DECISION MATRIX -->
+  <section class="card ok">
+    <div class="card-head">
+      <h2>4. Exam AI-103 D4.6–D4.7 Architecture Decision Matrix</h2>
+      <span class="tag green">AUDIT: PASS (9.3s)</span>
+    </div>
+    <table>
+      <thead><tr><th>Exam Scenario</th><th>Azure Capability</th><th>Live Measured Proof</th></tr></thead>
+      <tbody>
+        <tr><td>Hands-free voice agent + barge-in</td><td class='svc'>Voice Live API (WS + azure_semantic_vad)</td><td class='win'>399ms TTFAB (31.0x vs cascaded)</td></tr>
+<tr><td>Audit-logged / deterministic pipeline</td><td class='svc'>Cascaded STT -&gt; Agent -&gt; SSML Synthesis</td><td class='win'>Inspectable text + custom SSML control</td></tr>
+<tr><td>Instant jargon boost (zero training)</td><td class='svc'>PhraseListGrammar (runtime hints)</td><td class='win'>5/5 jargon hits, $0/hr</td></tr>
+<tr><td>Noisy factory floor / heavy accents</td><td class='svc'>Custom Speech (Acoustic + Language)</td><td class='win'>Base 20250808, deploy only when needed</td></tr>
+<tr><td>Detect vocal stress + mechanical noise</td><td class='svc'>Direct Audio Reasoning (gpt-audio-mini)</td><td class='win'>Catches CRITICAL + 15.2x HF whine</td></tr>
+
+      </tbody>
+    </table>
+    <div class="pills">
+      <span class="pill-sm green">disableLocalAuth=True</span>
+      <span class="pill-sm">DefaultAzureCredential</span>
+      <span class="pill-sm">eastus2 AIServices S0</span>
+      <span class="pill-sm green">$0.00/day idle</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

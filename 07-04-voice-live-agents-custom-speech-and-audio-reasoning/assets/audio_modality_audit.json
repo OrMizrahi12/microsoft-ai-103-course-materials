@@ -1,0 +1,68 @@
+{
+  "elapsed_s": 9.3,
+  "posture": {
+    "resource": "aif-meridian-ai103-2rnjgv",
+    "kind": "AIServices",
+    "sku": "S0",
+    "region": "eastus2",
+    "disable_local_auth": true,
+    "audio_deployment": {
+      "model": "gpt-audio-mini",
+      "name": "gpt-audio-mini",
+      "sku": "GlobalStandard",
+      "version": "2025-12-15"
+    },
+    "paid_custom_speech_endpoints": 0,
+    "endpoints_probe_ms": 1864,
+    "idle_cost_per_day_usd": 0.0
+  },
+  "voice_live_probe": {
+    "handshake_ms": 1465,
+    "session_update_ms": 164,
+    "created_type": "session.created",
+    "updated_type": "session.updated",
+    "session_id_prefix": "sess_ErA5ynknwP2"
+  },
+  "voice_live_vs_cascaded": {
+    "voice_live_ttfab_ms": 399,
+    "cascaded_l73_ms": 12369,
+    "speedup_x": 31.0,
+    "barge_in_cancel_ms": 142
+  },
+  "audio_reasoning_diff": {
+    "routine_hf_ratio": 0.0293,
+    "urgent_hf_ratio": 0.4458,
+    "hf_energy_lift_x": 15.2,
+    "routine_verdict": "CALM / LOW",
+    "text_only_verdict": "ELEVATED / HIGH / Not observable (text-only)",
+    "direct_audio_verdict": "URGENT / CRITICAL / grinding noise, mechanical bearing anomaly"
+  },
+  "decision_matrix": [
+    [
+      "Hands-free voice agent + barge-in",
+      "Voice Live API (WS + azure_semantic_vad)",
+      "399ms TTFAB (31.0x vs cascaded)"
+    ],
+    [
+      "Audit-logged / deterministic pipeline",
+      "Cascaded STT -> Agent -> SSML Synthesis",
+      "Inspectable text + custom SSML control"
+    ],
+    [
+      "Instant jargon boost (zero training)",
+      "PhraseListGrammar (runtime hints)",
+      "5/5 jargon hits, $0/hr"
+    ],
+    [
+      "Noisy factory floor / heavy accents",
+      "Custom Speech (Acoustic + Language)",
+      "Base 20250808, deploy only when needed"
+    ],
+    [
+      "Detect vocal stress + mechanical noise",
+      "Direct Audio Reasoning (gpt-audio-mini)",
+      "Catches CRITICAL + 15.2x HF whine"
+    ]
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,4 @@
+Inspect the Gleitringdichtung mechanical seal on PUMP-P14 before restart.
+Lock out breaker MCC-4B-P14 under OSHA 1910.147 LOTO procedure.
+Acoustic sensor detected early impeller cavitation on North Plant pump P14.
+Isolate valve V14 prior to Gleitringdichtung replacement.
