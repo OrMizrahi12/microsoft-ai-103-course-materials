@@ -1,0 +1,41 @@
+{
+  "model": "Fal-MiniMax-H3-Max",
+  "safety_gate": "BLOCKED_SAFETY_POLICY ($0 spent)",
+  "t2v": {
+    "file": "01_pump_loto_t2v.mp4",
+    "codec": "h264",
+    "res": "1344x768",
+    "fps": 24,
+    "audio": "aac 2ch",
+    "dur": 4.46,
+    "mb": 5.97,
+    "request_id": "0e10d5fb-cf4",
+    "states": "IN_PROGRESS -> COMPLETED",
+    "sec": 24.7
+  },
+  "i2v": {
+    "file": "02_placard_i2v.mp4",
+    "codec": "h264",
+    "res": "1344x768",
+    "fps": 24,
+    "audio": "aac 2ch",
+    "dur": 4.46,
+    "mb": 5.04,
+    "request_id": "d38e86d7-179",
+    "states": "IN_QUEUE -> IN_PROGRESS -> COMPLETED",
+    "sec": 17.2
+  },
+  "remix": {
+    "file": "03_pump_night_remix.mp4",
+    "codec": "h264",
+    "res": "1344x768",
+    "fps": 24,
+    "audio": "aac 2ch",
+    "dur": 4.46,
+    "mb": 6.3,
+    "request_id": "b927f955-818",
+    "states": "IN_QUEUE -> IN_PROGRESS -> COMPLETED",
+    "sec": 18.3
+  },
+  "total_sec": 64.2
+}
