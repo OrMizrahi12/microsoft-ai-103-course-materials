@@ -1,0 +1,64 @@
+{
+  "elapsed_s": 5.1,
+  "verdict": "PASS",
+  "posture": {
+    "resource": "aif-meridian-ai103-2rnjgv",
+    "kind": "AIServices",
+    "sku": "S0",
+    "location": "eastus2",
+    "disable_local_auth": true,
+    "idle_cost_per_day": "$0.00/day"
+  },
+  "registry": {
+    "inspect_ms": 3895,
+    "total_analyzers": 92,
+    "prebuilt_analyzers": 88,
+    "custom_analyzers": 4,
+    "default_deployments": {
+      "gpt-4.1": "gpt-4.1",
+      "gpt-4.1-mini": "gpt-4.1-mini",
+      "text-embedding-3-large": "text-embedding-3-large",
+      "prebuilt-analyzer-completion": "gpt-4.1",
+      "prebuilt-analyzer-embedding": "text-embedding-3-large",
+      "prebuilt-analyzer-completion-mini": "gpt-4.1"
+    },
+    "custom_analyzer": {
+      "analyzer_id": "meridian_inspection_doc_analyzer",
+      "base_analyzer_id": "prebuilt-document",
+      "status": "ready",
+      "models": {
+        "completion": "gpt-4.1",
+        "embedding": "text-embedding-3-large"
+      },
+      "estimate_source_and_conf": true,
+      "enable_figure_description": true,
+      "enable_figure_analysis": true,
+      "table_format": "markdown",
+      "chart_format": "markdown",
+      "schema_field_count": 10,
+      "methods_present": [
+        "classify",
+        "extract",
+        "generate"
+      ]
+    }
+  },
+  "validation": {
+    "scalar_extract_total": 7,
+    "scalar_extract_grounded": 7,
+    "grounding_coverage_pct": 100.0,
+    "mean_confidence": 0.9523,
+    "min_confidence": 0.892,
+    "missing_sources": [],
+    "classify_enum_valid": true,
+    "generate_synthesis_valid": true,
+    "grounded_md_ready": true,
+    "agent_provenance_verified": true,
+    "di_ms": 8982,
+    "di_fig_descriptions": 0,
+    "cu_prebuilt_ms": 16476,
+    "cu_prebuilt_fig_descriptions": 2,
+    "cu_custom_ms": 17057,
+    "cu_custom_md_chars": 4630
+  }
+}

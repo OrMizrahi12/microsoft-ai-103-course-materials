@@ -1,0 +1,227 @@
+{
+  "elapsed_s": 61.5,
+  "verdict": "PASS",
+  "foundry_resource": "aif-meridian-ai103-2rnjgv",
+  "cu_endpoint": "https://aif-meridian-ai103-2rnjgv.services.ai.azure.com",
+  "document": {
+    "report_pdf": "meridian_pump_p14_inspection_report.pdf",
+    "report_pdf_bytes": 104377,
+    "chart_png": "pump_p14_pressure_trend_chart.png",
+    "pages": 2
+  },
+  "stage1_head_to_head": {
+    "document": "meridian_pump_p14_inspection_report.pdf",
+    "doc_intelligence": {
+      "model": "prebuilt-layout",
+      "ms": 8982,
+      "tables": 4,
+      "figures_detected": 2,
+      "semantic_figure_descriptions": 0,
+      "markdown_chars": 4081
+    },
+    "content_understanding": {
+      "analyzer": "prebuilt-documentSearch",
+      "ms": 16476,
+      "tables": 4,
+      "figures_detected": 2,
+      "semantic_figure_descriptions": 2,
+      "markdown_chars": 5798,
+      "prebuilt_summary": "This report documents a critical safety inspection of PUMP-P14 at Baytown Refinery's Unit 4, focusing on compliance with OSHA 1910.147 Lockout-Tagout standards. The inspection revealed discharge pressure exceeding safe limits (138 PSI vs. 1",
+      "figures": [
+        {
+          "index": 1,
+          "kind": "figure",
+          "source": "D(1,2.0576,5.0569,6.3833,5.0569,6.3833,7.7612,2.0576,7.772)",
+          "description": "Title: MERIDIAN FIELDOPS | PUMP P-14 DISCHARGE GAUGE; Location: EAST MANIFOLD STATION; Max safe operating limit: 120 PSI; Gauge scale: 0 to 160 PSI, increments: 20, 40, 60, 80, 100, 120, 140, 160; Gauge needle position: 138 PSI; Gauge zones: Green (0-120 PSI), Red (120-160 PSI); Alarm: OVER-PRESSURE; Asset ID: PUMP-P14; Measured: 138 PSI; Max safe: 120 PSI; Exceedance: +18 PSI; Zone: RED DANGER."
+        },
+        {
+          "index": 2,
+          "kind": "chart",
+          "source": "D(2,1.4682,1.2112,6.9893,1.2045,6.9893,4.313,1.4786,4.3264)",
+          "description": "Title: PUMP-P14 Discharge Pressure Trend (PSI)\nSubtitle: 4-Hour Shift Telemetry \u2014 Pressure Climbing Above 130 PSI Redline Shutdown Limit\nY-axis label: PSI\nY-axis range: 100 to 140\nY-axis values: 100, 110, 116, 124, 130, 132, 138, 140\nX-axis label: Shift Timestamp (UTC)\nX-axis values: 08:00, 09:00, 10:00, 11:00, 12:00\nData points:\n- 08:00: 110 PSI (blue)\n- 09:00: 116 PSI (blue)\n- 10:00: 124 PSI (blue)\n- 11:00: 132 PSI (red)\n- 12:00: 138 PSI (red)\nRed dashed line at 130 PSI labeled: REDLINE LIMIT: 130 PSI (MANDATORY SHUTDOWN)"
+        }
+      ]
+    }
+  },
+  "stage2_custom_analyzer": {
+    "analyzer_id": "meridian_inspection_doc_analyzer",
+    "status": "ContentAnalyzerStatus.READY",
+    "create_ms": 4030,
+    "analyze_ms": 17057,
+    "markdown_chars": 4630,
+    "tables": 4,
+    "figures_detected": 2,
+    "figures": [
+      {
+        "index": 1,
+        "kind": "figure",
+        "source": "D(1,2.0576,5.0569,6.3833,5.0569,6.3833,7.7612,2.0576,7.772)",
+        "description": "Title: MERIDIAN FIELDOPS | PUMP P-14 DISCHARGE GAUGE; Location: EAST MANIFOLD STATION; Max safe operating limit: 120 PSI; Gauge scale: 0 to 160 PSI, increments: 20, 40, 60, 80, 100, 120, 140, 160; Green zone: 0-120 PSI; Red zone: 120-160 PSI; Needle position: 138 PSI; Digital readout: 138 PSI; Alarm: OVER-PRESSURE; Asset ID: PUMP-P14; Measured: 138 PSI; Max safe: 120 PSI; Exceedance: +18 PSI; Zone: RED DANGER."
+      },
+      {
+        "index": 2,
+        "kind": "chart",
+        "source": "D(2,1.4682,1.2112,6.9893,1.2045,6.9893,4.313,1.4786,4.3264)",
+        "description": "Title: PUMP-P14 Discharge Pressure Trend (PSI)\nSubtitle: 4-Hour Shift Telemetry \u2014 Pressure Climbing Above 130 PSI Redline Shutdown Limit\nY-axis label: PSI\nY-axis range: 100 to 140\nY-axis values: 100, 110, 116, 120, 124, 130, 132, 138, 140\nX-axis label: Shift Timestamp (UTC)\nX-axis values: 08:00, 09:00, 10:00, 11:00, 12:00\nData points:\n- 08:00: 110 PSI (blue)\n- 09:00: 116 PSI (blue)\n- 10:00: 124 PSI (blue)\n- 11:00: 132 PSI (red)\n- 12:00: 138 PSI (red)\nRed dashed line at 130 PSI labeled: REDLINE LIMIT: 130 PSI (MANDATORY SHUTDOWN)"
+      }
+    ],
+    "scalar_extract_total": 7,
+    "scalar_extract_grounded": 7,
+    "mean_extract_confidence": 0.9523,
+    "fields": {
+      "report_id": {
+        "method": "extract",
+        "value": "RPT-MFO-2026-884",
+        "confidence": 0.959,
+        "source": "D(1,2.0013,1.2423,3.2186,1.2406,3.2188,1.3823,2.0015,1.3840)",
+        "page": 1
+      },
+      "asset_id": {
+        "method": "extract",
+        "value": "PUMP-P14",
+        "confidence": 0.98,
+        "source": "D(1,1.9995,1.5081,2.6752,1.5097,2.6749,1.6457,1.9992,1.6441)",
+        "page": 1
+      },
+      "breaker_id": {
+        "method": "extract",
+        "value": "MCC-4B-P14",
+        "confidence": 0.973,
+        "source": "D(1,5.9558,1.5080,6.7610,1.5080,6.7610,1.6462,5.9558,1.6462)",
+        "page": 1
+      },
+      "peak_pressure_psi": {
+        "method": "extract",
+        "value": 138,
+        "confidence": 0.945,
+        "source": "D(1,2.8588,2.9838,3.3058,2.9811,3.3066,3.1159,2.8596,3.1186)",
+        "page": 1
+      },
+      "bearing_temp_c": {
+        "method": "extract",
+        "value": 82,
+        "confidence": 0.892,
+        "source": "D(1,2.8493,3.2888,3.1324,3.2954,3.1293,3.4283,2.8462,3.4217)",
+        "page": 1
+      },
+      "vibration_mm_s": {
+        "method": "extract",
+        "value": 6.8,
+        "confidence": 0.968,
+        "source": "D(1,2.8481,3.5955,3.3743,3.5911,3.3754,3.7281,2.8492,3.7324)",
+        "page": 1
+      },
+      "replacement_kit_sku": {
+        "method": "extract",
+        "value": "P14-MS-09",
+        "confidence": 0.949,
+        "source": "D(2,0.6526,6.8036,1.2845,6.8020,1.2848,6.9341,0.6529,6.9357)",
+        "page": 2
+      },
+      "telemetry_readings": {
+        "method": "extract",
+        "value": [
+          {
+            "metric": "Discharge Pressure",
+            "reading": "138 PSI",
+            "status": "CRITICAL OVERPRESSURE"
+          },
+          {
+            "metric": "Inboard Bearing Temp",
+            "reading": "82 C",
+            "status": "THERMAL ALERT"
+          },
+          {
+            "metric": "Radial Vibration",
+            "reading": "6.8 mm/s",
+            "status": "BEARING WEAR"
+          },
+          {
+            "metric": "Seal Flush Flow",
+            "reading": "4.4 L/min",
+            "status": "NOMINAL"
+          }
+        ],
+        "confidence": null,
+        "source": null,
+        "page": null
+      },
+      "dispatch_severity": {
+        "method": "classify",
+        "value": "CRITICAL",
+        "confidence": 0.925,
+        "source": "D(1,6.1135,2.9811,6.6912,2.9837,6.6912,3.1179,6.1135,3.1141)",
+        "page": 1
+      },
+      "executive_safety_summary": {
+        "method": "generate",
+        "value": "Telemetry and trend chart confirm PUMP-P14 discharge pressure exceeded 130 PSI, reaching 138 PSI with associated bearing temperature and vibration alerts. Breaker MCC-4B-P14 remains locked out per OSHA 1910.147 until overhaul with kit P14-MS-09 is completed.",
+        "confidence": 0.314,
+        "source": "D(1,5.5312,6.4238,5.6985,6.4238,5.6985,6.5205,5.5312,6.5205);D(1,3.5690,7.0216,3.8267,7.0190,3.8267,7.1587,3.5690,7.1613);D(1,0.7123,9.6344,2.7567,9.6359,2.7566,9.7872,0.7122,9.7857);D(1,3.5301,9.6356,3.9010,9.6354,3.9015,9.7860,3.5306,9.7864);D(1,3.9806,9.6353,4.5158,9.6351,4.5162,9.7854,3.9811,9.7859);D(1,4.8593,9.6349,5.7828,9.6328,5.7831,9.7828,4.8596,9.7849);D(1,6.3825,9.6332,6.8855,9.6321,6.8858,9.7786,6.3828,9.7797);D(1,1.0425,9.8292,2.6373,9.8292,2.6373,9.9793,1.0425,9.9793);D(1,3.3343,9.8288,3.7693,9.8289,3.7693,9.9797,3.3343,9.9796);D(1,4.4765,9.8286,5.2191,9.8286,5.2191,9.9800,4.4765,9.9800);D(2,2.8834,4.3927,3.3245,4.3921,3.3245,4.5459,2.8834,4.5462);D(2,5.6063,4.3920,5.7837,4.3922,5.7837,4.5440,5.6063,4.5441);D(2,6.8485,4.3932,7.2060,4.3936,7.2060,4.5430,6.8485,4.5433)",
+        "page": 1
+      }
+    }
+  },
+  "stage3_foundry_agent": {
+    "model": "gpt-4.1-mini",
+    "foundry_iq_index": "idx-meridian-multimodal-iq",
+    "iq_hits_count": 2,
+    "iq_ms": 2524,
+    "agent_ms": 12357,
+    "citations_total": 6,
+    "citations_verified": 6,
+    "provenance_verified": true,
+    "answer": {
+      "shutdown_required": true,
+      "peak_pressure_psi": 138.0,
+      "redline_limit_psi": 130.0,
+      "breaker_to_lockout": "MCC-4B-P14",
+      "replacement_kit_sku": "P14-MS-09",
+      "engineering_answer": "PUMP-P14 must remain shut down because its discharge pressure telemetry and trend chart show a critical overpressure condition, peaking at 138 PSI which exceeds the mandatory redline limit of 130 PSI. Additionally, bearing temperature and vibration readings indicate thermal alert and bearing wear, respectively, necessitating mechanical seal overhaul before restart. Per OSHA 1910.147, breaker MCC-4B-P14 must be locked out until the overhaul with replacement kit P14-MS-09 is completed to ensure safety.",
+      "citations": [
+        {
+          "claim": "Asset ID is PUMP-P14.",
+          "field_name": "asset_id",
+          "page_number": 1,
+          "source_span": "D(1,1.9995,1.5081,2.6752,1.5097,2.6749,1.6457,1.9992,1.6441)",
+          "verified": true
+        },
+        {
+          "claim": "Breaker ID for lockout is MCC-4B-P14.",
+          "field_name": "breaker_id",
+          "page_number": 1,
+          "source_span": "D(1,5.9558,1.5080,6.7610,1.5080,6.7610,1.6462,5.9558,1.6462)",
+          "verified": true
+        },
+        {
+          "claim": "Peak discharge pressure recorded is 138 PSI.",
+          "field_name": "peak_pressure_psi",
+          "page_number": 1,
+          "source_span": "D(1,2.8588,2.9838,3.3058,2.9811,3.3066,3.1159,2.8596,3.1186)",
+          "verified": true
+        },
+        {
+          "claim": "Redline pressure limit is 130 PSI as per trend chart and safety directive.",
+          "field_name": "peak_pressure_psi",
+          "page_number": 1,
+          "source_span": "D(1,6.1135,2.9811,6.6912,2.9837,6.6912,3.1179,6.1135,3.1141)",
+          "verified": true
+        },
+        {
+          "claim": "Replacement mechanical seal kit SKU is P14-MS-09.",
+          "field_name": "replacement_kit_sku",
+          "page_number": 2,
+          "source_span": "D(2,0.6526,6.8036,1.2845,6.8020,1.2848,6.9341,0.6529,6.9357)",
+          "verified": true
+        },
+        {
+          "claim": "Telemetry and trend chart confirm critical overpressure and associated alerts requiring shutdown and lockout.",
+          "field_name": "executive_safety_summary",
+          "page_number": 1,
+          "source_span": "D(1,5.5312,6.4238,5.6985,6.4238,5.6985,6.5205,5.5312,6.5205);D(1,3.5690,7.0216,3.8267,7.0190,3.8267,7.1587,3.5690,7.1613);D(1,0.7123,9.6344,2.7567,9.6359,2.7566,9.7872,0.7122,9.7857);D(1,3.5301,9.6356,3.9010,9.6354,3.9015,9.7860,3.5306,9.7864);D(1,3.9806,9.6353,4.5158,9.6351,4.5162,9.7854,3.9811,9.7859);D(1,4.8593,9.6349,5.7828,9.6328,5.7831,9.7828,4.8596,9.7849);D(1,6.3825,9.6332,6.8855,9.6321,6.8858,9.7786,6.3828,9.7797);D(1,1.0425,9.8292,2.6373,9.8292,2.6373,9.9793,1.0425,9.9793);D(1,3.3343,9.8288,3.7693,9.8289,3.7693,9.9797,3.3343,9.9796);D(1,4.4765,9.8286,5.2191,9.8286,5.2191,9.9800,4.4765,9.9800);D(2,2.8834,4.3927,3.3245,4.3921,3.3245,4.5459,2.8834,4.5462);D(2,5.6063,4.3920,5.7837,4.3922,5.7837,4.5440,5.6063,4.5441);D(2,6.8485,4.3932,7.2060,4.3936,7.2060,4.5430,6.8485,4.5433)",
+          "verified": true
+        }
+      ]
+    }
+  }
+}
