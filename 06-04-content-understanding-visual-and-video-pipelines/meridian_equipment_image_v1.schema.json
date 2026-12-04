@@ -1,0 +1,54 @@
+{
+  "analyzerId": "meridian_equipment_image_v1",
+  "apiVersion": "2025-11-01",
+  "baseAnalyzerId": "prebuilt-image",
+  "description": "Meridian custom equipment image analyzer for gauge readings, alarm state, and visible components.",
+  "models": {
+    "completion": "gpt-4.1-mini"
+  },
+  "config": {
+    "returnDetails": true,
+    "enableOcr": true,
+    "disableFaceBlurring": false
+  },
+  "fieldSchema": {
+    "name": "MeridianEquipmentImageSchema",
+    "description": "Structured inspection telemetry extracted from industrial equipment imagery (prebuilt-image supports generate + classify; extract is document-only).",
+    "fields": {
+      "EquipmentTag": {
+        "type": "string",
+        "method": "generate",
+        "description": "Exact equipment identifier printed on the gauge or placard (e.g., PUMP P-14)."
+      },
+      "PressureReadingPSI": {
+        "type": "number",
+        "method": "generate",
+        "description": "Numeric pressure value in PSI shown on the gauge dial or digital readout."
+      },
+      "AlarmSeverity": {
+        "type": "string",
+        "method": "classify",
+        "description": "Operational safety classification based on visible pressure and alarm banners.",
+        "enum": ["NORMAL", "WARNING", "CRITICAL_OVERPRESSURE", "LOCKED_OUT"]
+      },
+      "InspectionSummary": {
+        "type": "string",
+        "method": "generate",
+        "description": "Concise two-sentence engineering summary of equipment condition and immediate safety action."
+      },
+      "DetectedComponents": {
+        "type": "array",
+        "method": "generate",
+        "description": "Distinct visible physical components, dials, valves, labels, or safety regions.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ComponentName": { "type": "string", "method": "generate" },
+            "VisualRegion": { "type": "string", "method": "generate" },
+            "ObservedState": { "type": "string", "method": "generate" }
+          }
+        }
+      }
+    }
+  }
+}

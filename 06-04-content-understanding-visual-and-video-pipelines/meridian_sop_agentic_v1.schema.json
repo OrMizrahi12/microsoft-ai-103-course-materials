@@ -1,0 +1,39 @@
+{
+  "analyzerId": "meridian_sop_agentic_v1",
+  "apiVersion": "2026-06-01-preview",
+  "baseAnalyzerId": "prebuilt-document",
+  "description": "Meridian FieldOps Agentic Mode multi-step cross-evidence SOP compliance analyzer (successor to retired 2025-05-01-preview Pro-Mode).",
+  "models": {
+    "completion": "gpt-4.1",
+    "embedding": "text-embedding-3-large"
+  },
+  "config": {
+    "returnDetails": true,
+    "workflow": "agentic"
+  },
+  "fieldSchema": {
+    "name": "MeridianAgenticCompliance",
+    "fields": {
+      "CriticalShutdownPSI": {
+        "type": "number",
+        "method": "generate",
+        "description": "Mandatory P1-Critical shutdown pressure threshold in PSI from SOP-P14."
+      },
+      "ObservedExceedancePSI": {
+        "type": "number",
+        "method": "generate",
+        "description": "Calculated difference (Observed PressureReadingPSI minus CriticalShutdownPSI)."
+      },
+      "ComplianceVerdict": {
+        "type": "string",
+        "method": "classify",
+        "enum": ["COMPLIANT_LOTO_ACTIVE", "VIOLATION_SHUTDOWN_REQUIRED", "INSUFFICIENT_EVIDENCE"]
+      },
+      "MultiStepReasoning": {
+        "type": "string",
+        "method": "generate",
+        "description": "Cross-evidence audit citing pressure exceedance, LOTO padlock verification across shifts, and required PRV-140 / GSK-14 work order."
+      }
+    }
+  }
+}

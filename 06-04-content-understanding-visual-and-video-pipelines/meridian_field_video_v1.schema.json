@@ -1,0 +1,47 @@
+{
+  "apiVersion": "2025-11-01",
+  "segmentSubAnalyzer": {
+    "analyzerId": "meridian_field_segment_v1",
+    "baseAnalyzerId": "prebuilt-video",
+    "models": { "completion": "gpt-4.1" },
+    "config": { "returnDetails": true, "disableFaceBlurring": false },
+    "fieldSchema": {
+      "name": "MeridianVideoSegmentSchema",
+      "fields": {
+        "LightingShift": {
+          "type": "string",
+          "method": "classify",
+          "enum": ["DAYTIME_STANDARD", "NIGHT_EMERGENCY_AMBER", "LOW_LIGHT_UNKNOWN"]
+        },
+        "LotoSafetyStatus": {
+          "type": "string",
+          "method": "classify",
+          "enum": ["LOCKED_OUT_VERIFIED", "ACTIVE_INSPECTION", "EMERGENCY_ALERT", "UNCLEAR"]
+        },
+        "SceneSummary": { "type": "string", "method": "generate" },
+        "VisibleComponents": {
+          "type": "array",
+          "method": "generate",
+          "items": { "type": "string", "method": "generate" }
+        }
+      }
+    }
+  },
+  "parentRouterAnalyzer": {
+    "analyzerId": "meridian_field_video_v1",
+    "baseAnalyzerId": "prebuilt-video",
+    "models": { "completion": "gpt-4.1" },
+    "config": {
+      "returnDetails": true,
+      "disableFaceBlurring": false,
+      "enableSegment": true,
+      "omitContent": true,
+      "contentCategories": {
+        "segment": {
+          "description": "Split the video into distinct visual scenes whenever lighting or shift environment changes (bright daytime inspection versus dark night-shift amber lighting).",
+          "analyzerId": "meridian_field_segment_v1"
+        }
+      }
+    }
+  }
+}
