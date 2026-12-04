@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exam AI-103 Master Decision Matrix & Final Cheat Sheet (64/64 Objectives)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1018; color: #f0f6fc;
+    font-family: "Ubuntu Sans", system-ui, sans-serif;
+    width: 100vw; height: 100vh; overflow: hidden;
+    padding: 7px 11px; display: flex; flex-direction: column; gap: 6px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    border-bottom: 1px solid #1f2937; padding-bottom: 5px; flex-shrink: 0;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  header h1 { font-size: 11.4px; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  .pill {
+    background: #132a1e; border: 1px solid #3fb950; color: #56d364;
+    font-size: 7.4px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap;
+  }
+  .filters { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .flt-btn {
+    background: #111824; border: 1px solid #303d52; color: #c9d1d9;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.4px; font-weight: 700;
+    padding: 2.5px 7px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .flt-btn:hover { border-color: #58a6ff; color: #ffffff; }
+  .flt-btn.active { background: #1c3252; border-color: #58a6ff; color: #79c0ff; }
+  .grid {
+    display: grid; grid-template-columns: 0.94fr 1.06fr; grid-template-rows: 0.98fr 1.02fr;
+    gap: 7px; flex: 1; min-height: 0;
+  }
+  .card {
+    background: #111824; border: 1px solid #263244; border-radius: 8px;
+    padding: 7px 9px; display: flex; flex-direction: column; gap: 4px;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .card.blue { border-color: #58a6ff; }
+  .card.purple { border-color: #bc8cff; }
+  .card.amber { border-color: #d29922; }
+  .card.ok { border-color: #3fb950; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-shrink: 0; }
+  .card h2 { font-size: 9.8px; font-weight: 700; color: #f0f6fc; white-space: nowrap; }
+  .tag {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.0px; font-weight: 700;
+    padding: 1.5px 6px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;
+  }
+  .tag.green { color: #56d364; background: #132a1e; }
+  .tag.amber { color: #e3b341; background: #2b220f; }
+  .tag.blue { color: #79c0ff; background: #172438; }
+  .tag.purple { color: #d2a8ff; background: #251936; }
+  .bar-list { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
+  .bar-row {
+    display: grid; grid-template-columns: 158px 1fr 78px; align-items: center; gap: 7px;
+    padding: 4px 6px; border-radius: 5px; background: #080c14; border: 1px solid #1f2937;
+    transition: opacity 0.15s, border-color 0.15s;
+  }
+  .bar-row.dim { opacity: 0.25; }
+  .bar-row.hl { border-color: #58a6ff; background: #122036; }
+  .bar-lbl { font-size: 8.1px; font-weight: 700; color: #e6edf3; white-space: nowrap; }
+  .bar-track { height: 8px; background: #161f2e; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-meta { font-family: "Ubuntu Sans Mono", monospace; font-size: 7.4px; color: #8b949e; text-align: right; white-space: nowrap; }
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 2px;
+  }
+  .kpi {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 4px 6px;
+    text-align: center;
+  }
+  .kpi .k-val { font-family: "Ubuntu Sans Mono", monospace; font-size: 9.2px; font-weight: 700; color: #56d364; }
+  .kpi .k-lbl { font-size: 6.8px; color: #8b949e; margin-top: 1px; }
+  .summary-strip {
+    margin-top: auto; display: flex; justify-content: space-between; align-items: center;
+    background: #0d1d17; border: 1px solid #238636; border-radius: 5px; padding: 4px 7px;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.2px; color: #a7f3d0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 7.1px; }
+  th, td { text-align: left; padding: 2.0px 4px; border-bottom: 1px solid #1f2937; vertical-align: middle; line-height: 1.24; }
+  th { color: #8b949e; font-size: 6.4px; text-transform: uppercase; letter-spacing: 0.03em; }
+  tr.row-item { transition: opacity 0.15s, background 0.15s; }
+  tr.row-item.dim { opacity: 0.20; }
+  tr.row-item.hl { background: #15253d; }
+  td.dom { font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; color: #bc8cff; width: 22px; white-space: nowrap; }
+  td.need { color: #e6edf3; font-weight: 600; white-space: nowrap; }
+  td.win { color: #56d364; font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; white-space: nowrap; }
+  td.trap { color: #f87171; font-family: "Ubuntu Sans Mono", monospace; font-size: 6.9px; white-space: nowrap; }
+  .sdk-strip {
+    margin-top: auto; background: #080c14; border: 1px solid #303d52; border-radius: 5px;
+    padding: 3.5px 6px; font-family: "Ubuntu Sans Mono", monospace; font-size: 6.7px; color: #79c0ff;
+    line-height: 1.32;
+  }
+  .plan-grid { display: flex; flex-direction: column; gap: 4px; }
+  .plan-item {
+    display: grid; grid-template-columns: 46px 1fr; gap: 6px; align-items: center;
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 3.5px 7px;
+    font-size: 7.4px; color: #d0d7de; line-height: 1.25;
+  }
+  .plan-day { font-family: "Ubuntu Sans Mono", monospace; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  .rules-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
+  .rule-box {
+    background: #080c14; border: 1px solid #263244; border-radius: 5px; padding: 5px 7px;
+    font-size: 7.2px; line-height: 1.32; color: #d0d7de;
+  }
+  .rule-box .box-title { color: #e3b341; display: block; margin-bottom: 2px; font-size: 7.6px; font-weight: 700; }
+  .rule-box.green .box-title { color: #56d364; }
+  .rule-box strong { color: #f0f6fc; font-weight: 700; }
+  .sec9-banner {
+    margin-top: auto; background: #172438; border: 1px solid #58a6ff; border-radius: 5px;
+    padding: 5px 8px; font-size: 7.8px; font-weight: 700; color: #c9e4ff;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sec9-banner span.accent { color: #56d364; font-family: "Ubuntu Sans Mono", monospace; }
+  @media print {
+    body { width: auto; height: auto; overflow: visible; background: #ffffff; color: #111827; }
+    .card, .bar-row, .plan-item, .rule-box, .kpi { background: #ffffff; color: #111827; border-color: #cbd5e1; }
+    .filters { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="hdr-left">
+      <h1>Exam AI-103 Master Decision Matrix</h1>
+      <span class="pill" id="filter-status">ALL 5 DOMAINS · 64/64 OBJECTIVES · PASS &gt;= 700/1000</span>
+    </div>
+    <div class="filters" role="group" aria-label="Domain filter buttons">
+      <button type="button" class="flt-btn active" data-domain="ALL">All (64/64)</button>
+      <button type="button" class="flt-btn" data-domain="D1">D1 Plan</button>
+      <button type="button" class="flt-btn" data-domain="D2">D2 Agents</button>
+      <button type="button" class="flt-btn" data-domain="D3">D3 Vision</button>
+      <button type="button" class="flt-btn" data-domain="D4">D4 NLP/Voice</button>
+      <button type="button" class="flt-btn" data-domain="D5">D5 IQ/Docs</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- CARD 1: 5-DOMAIN BLUEPRINT & COVERAGE -->
+    <section class="card blue">
+      <div class="card-head">
+        <h2>1. Official 5-Domain Blueprint &amp; 64/64 Coverage</h2>
+        <span class="tag blue">D1 + D2 = 55–65%</span>
+      </div>
+      <div class="bar-list">
+        <div class="bar-row" data-domain="D1">
+          <div class="bar-lbl">D1 · Plan &amp; Manage Azure AI</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 82%; background: #58a6ff;"></div></div>
+          <div class="bar-meta">25–30% · 16/16</div>
+        </div>
+        <div class="bar-row" data-domain="D2">
+          <div class="bar-lbl">D2 · Generative AI &amp; Agents</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 96%; background: #bc8cff;"></div></div>
+          <div class="bar-meta">30–35% · 16/16</div>
+        </div>
+        <div class="bar-row" data-domain="D3">
+          <div class="bar-lbl">D3 · Computer Vision &amp; Media</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 42%; background: #3fb950;"></div></div>
+          <div class="bar-meta">10–15% · 16/16</div>
+        </div>
+        <div class="bar-row" data-domain="D4">
+          <div class="bar-lbl">D4 · NLP, Translation &amp; Speech</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 42%; background: #e3b341;"></div></div>
+          <div class="bar-meta">10–15% · 8/8</div>
+        </div>
+        <div class="bar-row" data-domain="D5">
+          <div class="bar-lbl">D5 · Extraction &amp; Foundry IQ</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 42%; background: #f778ba;"></div></div>
+          <div class="bar-meta">10–15% · 8/8</div>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="k-val">64 / 64</div><div class="k-lbl">Official Objectives</div></div>
+        <div class="kpi"><div class="k-val">9 / 9 SDKs</div><div class="k-lbl">Live Verified Symbols</div></div>
+        <div class="kpi"><div class="k-val">100 min</div><div class="k-lbl">~90s/Q + 25m Buffer</div></div>
+      </div>
+      <div class="summary-strip">
+        <span>KEYLESS LAB: aif-meridian-ai103-2rnjgv (disableLocalAuth=True · 0 PTU)</span>
+        <span>$0.00/day IDLE</span>
+      </div>
+    </section>
+
+    <!-- CARD 2: MASTER SERVICE-SELECTION DECISION MATRIX (12 KEY CHOICES) -->
+    <section class="card purple">
+      <div class="card-head">
+        <h2>2. Master Service-Selection Decision Matrix (12 Rules)</h2>
+        <span class="tag purple">CONSTRAINT -&gt; WINNER</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Dom</th><th>Exam Scenario Constraint</th><th>Winning Azure AI Pattern</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-item" data-domain="D1"><td class="dom">D1</td><td class="need">Steady 75%+ load + SLA vs bursty dev</td><td class="win">PTU + Spillover vs Global/Data Zone Std</td></tr>
+          <tr class="row-item" data-domain="D1"><td class="dom">D1</td><td class="need">Zero API keys + block PDF injection</td><td class="win">DefaultAzureCredential + Doc XPIA Shield</td></tr>
+          <tr class="row-item" data-domain="D2"><td class="dom">D2</td><td class="need">Strict JSON + PR eval regression gate</td><td class="win">responses.parse + OIDC ai-agent-evals</td></tr>
+          <tr class="row-item" data-domain="D2"><td class="dom">D2</td><td class="need">Agent-to-Tool vs Cross-Org Agent</td><td class="win">MCP (Toolboxes) vs A2A (agent-card.json)</td></tr>
+          <tr class="row-item" data-domain="D2"><td class="dom">D2</td><td class="need">Visual flow vs code multi-agent graph</td><td class="win">Foundry Workflows vs Agent Framework</td></tr>
+          <tr class="row-item" data-domain="D3"><td class="dom">D3</td><td class="need">Edit photo region vs async video remix</td><td class="win">gpt-image-1.5 mask (alpha=0) vs Sora</td></tr>
+          <tr class="row-item" data-domain="D3"><td class="dom">D3</td><td class="need">Video fields + hidden image-text XPIA</td><td class="win">CU generate/classify + OCR -&gt; Shield</td></tr>
+          <tr class="row-item" data-domain="D4"><td class="dom">D4</td><td class="need">Pre-LLM PII redaction + legal glossary</td><td class="win">AI Language PII/MCP + Translator Gloss</td></tr>
+          <tr class="row-item" data-domain="D4"><td class="dom">D4</td><td class="need">Sub-sec barge-in voice vs raw audio</td><td class="win">Voice Live (semantic_vad) vs gpt-audio</td></tr>
+          <tr class="row-item" data-domain="D4"><td class="dom">D4</td><td class="need">STT modes + live voice translation</td><td class="win">RT / Fast &lt;=2h / Batch + Live Interp v2</td></tr>
+          <tr class="row-item" data-domain="D5"><td class="dom">D5</td><td class="need">Security RAG + skillset chunk key</td><td class="win">PRE_FILTER + HYBRID_SEMANTIC + keyword</td></tr>
+          <tr class="row-item" data-domain="D5"><td class="dom">D5</td><td class="need">Tables/forms vs PDF charts &amp; spans</td><td class="win">DocIntel Layout vs CU estimateFieldSource</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CARD 3: 10 CLASSIC EXAM DISTRACTOR TRAPS & SDK QUICK-REF -->
+    <section class="card amber">
+      <div class="card-head">
+        <h2>3. 10 Classic Exam Distractor Traps &amp; SDK Quick-Ref</h2>
+        <span class="tag amber">ELIMINATE ON SIGHT</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Dom</th><th>Trap to Reject Immediately</th><th>Exam-Winning Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-item" data-domain="D1"><td class="dom">D1</td><td class="trap">PTU for bursty low-volume dev</td><td class="win">Global / Data Zone Standard PAYG</td></tr>
+          <tr class="row-item" data-domain="D1"><td class="dom">D1</td><td class="trap">AzureKeyCredential / User-Only Shield</td><td class="win">disableLocalAuth=True + Doc Shield</td></tr>
+          <tr class="row-item" data-domain="D2"><td class="dom">D2</td><td class="trap">MCP cross-org / A2A for local DB</td><td class="win">MCP = Tools; A2A = Remote Agents</td></tr>
+          <tr class="row-item" data-domain="D2"><td class="dom">D2</td><td class="trap">Prompt-only "return JSON"</td><td class="win">responses.parse(text_format=Model)</td></tr>
+          <tr class="row-item" data-domain="D3"><td class="dom">D3</td><td class="trap">GenerationMethod.EXTRACT on image</td><td class="win">Use generate or classify in CU</td></tr>
+          <tr class="row-item" data-domain="D3"><td class="dom">D3</td><td class="trap">Raw uploaded photo straight to LLM</td><td class="win">Image Safety + OCR -&gt; Doc Shield</td></tr>
+          <tr class="row-item" data-domain="D4"><td class="dom">D4</td><td class="trap">Asking LLM to redact raw PII</td><td class="win">TextAnalyticsClient pre-LLM gate</td></tr>
+          <tr class="row-item" data-domain="D4"><td class="dom">D4</td><td class="trap">Batch Blob STT for barge-in voice</td><td class="win">Voice Live API + response.cancel</td></tr>
+          <tr class="row-item" data-domain="D5"><td class="dom">D5</td><td class="trap">POST_FILTER or standard chunk_id</td><td class="win">PRE_FILTER + keyword chunk_id</td></tr>
+          <tr class="row-item" data-domain="D5"><td class="dom">D5</td><td class="trap">DocIntel prebuilt-read for charts</td><td class="win">CU + estimateFieldSourceAndConfidence</td></tr>
+        </tbody>
+      </table>
+      <div class="sdk-strip">
+        <strong>Verified SDKs:</strong> AIProjectClient · DefaultAzureCredential · AzureAISearchTool · VECTOR_SEMANTIC_HYBRID · VectorFilterMode.PRE_FILTER · DocumentContentFormat.MARKDOWN · ContentUnderstandingClient · GenerationMethod · TextAnalyticsClient
+      </div>
+    </section>
+
+    <!-- CARD 4: 7-DAY REVIEW CHECKLIST & OPEN-BOOK LEARN STRATEGY -->
+    <section class="card ok">
+      <div class="card-head">
+        <h2>4. 7-Day Final Review, Open-Book Learn &amp; Renewal</h2>
+        <span class="tag green">PASS &gt;= 700 / 1000</span>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-item"><span class="plan-day">Day 1–2</span><span>Master <strong>D1 (25–30%) + D2 (30–35%)</strong>: Keyless RBAC, PTU, Agents, MCP/A2A, OTel, Eval Gates.</span></div>
+        <div class="plan-item"><span class="plan-day">Day 3</span><span>Drill <strong>D3 (10–15%)</strong>: gpt-image-1.5 alpha=0 masks, Sora async jobs, CU Video, Visual XPIA.</span></div>
+        <div class="plan-item"><span class="plan-day">Day 4</span><span>Drill <strong>D4 (10–15%)</strong>: Language PII/MCP, Translator glossaries, Voice Live semantic_vad/cancel, Live Interp.</span></div>
+        <div class="plan-item"><span class="plan-day">Day 5</span><span>Drill <strong>D5 (10–15%)</strong>: Skillsets, indexProjections keyword key, PRE_FILTER, DocIntel vs Content Understanding.</span></div>
+        <div class="plan-item"><span class="plan-day">Day 6–7</span><span>Run <strong>Section 9 Simulations #1–#3</strong> (150 timed Qs) -&gt; weak-domain review -&gt; light Cheat Sheet scan.</span></div>
+      </div>
+      <div class="rules-row">
+        <div class="rule-box">
+          <span class="box-title">Pearson VUE Pacing &amp; Open-Book Learn</span>
+          100 min (~45–60 Qs) = <strong>~90s/Q</strong> + 25m Case Study buffer. Open Learn <strong>ONLY</strong> for exact SDK class/enum/param names (&lt;45s). Never learn concepts mid-exam!
+        </div>
+        <div class="rule-box green">
+          <span class="box-title">Free Annual Renewal (Microsoft Learn)</span>
+          Valid 1 year. Renew <strong>100% free</strong> online on Microsoft Learn (unproctored, open-book, unlimited retakes) starting 6 months before expiry.
+        </div>
+      </div>
+      <div class="sec9-banner">
+        <span>NEXT UP -&gt; SECTION 9: THREE FULL-LENGTH 50-QUESTION EXAM SIMULATIONS</span>
+        <span class="accent">150 LIVE QUESTIONS · READY</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll('.flt-btn'));
+    const statusPill = document.getElementById('filter-status');
+    const items = Array.from(document.querySelectorAll('[data-domain]')).filter(el => !el.classList.contains('flt-btn'));
+
+    const LABELS = {
+      ALL: 'ALL 5 DOMAINS · 64/64 OBJECTIVES · PASS >= 700/1000',
+      D1: 'FILTER: D1 PLAN & MANAGE (25-30% · 16 OBJ)',
+      D2: 'FILTER: D2 GENAI & AGENTS (30-35% · 16 OBJ)',
+      D3: 'FILTER: D3 VISION & MEDIA (10-15% · 16 OBJ)',
+      D4: 'FILTER: D4 NLP & SPEECH (10-15% · 8 OBJ)',
+      D5: 'FILTER: D5 EXTRACTION & IQ (10-15% · 8 OBJ)',
+    };
+
+    function applyFilter(dom) {
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.domain === dom));
+      statusPill.textContent = LABELS[dom] || LABELS.ALL;
+      items.forEach(el => {
+        if (dom === 'ALL') {
+          el.classList.remove('dim', 'hl');
+        } else if (el.dataset.domain === dom) {
+          el.classList.remove('dim');
+          el.classList.add('hl');
+        } else {
+          el.classList.remove('hl');
+          el.classList.add('dim');
+        }
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.domain));
+    });
+  </script>
+</body>
+</html>

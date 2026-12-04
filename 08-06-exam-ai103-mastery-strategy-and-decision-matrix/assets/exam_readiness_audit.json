@@ -1,0 +1,150 @@
+{
+  "lesson": "08-06-exam-ai103-mastery-strategy-and-decision-matrix",
+  "verdict": "PASS",
+  "elapsed_sec": 3.72,
+  "posture": {
+    "foundry_resource": "aif-meridian-ai103-2rnjgv",
+    "kind": "AIServices",
+    "sku": "S0",
+    "location": "eastus2",
+    "disable_local_auth": true,
+    "deployments": 7,
+    "paid_ptus": 0,
+    "search_service": "srch-meridian-ai103-2rnjgv",
+    "search_sku": "free",
+    "semantic_sku": "free",
+    "idle_cost": "$0.00/day",
+    "posture_ok": true,
+    "elapsed_ms": 3717
+  },
+  "coverage": {
+    "manifest_verdict": "PASS",
+    "sdk_symbols": "9/9",
+    "scenarios_passed": "10/10",
+    "domain_counts": {
+      "D1": 16,
+      "D2": 16,
+      "D3": 16,
+      "D4": 8,
+      "D5": 8
+    },
+    "objectives_covered": 64,
+    "objectives_total": 64,
+    "traps_verified": 12,
+    "manifest_ok": true
+  },
+  "traps": [
+    {
+      "id": "T01",
+      "dom": "D1",
+      "constraint": "Steady >=75% load + p99 SLA",
+      "winner": "PTU + Standard Spillover",
+      "reject": "Global PAYG alone"
+    },
+    {
+      "id": "T02",
+      "dom": "D1",
+      "constraint": "Bursty low-volume dev/test",
+      "winner": "Global / Data Zone Standard",
+      "reject": "Hourly Paid PTU"
+    },
+    {
+      "id": "T03",
+      "dom": "D1",
+      "constraint": "Least-privilege keyless auth",
+      "winner": "DefaultAzureCredential + RBAC",
+      "reject": "AzureKeyCredential"
+    },
+    {
+      "id": "T04",
+      "dom": "D1",
+      "constraint": "Hidden text in PDF or photo",
+      "winner": "Prompt Shields Document + OCR",
+      "reject": "User-Only Shield"
+    },
+    {
+      "id": "T05",
+      "dom": "D2",
+      "constraint": "Tool call vs cross-org agent",
+      "winner": "MCP (Tools) / A2A (Agents)",
+      "reject": "Swapping MCP & A2A"
+    },
+    {
+      "id": "T06",
+      "dom": "D2",
+      "constraint": "Strict JSON & PR quality gate",
+      "winner": "responses.parse + OIDC Evals",
+      "reject": "Prompt-only JSON"
+    },
+    {
+      "id": "T07",
+      "dom": "D3",
+      "constraint": "Targeted photo region edit",
+      "winner": "gpt-image-1.5 mask (alpha=0)",
+      "reject": "Full regen or Sora"
+    },
+    {
+      "id": "T08",
+      "dom": "D3",
+      "constraint": "CU image/video field method",
+      "winner": "generate / classify (Pro/Agnt)",
+      "reject": "method=extract"
+    },
+    {
+      "id": "T09",
+      "dom": "D4",
+      "constraint": "PII safety + fixed legal terms",
+      "winner": "Language PII + Translator Glos",
+      "reject": "Raw PII in LLM"
+    },
+    {
+      "id": "T10",
+      "dom": "D4",
+      "constraint": "Low-latency barge-in voice",
+      "winner": "Voice Live (semantic_vad)",
+      "reject": "Batch Blob STT"
+    },
+    {
+      "id": "T11",
+      "dom": "D5",
+      "constraint": "Security-trimmed RAG + chunks",
+      "winner": "PRE_FILTER + keyword chunk_id",
+      "reject": "POST_FILTER / std"
+    },
+    {
+      "id": "T12",
+      "dom": "D5",
+      "constraint": "Charts/photos PDF + span proof",
+      "winner": "CU + estimateFieldSource=True",
+      "reject": "DocIntel read only"
+    }
+  ],
+  "seven_day_plan": [
+    {
+      "day": "Day 1-2",
+      "focus": "D1 (25-30%) + D2 (30-35%) -> 55-65% of exam! Keyless RBAC, PTU, Agents, MCP/A2A, OTel & Evals"
+    },
+    {
+      "day": "Day 3  ",
+      "focus": "D3 (10-15%) Vision -> gpt-image-1.5 alpha=0 mask, Sora async jobs, CU Video, Visual XPIA"
+    },
+    {
+      "day": "Day 4  ",
+      "focus": "D4 (10-15%) NLP/Speech -> Language PII/MCP, Translator glossaries, Voice Live semantic_vad/cancel"
+    },
+    {
+      "day": "Day 5  ",
+      "focus": "D5 (10-15%) Extraction/IQ -> Skillsets, PRE_FILTER, VECTOR_SEMANTIC_HYBRID, DocIntel vs CU"
+    },
+    {
+      "day": "Day 6-7",
+      "focus": "Section 9 Simulations #1-#3 (150 Qs at 90s/Q) -> weak-domain review -> Cheat Sheet skim -> >=700"
+    }
+  ],
+  "open_book_policy": {
+    "pass_score": "700/1000",
+    "time_budget": "100 min (~90s/Q + 15m Case Study buffer)",
+    "learn_rule": "Exact SDK class/enum/param names ONLY - never learn concepts during exam",
+    "annual_renewal": "Free unproctored online renewal assessment on Microsoft Learn (6 months before expiry)"
+  }
+}

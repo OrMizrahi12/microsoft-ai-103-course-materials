@@ -1,0 +1,262 @@
+{
+  "lesson": "08-06-exam-ai103-mastery-strategy-and-decision-matrix",
+  "verdict": "PASS",
+  "elapsed_sec": 6.36,
+  "stage1_sdk_and_posture": {
+    "symbols_verified": 9,
+    "symbols_total": 9,
+    "all_symbols_ok": true,
+    "registry": {
+      "AIProjectClient": {
+        "package": "azure-ai-projects",
+        "version": "2.11.0",
+        "verified": true,
+        "detail": "get_openai_client() -> responses.parse"
+      },
+      "DefaultAzureCredential": {
+        "package": "azure-identity",
+        "version": "1.27.1",
+        "verified": true,
+        "detail": "Keyless Entra ID RBAC"
+      },
+      "AzureAISearchTool": {
+        "package": "azure-ai-projects",
+        "version": "2.11.0",
+        "verified": true,
+        "detail": "QueryType=VECTOR_SEMANTIC_HYBRID"
+      },
+      "VectorFilterMode.PRE_FILTER": {
+        "package": "azure-search-documents",
+        "version": "12.1.0",
+        "verified": true,
+        "detail": "enum=preFilter"
+      },
+      "DocumentIntelligenceClient": {
+        "package": "azure-ai-documentintelligence",
+        "version": "1.0.2",
+        "verified": true,
+        "detail": "format=MARKDOWN"
+      },
+      "ContentUnderstandingClient": {
+        "package": "azure-ai-contentunderstanding",
+        "version": "1.1.0",
+        "verified": true,
+        "detail": "EXTRACT | CLASSIFY | GENERATE"
+      },
+      "GenerationMethod.GENERATE": {
+        "package": "azure-ai-contentunderstanding",
+        "version": "1.1.0",
+        "verified": true,
+        "detail": "Required for image/video fields"
+      },
+      "TextAnalyticsClient": {
+        "package": "azure-ai-textanalytics",
+        "version": "5.4.0",
+        "verified": true,
+        "detail": "recognize_pii_entities() pre-LLM"
+      },
+      "ContentSafetyClient": {
+        "package": "azure-ai-contentsafety",
+        "version": "1.0.0",
+        "verified": true,
+        "detail": "Text/Image Harm + Prompt Shields"
+      }
+    },
+    "foundry_resource": "aif-meridian-ai103-2rnjgv",
+    "foundry_kind": "AIServices",
+    "foundry_sku": "S0",
+    "foundry_location": "eastus2",
+    "disable_local_auth": true,
+    "deployment_count": 7,
+    "paid_ptu_count": 0,
+    "search_service": "srch-meridian-ai103-2rnjgv",
+    "search_sku": "free",
+    "semantic_sku": "free",
+    "entra_token_ok": true,
+    "idle_cost": "$0.00/day",
+    "posture_ok": true,
+    "elapsed_ms": 6363
+  },
+  "stage2_scenarios": {
+    "passed": 10,
+    "total": 10,
+    "all_passed": true,
+    "scenarios": [
+      {
+        "scenario_id": "D1-S1",
+        "domain": "D1",
+        "title": "Deployment Tier & Latency SLA",
+        "constraint_keywords": "85% steady traffic + guaranteed p99 latency SLA",
+        "winning_pattern": "PTU (70-80%+ steady) + Standard Spillover",
+        "distractor_trap": "Global PAYG for SLA / PTU for bursty dev",
+        "sdk_or_config_rule": "PTU for predictable high load; Global/Data Zone Standard for bursty",
+        "verified_symbol": "DefaultAzureCredential",
+        "symbol_verified": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "D1-S2",
+        "domain": "D1",
+        "title": "Keyless Perimeter & XPIA Shield",
+        "constraint_keywords": "Zero API keys + block hidden prompt injection in PDFs",
+        "winning_pattern": "DefaultAzureCredential + disableLocalAuth + XPIA",
+        "distractor_trap": "AzureKeyCredential / User-Only Shield",
+        "sdk_or_config_rule": "disableLocalAuth=True + Private Endpoint + Prompt Shields Document",
+        "verified_symbol": "ContentSafetyClient",
+        "symbol_verified": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "D2-S1",
+        "domain": "D2",
+        "title": "Agent Tooling vs Cross-Org Delegation",
+        "constraint_keywords": "Invoke internal DB tool vs delegate across partner boundary",
+        "winning_pattern": "MCP (Agent-to-Tool) + A2A (Agent-to-Agent)",
+        "distractor_trap": "MCP for cross-org / A2A for local tools",
+        "sdk_or_config_rule": "MCP Toolboxes for tools; A2A /.well-known/agent-card.json for agents",
+        "verified_symbol": "AIProjectClient",
+        "symbol_verified": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "D2-S2",
+        "domain": "D2",
+        "title": "Strict Schema & CI/CD Eval Gate",
+        "constraint_keywords": "100% schema-valid JSON + block PRs on groundedness drop",
+        "winning_pattern": "responses.parse (Pydantic) + OIDC ai-agent-evals",
+        "distractor_trap": "Prompt-only JSON + manual spot checks",
+        "sdk_or_config_rule": "AIProjectClient.get_openai_client().responses.parse + OTel + eval gate",
+        "verified_symbol": "AIProjectClient",
+        "symbol_verified": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "D3-S1",
+        "domain": "D3",
+        "title": "Mask-Based Inpainting & Visual Safety",
+        "constraint_keywords": "Replace worn valve in photo while preserving piping layout",
+        "winning_pattern": "gpt-image-1.5 Mask (alpha=0) + Image Safety",
+        "distractor_trap": "Full text-to-image regen or Sora remix",
+        "sdk_or_config_rule": "Transparent mask alpha=0 marks edit region; alpha=255 stays locked",
+        "verified_symbol": "ContentSafetyClient",
+        "symbol_verified": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "D3-S2",
+        "domain": "D3",
+        "title": "Video Understanding & Visual XPIA",
+        "constraint_keywords": "Extract timestamped video defects + stop image-text attack",
+        "winning_pattern": "CU Video (generate/classify) + OCR -> Shield",
+        "distractor_trap": "method=extract on CU image/video",
+        "sdk_or_config_rule": "CU visual analyzers use generate/classify (never extract) + OCR XPIA",
+        "verified_symbol": "GenerationMethod.GENERATE",
+        "symbol_verified": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "D4-S1",
+        "domain": "D4",
+        "title": "Deterministic PII Gate & Glossary",
+        "constraint_keywords": "Redact PII before LLM + enforce legal glossary in 12 langs",
+        "winning_pattern": "AI Language PII + Translator Custom Glossary",
+        "distractor_trap": "Raw PII in LLM / ungrounded LLM trans",
+        "sdk_or_config_rule": "TextAnalyticsClient.recognize_pii_entities + Translator Glossary/Doc",
+        "verified_symbol": "TextAnalyticsClient",
+        "symbol_verified": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "D4-S2",
+        "domain": "D4",
+        "title": "Full-Duplex Barge-In Voice Agent",
+        "constraint_keywords": "Sub-second live speech agent with mid-sentence interruption",
+        "winning_pattern": "Voice Live (azure_semantic_vad + cancel)",
+        "distractor_trap": "Batch Blob STT or slow cascaded chain",
+        "sdk_or_config_rule": "Voice Live WebSocket for barge-in; Fast <=2h; Batch async; gpt-audio-mini",
+        "verified_symbol": "AIProjectClient",
+        "symbol_verified": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "D5-S1",
+        "domain": "D5",
+        "title": "Foundry IQ Security Filter & Chunks",
+        "constraint_keywords": "Strict LOTO filter before kNN + valid chunk projection key",
+        "winning_pattern": "PRE_FILTER + VECTOR_SEMANTIC_HYBRID + keyword",
+        "distractor_trap": "POST_FILTER or standard chunk_id key",
+        "sdk_or_config_rule": "PRE_FILTER + Hybrid RRF + Semantic L2 + keyword analyzer on chunk_id",
+        "verified_symbol": "VectorFilterMode.PRE_FILTER",
+        "symbol_verified": true,
+        "status": "PASS"
+      },
+      {
+        "scenario_id": "D5-S2",
+        "domain": "D5",
+        "title": "Document Intelligence vs Content Understanding",
+        "constraint_keywords": "40-page PDF with charts & photos -> grounded RAG Markdown",
+        "winning_pattern": "Content Understanding (estimateFieldSource)",
+        "distractor_trap": "DocIntel prebuilt-read / missing spans",
+        "sdk_or_config_rule": "CU prebuilt-documentSearch or custom + estimateFieldSourceAndConfidence=True",
+        "verified_symbol": "ContentUnderstandingClient",
+        "symbol_verified": true,
+        "status": "PASS"
+      }
+    ],
+    "elapsed_ms": 0
+  },
+  "stage3_blueprint": {
+    "domains": [
+      {
+        "domain": "D1",
+        "name": "Plan & Manage Azure AI",
+        "weight": "25-30%",
+        "mid_pct": 27.5,
+        "objectives": 16,
+        "est_questions": 14
+      },
+      {
+        "domain": "D2",
+        "name": "Generative AI & Agents",
+        "weight": "30-35%",
+        "mid_pct": 32.5,
+        "objectives": 16,
+        "est_questions": 16
+      },
+      {
+        "domain": "D3",
+        "name": "Computer Vision & Multimodal",
+        "weight": "10-15%",
+        "mid_pct": 12.5,
+        "objectives": 16,
+        "est_questions": 7
+      },
+      {
+        "domain": "D4",
+        "name": "NLP & Speech Solutions",
+        "weight": "10-15%",
+        "mid_pct": 12.5,
+        "objectives": 8,
+        "est_questions": 6
+      },
+      {
+        "domain": "D5",
+        "name": "Information Extraction & IQ",
+        "weight": "10-15%",
+        "mid_pct": 12.5,
+        "objectives": 8,
+        "est_questions": 7
+      }
+    ],
+    "objectives_covered": 64,
+    "objectives_total": 64,
+    "coverage_pct": 100.0,
+    "est_questions": 50,
+    "exam_minutes": 100,
+    "case_study_buffer_min": 25,
+    "target_sec_per_question": 90,
+    "passing_score": 700,
+    "max_score": 1000,
+    "d1_d2_combined_weight": "55-65%"
+  }
+}
