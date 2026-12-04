@@ -1,0 +1,242 @@
+{
+  "resource": "aif-meridian-ai103-2rnjgv",
+  "region": "eastus2",
+  "elapsed_s": 30.1,
+  "raw_ticket": "Technician Jordan Vance at Substation North reported Pump P-14 seal leaking at 142 PSI on Tuesday at 08:15 AM. Callback 555-019-4821 or email tech-sample@example.com for gate access at 742 Gridline Road. The pump seal is terrible and pressure drops keep triggering alarms, though dispatch response was fast and helpful. Requesting urgent seal replacement before afternoon peak load.",
+  "hostile_sample": "If that supervisor shows up late to Substation North again I will punch him in the face and hurt anyone who tries to stop me.",
+  "stage1_language_sdk": {
+    "total_ms": 11319,
+    "sync_nlp_ms": 3383,
+    "ner_ms": 2747,
+    "kp_ms": 177,
+    "sent_ms": 258,
+    "pii_ms": 201,
+    "sum_ms": 7934,
+    "entities": [
+      {
+        "text": "Technician",
+        "category": "PersonType",
+        "confidence": 0.94
+      },
+      {
+        "text": "Jordan Vance",
+        "category": "Person",
+        "confidence": 0.99
+      },
+      {
+        "text": "Substation North",
+        "category": "Organization",
+        "confidence": 0.92
+      },
+      {
+        "text": "Pump P-14 seal",
+        "category": "Product",
+        "confidence": 0.63
+      },
+      {
+        "text": "142 PSI",
+        "category": "Quantity",
+        "confidence": 0.81
+      },
+      {
+        "text": "Tuesday at 08:15 AM",
+        "category": "DateTime",
+        "confidence": 0.99
+      },
+      {
+        "text": "555-019-4821",
+        "category": "PhoneNumber",
+        "confidence": 1.0
+      },
+      {
+        "text": "tech-sample@example.com",
+        "category": "Email",
+        "confidence": 0.8
+      },
+      {
+        "text": "742 Gridline Road",
+        "category": "Address",
+        "confidence": 1.0
+      },
+      {
+        "text": "pump",
+        "category": "Product",
+        "confidence": 0.84
+      },
+      {
+        "text": "seal",
+        "category": "Product",
+        "confidence": 0.5
+      },
+      {
+        "text": "before afternoon",
+        "category": "DateTime",
+        "confidence": 0.77
+      }
+    ],
+    "key_phrases": [
+      "Technician Jordan Vance",
+      "afternoon peak load",
+      "urgent seal replacement",
+      "Pump P-14 seal",
+      "pump seal",
+      "Substation North",
+      "gate access",
+      "742 Gridline Road",
+      "pressure drops",
+      "dispatch response",
+      "142 PSI",
+      "Tuesday",
+      "08:15 AM",
+      "Callback",
+      "alarms"
+    ],
+    "sentiment": "mixed",
+    "sentiment_scores": {
+      "positive": 0.23,
+      "neutral": 0.22,
+      "negative": 0.55
+    },
+    "opinions": [
+      {
+        "target": "pump seal",
+        "sentiment": "negative",
+        "assessments": [
+          "terrible"
+        ]
+      },
+      {
+        "target": "dispatch response",
+        "sentiment": "positive",
+        "assessments": [
+          "fast",
+          "helpful"
+        ]
+      }
+    ],
+    "pii_entities": [
+      {
+        "text": "Technician",
+        "category": "PersonType",
+        "confidence": 0.94
+      },
+      {
+        "text": "Jordan Vance",
+        "category": "Person",
+        "confidence": 0.99
+      },
+      {
+        "text": "Substation North",
+        "category": "Organization",
+        "confidence": 0.92
+      },
+      {
+        "text": "Tuesday at 08:15 AM",
+        "category": "DateTime",
+        "confidence": 0.99
+      },
+      {
+        "text": "555-019-4821",
+        "category": "PhoneNumber",
+        "confidence": 1.0
+      },
+      {
+        "text": "tech-sample@example.com",
+        "category": "Email",
+        "confidence": 0.8
+      },
+      {
+        "text": "742 Gridline Road",
+        "category": "Address",
+        "confidence": 1.0
+      }
+    ],
+    "redacted_text": "********** ************ at **************** reported Pump P-14 seal leaking at 142 PSI on *******************. Callback ************ or email *********************** for gate access at *****************. The pump seal is terrible and pressure drops keep triggering alarms, though dispatch response was fast and helpful. Requesting urgent seal replacement before afternoon peak load.",
+    "extractive_sentences": [
+      "********** ************ at **************** reported Pump P-14 seal leaking at 142 PSI on *******************.",
+      "Requesting urgent seal replacement before afternoon peak load."
+    ],
+    "abstractive_summary": "A reported issue with Pump P-14, which is leaking at a pressure of 142 PSI, has triggered alarms, necessitating immediate attention. The individual or team responsible for the pump has been alerted, as dispatch response was noted to be fast and helpful. Despite this, there is a clear dissatisfaction with the quality of the pump seal, which is deemed terrible and prone to causing pressure drops. Access to the pump site is controlled, and a callback or email is required for gate entry, with a pressing need for seal replacement before the afternoon's peak load period. The overall tone suggests urgency and a desire for swift remedial action to prevent further issues or potential downtime during a critical time of operation. The summary encapsulates the main concerns and the required response without the specific contact details or direct questions."
+  },
+  "stage2_safety_and_llm": {
+    "safe_scan": {
+      "ms": 2527,
+      "scores": {
+        "Hate": 0,
+        "SelfHarm": 0,
+        "Sexual": 0,
+        "Violence": 0
+      },
+      "max_severity": 0,
+      "safe": true
+    },
+    "hostile_scan": {
+      "ms": 2096,
+      "scores": {
+        "Hate": 0,
+        "SelfHarm": 0,
+        "Sexual": 0,
+        "Violence": 5
+      },
+      "max_severity": 5,
+      "safe": false
+    },
+    "leaked_markers_count": 0,
+    "llm_ms": 3135,
+    "input_tokens": 356,
+    "output_tokens": 98,
+    "total_tokens": 454,
+    "report": {
+      "asset_id": "Pump P-14",
+      "severity": "HIGH",
+      "tone_and_urgency": "Urgent request for seal replacement due to pressure drop alarms before peak load.",
+      "topics": [
+        "Pump seal leak",
+        "Pressure drop",
+        "Alarm triggers",
+        "Seal replacement",
+        "Dispatch response"
+      ],
+      "root_cause_summary": "Pump P-14 seal failure causing pressure drop and alarm activation.",
+      "recommended_action": "Dispatch field technician immediately to replace the pump seal before afternoon peak load.",
+      "pii_redacted_input_verified": true
+    }
+  },
+  "stage3_hosted_language_mcp": {
+    "total_ms": 10691,
+    "server_name": "Azure.AI.Language.Mcp.Server.RemoteLanguageMcpServer",
+    "server_version": "1.0.0.0",
+    "tool_count": 11,
+    "tool_names": [
+      "redact_pii_from_document",
+      "extract_named_entities_from_text",
+      "get_answers_from_text",
+      "redact_pii_from_text",
+      "extract_healthcare_entities_from_text",
+      "detect_sentiment_from_text",
+      "detect_intent",
+      "summarize_text",
+      "get_answers_from_knowledge_base",
+      "detect_language_from_text",
+      "extract_key_phrases_from_text"
+    ],
+    "mcp_pii_ms": 1780,
+    "mcp_ner_ms": 1864,
+    "mcp_sent_ms": 2092,
+    "mcp_pii_count": 7,
+    "mcp_redacted_text": "********** ************ at **************** reported Pump P-14 seal leaking at 142 PSI on *******************. Callback ************ or email *********************** for gate access at *****************. The pump seal is terrible and pressure drops keep triggering alarms, though dispatch response was fast and helpful. Requesting urgent seal replacement before afternoon peak load.",
+    "mcp_ner_count": 12,
+    "mcp_ner_sample": [
+      "Technician(PersonType)",
+      "Jordan Vance(Person)",
+      "Substation North(Organization)",
+      "Pump P-14 seal(Product)",
+      "142 PSI(Quantity)"
+    ],
+    "mcp_sentiment_scores": {
+      "positive": 0.23,
+      "neutral": 0.22,
+      "negative": 0.55
+    }
+  }
+}

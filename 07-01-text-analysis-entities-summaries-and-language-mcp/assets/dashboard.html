@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian FieldOps AI — Text Analysis, PII Redaction &amp; Azure Language MCP</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1018; color: #f0f6fc;
+    font-family: "Ubuntu Sans", "Inter", system-ui, sans-serif;
+    width: 100vw; height: 100vh; overflow: hidden;
+    padding: 8px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid #1f2937; padding-bottom: 5px; flex-shrink: 0;
+  }
+  header h1 { font-size: 15px; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  header .pill {
+    background: #132a1e; border: 1px solid #3fb950; color: #56d364;
+    font-size: 10.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 9px; flex: 1; min-height: 0;
+  }
+  .card {
+    background: #111824; border: 1px solid #263244; border-radius: 8px;
+    padding: 9px 11px; display: flex; flex-direction: column; gap: 6px;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .card.ok { border-color: #3fb950; }
+  .card.blue { border-color: #58a6ff; }
+  .card.amber { border-color: #d29922; }
+  .card.purple { border-color: #bc8cff; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card h2 { font-size: 13.5px; font-weight: 700; color: #f0f6fc; white-space: nowrap; }
+  .tag {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+  }
+  .tag.green { color: #56d364; background: #132a1e; }
+  .tag.red { color: #ff7b72; background: #311518; }
+  .tag.amber { color: #e3b341; background: #2b220f; }
+  .tag.blue { color: #79c0ff; background: #172438; }
+  .tag.purple { color: #d2a8ff; background: #251936; }
+  .box {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 6px;
+    padding: 4px 7px; font-size: 9.8px; line-height: 1.28; color: #d0d7de;
+  }
+  .box.redacted { border-color: #238636; color: #c9f7d5; font-family: "Ubuntu Sans Mono", monospace; font-size: 9.3px; line-height: 1.26; }
+  .label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #8b949e; margin-bottom: 2px; }
+  .pii-hit { background: #3b1c20; color: #ffa198; padding: 0 4px; margin: 0 2px; border-radius: 3px; font-weight: 600; display: inline-block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip {
+    background: #172438; border: 1px solid #2b4366; color: #c9d1d9;
+    font-size: 10px; padding: 2px 6px; border-radius: 4px;
+  }
+  .chip em { color: #79c0ff; font-style: normal; font-family: "Ubuntu Sans Mono", monospace; font-size: 9.5px; }
+  .chip.mcp { background: #221733; border-color: #6e40c9; color: #d2a8ff; font-family: "Ubuntu Sans Mono", monospace; font-size: 9.5px; }
+  .kv { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; line-height: 1.3; color: #d0d7de; }
+  .kv strong { color: #f0f6fc; }
+  .mono { font-family: "Ubuntu Sans Mono", monospace; font-size: 10px; color: #79c0ff; }
+  .mono.green { color: #56d364; }
+  .mono.red { color: #ff7b72; }
+  .mono.amber { color: #e3b341; }
+  .json-pre {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 6px;
+    padding: 5px 7px; font-family: "Ubuntu Sans Mono", monospace; font-size: 9.4px;
+    line-height: 1.26; color: #c9d1d9; white-space: pre-wrap;
+  }
+  .jk { color: #79c0ff; } .jv { color: #a5d6ff; } .jb { color: #56d364; }
+  table { width: 100%; border-collapse: collapse; font-size: 10px; margin-top: 2px; }
+  th, td { text-align: left; padding: 3px 5px; border-bottom: 1px solid #1f2937; }
+  th { color: #79c0ff; font-family: "Ubuntu Sans Mono", monospace; font-size: 9.5px; }
+  td { color: #d0d7de; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Meridian Ticket Analyzer — Language SDK, Strict JSON &amp; Language MCP</h1>
+    <div class="pill">D4.1–D4.2 · KEYLESS · 30.1s · $0.00/DAY</div>
+  </header>
+
+  <main class="grid">
+    <article class="card ok">
+      <div class="card-head">
+        <h2>1. Raw vs. PII-Redacted Ticket Diff (D4.2)</h2>
+        <span class="tag green">0/4 PII LEAKED TO LLM</span>
+      </div>
+      <div>
+        <div class="label">Raw Synthetic Field Ticket (7 PII Entities Highlighted)</div>
+        <div class="box"><span class="pii-hit">Technician</span> <span class="pii-hit">Jordan Vance</span> at <span class="pii-hit">Substation North</span> reported Pump P-14 seal leaking at 142 PSI on <span class="pii-hit">Tuesday at 08:15 AM</span>. Callback <span class="pii-hit">555-019-4821</span> or email <span class="pii-hit">tech-sample@example.com</span> for gate access at <span class="pii-hit">742 Gridline Road</span>. The pump seal is terrible and pressure drops keep triggering alarms, though dispatch response was fast and helpful. Requesting urgent seal replacement before afternoon peak load.</div>
+      </div>
+      <div>
+        <div class="label">Azure AI Language Redacted Text (201ms — Masked Before LLM)</div>
+        <div class="box redacted">********** ************ at **************** reported Pump P-14 seal leaking at 142 PSI on *******************. Callback ************ or email *********************** for gate access at *****************. The pump seal is terrible and pressure drops keep triggering alarms, though dispatch response was fast and helpful. Requesting urgent seal replacement before afternoon peak load.</div>
+      </div>
+      <div class="mono green">Categories Masked: Address, DateTime, Email, Organization, Person, PersonType, PhoneNumber</div>
+    </article>
+
+    <article class="card amber">
+      <div class="card-head">
+        <h2>2. NER, Opinion Mining &amp; Content Safety (D4.1–D4.2)</h2>
+        <span class="tag amber">SENTIMENT: MIXED</span>
+      </div>
+      <div>
+        <div class="label">Named Entities (12 in 2747ms)</div>
+        <div class="chips"><span class="chip"><strong>Technician</strong> <em>PersonType</em></span><span class="chip"><strong>Jordan Vance</strong> <em>Person</em></span><span class="chip"><strong>Substation North</strong> <em>Organization</em></span><span class="chip"><strong>Pump P-14 seal</strong> <em>Product</em></span><span class="chip"><strong>142 PSI</strong> <em>Quantity</em></span><span class="chip"><strong>Tuesday at 08:15 AM</strong> <em>DateTime</em></span><span class="chip"><strong>555-019-4821</strong> <em>PhoneNumber</em></span></div>
+      </div>
+      <div>
+        <div class="label">Aspect-Level Opinion Mining (258ms)</div>
+        <ul class="kv"><li><span class="tag red">NEGATIVE</span> <strong>pump seal</strong> &rarr; terrible</li><li><span class="tag green">POSITIVE</span> <strong>dispatch response</strong> &rarr; fast, helpful</li></ul>
+      </div>
+      <div class="box">
+        <strong>Content Safety Text API (EightSeverityLevels 0..7):</strong><br>
+        Field Ticket: <span class="mono green">H:0 SH:0 Sx:0 V:0 SAFE</span> (2527ms) &nbsp;|&nbsp;
+        Hostile Sample: <span class="mono red">Violence:5 FLAGGED</span> (2096ms)
+      </div>
+    </article>
+
+    <article class="card blue">
+      <div class="card-head">
+        <h2>3. gpt-4.1-mini Strict JSON &amp; Summaries (D4.1)</h2>
+        <span class="tag blue">3135ms · 454 TOKENS</span>
+      </div>
+      <div class="json-pre"><span class="jk">"asset_id"</span>: <span class="jv">"Pump P-14"</span>,  <span class="jk">"severity"</span>: <span class="jv">"HIGH"</span>,  <span class="jk">"pii_redacted_input_verified"</span>: <span class="jb">true</span>
+<span class="jk">"tone_and_urgency"</span>: <span class="jv">"Urgent request for seal replacement due to pressure drop alarms before peak load."</span>
+<span class="jk">"root_cause_summary"</span>: <span class="jv">"Pump P-14 seal failure causing pressure drop and alarm activation."</span>
+<span class="jk">"recommended_action"</span>: <span class="jv">"Dispatch field technician immediately to replace the pump seal before afternoon peak load."</span></div>
+      <ul class="kv">
+        <li><strong>Extractive Summary (2 verbatim sents):</strong> ********** ************ at **************** reported Pump P-14 seal leaking at 142 PSI on...</li>
+        <li><strong>Abstractive Summary (856 chars):</strong> A reported issue with Pump P-14, which is leaking at a pressure of 142 PSI, has triggered alarms, necessitating...</li>
+      </ul>
+    </article>
+
+    <article class="card purple">
+      <div class="card-head">
+        <h2>4. Hosted language-mcp &amp; AI-103 Decision Matrix</h2>
+        <span class="tag purple">11 MCP TOOLS LIVE</span>
+      </div>
+      <div class="mono" style="font-size:9.3px;">Server: Azure.AI.Language.Mcp.Server.RemoteLanguageMcpServer v1.0.0.0</div>
+      <div class="chips"><span class="chip mcp">redact_pii_from_text</span><span class="chip mcp">extract_named_entities_from_text</span><span class="chip mcp">detect_sentiment_from_text</span><span class="chip mcp">extract_key_phrases_from_text</span><span class="chip mcp">summarize_text</span><span class="chip mcp">detect_language_from_text</span></div>
+      <table>
+        <thead><tr><th>Exam AI-103 Objective</th><th>Best Azure Pattern</th><th>Live Result</th></tr></thead>
+        <tbody>
+          <tr><td>D4.1 NER / Key Phrases</td><td>Azure AI Language SDK</td><td class="mono green">100% Deterministic</td></tr>
+          <tr><td>D4.1 Custom JSON Schema</td><td>PII Redact &rarr; gpt-4.1-mini</td><td class="mono">3135ms / 454 tok</td></tr>
+          <tr><td>D4.2 Aspect Sentiment / Safety</td><td>Opinion Mining + Text Safety</td><td class="mono amber">MIXED + V:5 Flag</td></tr>
+          <tr><td>D4.1–D4.2 Dynamic Agent Tools</td><td>Hosted Azure Language MCP</td><td class="mono green">11 tools / 1780ms PII</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </main>
+</body>
+</html>
