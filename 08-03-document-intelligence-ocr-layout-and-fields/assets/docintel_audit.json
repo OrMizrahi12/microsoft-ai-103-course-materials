@@ -1,0 +1,51 @@
+{
+  "elapsed_s": 27.7,
+  "verdict": "PASS",
+  "posture": {
+    "foundry_kind": "AIServices",
+    "foundry_sku": "S0",
+    "foundry_location": "eastus2",
+    "disable_local_auth": true,
+    "custom_model_count": 0,
+    "custom_model_limit": 100000,
+    "neural_builds_used": 0,
+    "neural_builds_quota": 20,
+    "total_models": 66,
+    "required_prebuilt_present": true
+  },
+  "benchmark": {
+    "read": {
+      "pages": 1,
+      "words": 134,
+      "tables": 0,
+      "marks": 0,
+      "ms": 6314
+    },
+    "layout": {
+      "pages": 1,
+      "tables": 1,
+      "marks": 4,
+      "kvs": 15,
+      "md_chars": 1217,
+      "ms": 5770
+    },
+    "invoice": {
+      "pages": 1,
+      "fields": 15,
+      "items": 3,
+      "doc_conf": 1.0,
+      "ms": 7537
+    }
+  },
+  "confidence_gate": {
+    "counts": {
+      "AUTO_APPROVE": 8,
+      "LLM_CROSSCHECK": 3,
+      "HITL_REVIEW": 1
+    },
+    "boundary_assertions_ok": true,
+    "manifest_parity_ok": true,
+    "loto_restart_hold": true,
+    "gate_pass": true
+  }
+}

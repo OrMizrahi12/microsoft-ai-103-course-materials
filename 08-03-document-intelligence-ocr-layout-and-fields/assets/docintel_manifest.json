@@ -1,0 +1,481 @@
+{
+  "elapsed_s": 27.8,
+  "verdict": "PASS",
+  "foundry_resource": "aif-meridian-ai103-2rnjgv",
+  "documents": {
+    "invoice_pdf": "meridian_pump_p14_invoice.pdf",
+    "workorder_pdf": "meridian_pump_p14_workorder.pdf"
+  },
+  "stage1_read_layout": {
+    "document": "meridian_pump_p14_workorder.pdf",
+    "read_ms": 6038,
+    "read_words": 134,
+    "read_mean_conf": 0.9911,
+    "read_min_conf": 0.832,
+    "layout_ms": 4551,
+    "markdown_chars": 1217,
+    "markdown_file": "workorder_layout.md",
+    "tables": [
+      {
+        "rows": 5,
+        "cols": 5,
+        "cells": 25,
+        "page": 1
+      }
+    ],
+    "selection_marks": [
+      {
+        "page": 1,
+        "state": "selected",
+        "confidence": 0.991,
+        "polygon_xy": [
+          0.75,
+          1.95,
+          0.96,
+          1.95
+        ]
+      },
+      {
+        "page": 1,
+        "state": "selected",
+        "confidence": 0.991,
+        "polygon_xy": [
+          0.75,
+          2.28,
+          0.96,
+          2.28
+        ]
+      },
+      {
+        "page": 1,
+        "state": "selected",
+        "confidence": 0.991,
+        "polygon_xy": [
+          0.75,
+          2.61,
+          0.96,
+          2.61
+        ]
+      },
+      {
+        "page": 1,
+        "state": "unselected",
+        "confidence": 0.983,
+        "polygon_xy": [
+          0.75,
+          2.94,
+          0.96,
+          2.94
+        ]
+      }
+    ],
+    "selected_count": 3,
+    "unselected_count": 1,
+    "kv_pair_count": 15,
+    "sample_kvs": [
+      {
+        "key": "Work Order ID:",
+        "value": "WO-2026-8841",
+        "confidence": 0.993
+      },
+      {
+        "key": "Asset:",
+        "value": "Centrifugal Pump P-14",
+        "confidence": 0.995
+      },
+      {
+        "key": "Priority:",
+        "value": "CRITICAL",
+        "confidence": 0.995
+      },
+      {
+        "key": "Breaker Panel:",
+        "value": "MCC-4B-P14",
+        "confidence": 0.995
+      },
+      {
+        "key": "Seal Kit:",
+        "value": "P14-MS-09",
+        "confidence": 0.994
+      },
+      {
+        "key": "Date:",
+        "value": "2026-11-18",
+        "confidence": 0.995
+      }
+    ],
+    "restart_hold_triggered": true
+  },
+  "stage2_invoice": {
+    "document": "meridian_pump_p14_invoice.pdf",
+    "invoice_ms": 7680,
+    "invoice_md_ms": 4714,
+    "doc_confidence": 1.0,
+    "fields": [
+      {
+        "field": "VendorName",
+        "value": "APEX INDUSTRIAL SEALS LLC",
+        "confidence": 0.889,
+        "page": 1,
+        "polygon_xy": [
+          0.69,
+          0.55,
+          4.43,
+          0.55
+        ]
+      },
+      {
+        "field": "VendorAddress",
+        "value": "1420 Harbor Parkway, Houston, TX 77012",
+        "confidence": 0.892,
+        "page": 1,
+        "polygon_xy": [
+          0.7,
+          0.88,
+          3.32,
+          0.88
+        ]
+      },
+      {
+        "field": "CustomerName",
+        "value": "Meridian FieldOps Energy Corp",
+        "confidence": 0.918,
+        "page": 1,
+        "polygon_xy": [
+          0.69,
+          1.88,
+          2.65,
+          1.89
+        ]
+      },
+      {
+        "field": "BillingAddress",
+        "value": "Plant Unit 4 - Cooling Water Loop Baytown, TX 77520",
+        "confidence": 0.867,
+        "page": 1,
+        "polygon_xy": [
+          0.69,
+          2.08,
+          2.77,
+          2.09
+        ]
+      },
+      {
+        "field": "InvoiceId",
+        "value": "INV-2026-4418",
+        "confidence": 0.983,
+        "page": 1,
+        "polygon_xy": [
+          6.39,
+          1.02,
+          7.34,
+          1.02
+        ]
+      },
+      {
+        "field": "InvoiceDate",
+        "value": "2026-11-18",
+        "confidence": 0.983,
+        "page": 1,
+        "polygon_xy": [
+          6.38,
+          1.24,
+          7.11,
+          1.24
+        ]
+      },
+      {
+        "field": "DueDate",
+        "value": "2026-12-18",
+        "confidence": 0.983,
+        "page": 1,
+        "polygon_xy": [
+          6.38,
+          1.46,
+          7.1,
+          1.46
+        ]
+      },
+      {
+        "field": "PurchaseOrder",
+        "value": "PO-MFO-P14-09",
+        "confidence": 0.982,
+        "page": 1,
+        "polygon_xy": [
+          6.36,
+          1.78,
+          7.56,
+          1.78
+        ]
+      },
+      {
+        "field": "SubTotal",
+        "value": "$4,480.00",
+        "confidence": 0.983,
+        "page": 1,
+        "polygon_xy": [
+          7.01,
+          4.57,
+          7.64,
+          4.57
+        ]
+      },
+      {
+        "field": "TotalTax",
+        "value": "$362.00",
+        "confidence": 0.982,
+        "page": 1,
+        "polygon_xy": [
+          6.67,
+          4.89,
+          7.36,
+          4.89
+        ]
+      },
+      {
+        "field": "InvoiceTotal",
+        "value": "$4,842.00",
+        "confidence": 0.982,
+        "page": 1,
+        "polygon_xy": [
+          6.89,
+          5.25,
+          7.64,
+          5.24
+        ]
+      },
+      {
+        "field": "PaymentTerm",
+        "value": "Net 30 |",
+        "confidence": 0.416,
+        "page": 1,
+        "polygon_xy": [
+          1.62,
+          9.63,
+          2.07,
+          9.63
+        ]
+      }
+    ],
+    "line_items": [
+      {
+        "description": "P14-MS-09 Mechanical Seal Kit (SiC/Viton)",
+        "quantity": "2",
+        "unit_price": "$1,450.00",
+        "amount": "$2,900.00",
+        "confidence": 0.925
+      },
+      {
+        "description": "MCC-4B-P14 LOTO Safety Verification & Tagging",
+        "quantity": "1",
+        "unit_price": "$620.00",
+        "amount": "$620.00",
+        "confidence": 0.926
+      },
+      {
+        "description": "Pump P-14 Laser Shaft Alignment & Vibration Test",
+        "quantity": "4",
+        "unit_price": "$240.00",
+        "amount": "$960.00",
+        "confidence": 0.926
+      }
+    ]
+  },
+  "stage3_routing": {
+    "thresholds": {
+      "auto_approve_min": 0.9,
+      "llm_crosscheck_min": 0.75
+    },
+    "auto_approve_count": 8,
+    "llm_crosscheck_count": 3,
+    "hitl_review_count": 1,
+    "auto_approved": [
+      {
+        "field": "CustomerName",
+        "value": "Meridian FieldOps Energy Corp",
+        "confidence": 0.918,
+        "page": 1,
+        "polygon_xy": [
+          0.69,
+          1.88,
+          2.65,
+          1.89
+        ],
+        "route": "AUTO_APPROVE"
+      },
+      {
+        "field": "InvoiceId",
+        "value": "INV-2026-4418",
+        "confidence": 0.983,
+        "page": 1,
+        "polygon_xy": [
+          6.39,
+          1.02,
+          7.34,
+          1.02
+        ],
+        "route": "AUTO_APPROVE"
+      },
+      {
+        "field": "InvoiceDate",
+        "value": "2026-11-18",
+        "confidence": 0.983,
+        "page": 1,
+        "polygon_xy": [
+          6.38,
+          1.24,
+          7.11,
+          1.24
+        ],
+        "route": "AUTO_APPROVE"
+      },
+      {
+        "field": "DueDate",
+        "value": "2026-12-18",
+        "confidence": 0.983,
+        "page": 1,
+        "polygon_xy": [
+          6.38,
+          1.46,
+          7.1,
+          1.46
+        ],
+        "route": "AUTO_APPROVE"
+      },
+      {
+        "field": "PurchaseOrder",
+        "value": "PO-MFO-P14-09",
+        "confidence": 0.982,
+        "page": 1,
+        "polygon_xy": [
+          6.36,
+          1.78,
+          7.56,
+          1.78
+        ],
+        "route": "AUTO_APPROVE"
+      },
+      {
+        "field": "SubTotal",
+        "value": "$4,480.00",
+        "confidence": 0.983,
+        "page": 1,
+        "polygon_xy": [
+          7.01,
+          4.57,
+          7.64,
+          4.57
+        ],
+        "route": "AUTO_APPROVE"
+      },
+      {
+        "field": "TotalTax",
+        "value": "$362.00",
+        "confidence": 0.982,
+        "page": 1,
+        "polygon_xy": [
+          6.67,
+          4.89,
+          7.36,
+          4.89
+        ],
+        "route": "AUTO_APPROVE"
+      },
+      {
+        "field": "InvoiceTotal",
+        "value": "$4,842.00",
+        "confidence": 0.982,
+        "page": 1,
+        "polygon_xy": [
+          6.89,
+          5.25,
+          7.64,
+          5.24
+        ],
+        "route": "AUTO_APPROVE"
+      }
+    ],
+    "llm_candidates": [
+      {
+        "field": "VendorName",
+        "value": "APEX INDUSTRIAL SEALS LLC",
+        "confidence": 0.889,
+        "page": 1,
+        "polygon_xy": [
+          0.69,
+          0.55,
+          4.43,
+          0.55
+        ],
+        "route": "LLM_CROSSCHECK"
+      },
+      {
+        "field": "VendorAddress",
+        "value": "1420 Harbor Parkway, Houston, TX 77012",
+        "confidence": 0.892,
+        "page": 1,
+        "polygon_xy": [
+          0.7,
+          0.88,
+          3.32,
+          0.88
+        ],
+        "route": "LLM_CROSSCHECK"
+      },
+      {
+        "field": "BillingAddress",
+        "value": "Plant Unit 4 - Cooling Water Loop Baytown, TX 77520",
+        "confidence": 0.867,
+        "page": 1,
+        "polygon_xy": [
+          0.69,
+          2.08,
+          2.77,
+          2.09
+        ],
+        "route": "LLM_CROSSCHECK"
+      }
+    ],
+    "hitl_queue": [
+      {
+        "field": "PaymentTerm",
+        "value": "Net 30 |",
+        "confidence": 0.416,
+        "page": 1,
+        "polygon_xy": [
+          1.62,
+          9.63,
+          2.07,
+          9.63
+        ],
+        "route": "HITL_REVIEW"
+      }
+    ],
+    "llm_model": "gpt-4.1-mini",
+    "llm_ms": 4788,
+    "llm_verified_count": 3,
+    "llm_checks": [
+      {
+        "field_name": "VendorName",
+        "extracted_value": "APEX INDUSTRIAL SEALS LLC",
+        "verified": true,
+        "confirmed_value": "APEX INDUSTRIAL SEALS LLC",
+        "rationale": "Vendor name matches the first line of the document header."
+      },
+      {
+        "field_name": "VendorAddress",
+        "extracted_value": "1420 Harbor Parkway, Houston, TX 77012",
+        "verified": true,
+        "confirmed_value": "1420 Harbor Parkway, Houston, TX 77012",
+        "rationale": "Vendor address matches the second line of the document header."
+      },
+      {
+        "field_name": "BillingAddress",
+        "extracted_value": "Plant Unit 4 - Cooling Water Loop Baytown, TX 77520",
+        "verified": true,
+        "confirmed_value": "Plant Unit 4 - Cooling Water Loop\nBaytown, TX 77520",
+        "rationale": "Billing address matches the 'Bill To:' section lines 1 and 3."
+      }
+    ]
+  }
+}
