@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian FieldOps AI — Foundry IQ Multimodal Ingestion, OCR &amp; Skillsets (D5.1/D5.3/D5.4)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1018; color: #f0f6fc;
+    font-family: "Ubuntu Sans", system-ui, sans-serif;
+    width: 100vw; height: 100vh; overflow: hidden;
+    padding: 8px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid #1f2937; padding-bottom: 5px; flex-shrink: 0;
+  }
+  header h1 { font-size: 12.4px; font-weight: 700; color: #58a6ff; white-space: nowrap; }
+  header .pill {
+    background: #132a1e; border: 1px solid #3fb950; color: #56d364;
+    font-size: 8.8px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap;
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 8px; flex: 1; min-height: 0;
+  }
+  .card {
+    background: #111824; border: 1px solid #263244; border-radius: 8px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+    min-height: 0; min-width: 0; overflow: hidden;
+  }
+  .card.blue { border-color: #58a6ff; }
+  .card.purple { border-color: #bc8cff; }
+  .card.amber { border-color: #d29922; }
+  .card.ok { border-color: #3fb950; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .card h2 { font-size: 11px; font-weight: 700; color: #f0f6fc; white-space: nowrap; }
+  .tag {
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 8px; font-weight: 700;
+    padding: 1.5px 6px; border-radius: 4px; white-space: nowrap;
+  }
+  .tag.green { color: #56d364; background: #132a1e; }
+  .tag.amber { color: #e3b341; background: #2b220f; }
+  .tag.blue { color: #79c0ff; background: #172438; }
+  .tag.purple { color: #d2a8ff; background: #251936; }
+  .dag {
+    display: flex; align-items: center; justify-content: space-between; gap: 3px;
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 5px 6px;
+  }
+  .node {
+    background: #172438; border: 1px solid #388bfd; color: #c9e4ff;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.8px; font-weight: 700;
+    padding: 3px 4px; border-radius: 4px; text-align: center; flex: 1;
+  }
+  .node.purple { background: #251936; border-color: #a371f7; color: #e6d8ff; }
+  .node.green { background: #132a1e; border-color: #3fb950; color: #a7f3d0; }
+  .arrow { color: #8b949e; font-weight: 700; font-size: 9px; }
+  .kv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .kv { background: #080c14; border: 1px solid #1f2937; border-radius: 5px; padding: 4px 6px; }
+  .kv .k { font-size: 7.2px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.3px; }
+  .kv .v { font-size: 9.8px; font-weight: 700; color: #f0f6fc; font-family: "Ubuntu Sans Mono", monospace; margin-top: 1px; }
+  .kv .v.green { color: #56d364; }
+  .kv .v.blue { color: #79c0ff; }
+  .kv .v.purple { color: #d2a8ff; }
+  .kv .v.amber { color: #e3b341; }
+  .box {
+    background: #080c14; border: 1px solid #1f2937; border-radius: 5px;
+    padding: 4.5px 7px; font-size: 8.2px; line-height: 1.28; color: #d0d7de;
+  }
+  .box.ok { border-color: #238636; color: #c9f7d5; }
+  .box.purple { border-color: #6e40c9; color: #e6d8ff; }
+  .box.amber { border-color: #9e6a03; color: #f6d38b; }
+  .mono { font-family: "Ubuntu Sans Mono", monospace; }
+  .blue { color: #79c0ff; }
+  .green { color: #56d364; }
+  .amber-txt { color: #e3b341; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.2px; }
+  th, td { text-align: left; padding: 3px 4px; border-bottom: 1px solid #1f2937; }
+  th { color: #8b949e; font-size: 7.5px; text-transform: uppercase; }
+  td.svc { color: #79c0ff; font-weight: 700; font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap; }
+  td.win { color: #56d364; font-family: "Ubuntu Sans Mono", monospace; white-space: nowrap; }
+  .pills { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+  .pill-sm {
+    background: #172438; border: 1px solid #2b4469; color: #79c0ff;
+    font-family: "Ubuntu Sans Mono", monospace; font-size: 7.6px;
+    padding: 1.5px 5px; border-radius: 4px;
+  }
+  .pill-sm.green { background: #132a1e; border-color: #238636; color: #56d364; }
+  .pill-sm.amber { background: #2b220f; border-color: #9e6a03; color: #e3b341; }
+  .pill-sm.purple { background: #251936; border-color: #6e40c9; color: #d2a8ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meridian FieldOps AI — Foundry IQ Multimodal Ingestion, OCR &amp; Skillsets (D5.1 / D5.3 / D5.4)</h1>
+  <span class="pill">KEYLESS ENTRA ID MI · FREE SKU ($0/MO) · 25.0s LIVE · PASS</span>
+</header>
+
+<div class="grid">
+  <!-- CARD 1: MULTIMODAL CORPUS & OCR EXTRACTED TEXT -->
+  <section class="card blue">
+    <div class="card-head">
+      <h2>1. Multimodal Blob Corpus &amp; OcrSkill Extraction</h2>
+      <span class="tag blue">6 FILES · 834.0 KB · KEYLESS</span>
+    </div>
+    <table>
+      <thead><tr><th>Blob Name</th><th>Modality</th><th>Size</th></tr></thead>
+      <tbody><tr><td class="mono blue">01_meridian_pump_p14_sop.pdf</td><td>PDF (Text+Image)</td><td class="mono">65.3 KB</td></tr><tr><td class="mono blue">02_scanned_inspection_sheet_p14.png</td><td>Scanned PNG (OCR)</td><td class="mono">80.1 KB</td></tr><tr><td class="mono blue">03_pump_p14_gauge_photo.png</td><td>Gauge PNG (OCR)</td><td class="mono">60.0 KB</td></tr><tr><td class="mono blue">04_pump_p14_diagram.png</td><td>Diagram PNG (OCR)</td><td class="mono">627.4 KB</td></tr><tr><td class="mono blue">05_radio_dispatch_transcript.json</td><td>Audio Transcript JSON</td><td class="mono">0.5 KB</td></tr><tr><td class="mono blue">06_video_inspection_log.md</td><td>Video Log Markdown</td><td class="mono">0.6 KB</td></tr></tbody>
+    </table>
+    <div class="box ok mono">
+      <strong>Scanned PNG OCR (429 ch · RRF 0.0333):</strong>
+      MERIDIAN FIELDOPS MAINTENANCE INSPECTION SHEET FORM ID: MF-INS-2026-P14 | SITE: NORTH PLANT BOOSTER BAY ASSET TAG: PUMP P-14 | ISOLATION BRE...
+    </div>
+  </section>
+
+  <!-- CARD 2: FOUNDRY IQ SKILLSET DAG & INDEX PROJECTIONS -->
+  <section class="card purple">
+    <div class="card-head">
+      <h2>2. Skillset DAG &amp; IndexProjections</h2>
+      <span class="tag purple">ss-meridian-multimodal · 10988ms</span>
+    </div>
+    <div class="dag">
+      <div class="node">OcrSkill<br><small>images/*</small></div>
+      <span class="arrow">-&gt;</span>
+      <div class="node">MergeSkill<br><small>text+OCR</small></div>
+      <span class="arrow">-&gt;</span>
+      <div class="node">SplitSkill<br><small>1000/150</small></div>
+      <span class="arrow">-&gt;</span>
+      <div class="node purple">Embedding<br><small>3,072 dims</small></div>
+      <span class="arrow">-&gt;</span>
+      <div class="node green">Projections<br><small>7 chunks</small></div>
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><div class="k">Docs Indexed</div><div class="v green">6/6</div></div>
+      <div class="kv"><div class="k">Projected Chunks</div><div class="v purple">7</div></div>
+      <div class="kv"><div class="k">Incremental Skip</div><div class="v blue">0 docs</div></div>
+      <div class="kv"><div class="k">OCR Query</div><div class="v amber">283ms</div></div>
+    </div>
+    <div class="box purple">
+      <strong>Keyless Plumbing:</strong> <span class="mono">AIServicesAccountIdentity</span> + Blob <span class="mono">ResourceId</span> (SystemAssigned MI: Storage Blob Data Reader, Cognitive Services User, Cognitive Services OpenAI User). Zero API keys.
+    </div>
+    <div class="pills">
+      <span class="pill-sm purple">SKIP_INDEXING_PARENT_DOCUMENTS</span>
+      <span class="pill-sm green">itemsFailed=0</span>
+      <span class="pill-sm">text-embedding-3-large (3,072d)</span>
+    </div>
+  </section>
+
+  <!-- CARD 3: CUSTOM WEB API SKILL CONTRACT & LIVE ENRICHED OUTPUT -->
+  <section class="card amber">
+    <div class="card-head">
+      <h2>3. Custom WebApiSkill (POST /enrich) Live Contract</h2>
+      <span class="tag amber">HTTP 200 · 217ms · 0 ERRORS</span>
+    </div>
+    <div class="box amber mono">
+      <strong>Entra ID Wiring:</strong> uri=https://meridian-custom-skill.../enrich | method=POST | batchSize=4 | degreeOfParallelism=2 | authResourceId=api://meridian-fieldops-custom-skill
+    </div>
+    <div class="box mono">
+      <strong>ScanPNG Enriched:</strong> risk=<span class="amber-txt">CRITICAL</span> | loto=<span class="green">True</span> | psi=138 | tags=MCC-4B-P14, OSHA-1910.147, P14-MS-09, PUMP-P14<br>
+      <strong>SOP PDF Enriched:</strong> risk=<span class="amber-txt">CRITICAL</span> | loto=<span class="green">True</span> | psi=130 | tags=MCC-4B-P14, OSHA-1910.147, P14-MS-09, PUMP-P14, SOP-104
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><div class="k">Chunks Enriched</div><div class="v green">7/7</div></div>
+      <div class="kv"><div class="k">LOTO Required</div><div class="v amber">5</div></div>
+      <div class="kv"><div class="k">Critical Tier</div><div class="v purple">6</div></div>
+      <div class="kv"><div class="k">Idle Cost</div><div class="v green">$0.00/d</div></div>
+    </div>
+    <div class="pills">
+      <span class="pill-sm amber">values[recordId, data, errors, warnings]</span>
+      <span class="pill-sm green">OCR Probe: 02_scanned_inspection_sheet_p14.png</span>
+    </div>
+  </section>
+
+  <!-- CARD 4: EXAM AI-103 D5.1 / D5.3 / D5.4 DECISION MATRIX -->
+  <section class="card ok">
+    <div class="card-head">
+      <h2>4. Exam AI-103 Domain 5 Ingestion Decision Matrix</h2>
+      <span class="tag green">D5.1 · D5.3 · D5.4 · AUDIT PASS</span>
+    </div>
+    <table>
+      <thead><tr><th>Ingestion Pattern</th><th>Key Configuration</th><th>Best Use Case</th></tr></thead>
+      <tbody>
+        <tr><td class="svc">OcrSkill + MergeSkill</td><td class="mono">generateNormalizedImages</td><td class="win">Scanned PNGs &amp; PDFs</td></tr>
+        <tr><td class="svc">Split + Embedding</td><td class="mono">1000/150 + 3,072d MI</td><td class="win">Integrated RAG chunks</td></tr>
+        <tr><td class="svc">indexProjections</td><td class="mono">SKIP_INDEXING_PARENT</td><td class="win">1-to-many chunk rows</td></tr>
+        <tr><td class="svc">Custom WebApiSkill</td><td class="mono">POST + authResourceId</td><td class="win">Domain rules &amp; APIs</td></tr>
+        <tr><td class="svc">Incremental Indexer</td><td class="mono">Blob ETag / LastMod</td><td class="win">0-doc unchanged skip</td></tr>
+      </tbody>
+    </table>
+    <div class="pills">
+      <span class="pill-sm green">srch-meridian-ai103-2rnjgv (Free 3/3)</span>
+      <span class="pill-sm">disableLocalAuth=True (Foundry)</span>
+      <span class="pill-sm purple">Next: L8.2 Hybrid &amp; Semantic RAG</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

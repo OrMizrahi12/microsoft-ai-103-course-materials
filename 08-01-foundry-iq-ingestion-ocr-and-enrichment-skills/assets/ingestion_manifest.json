@@ -1,0 +1,219 @@
+{
+  "search_service": "srch-meridian-ai103-2rnjgv",
+  "search_sku": "free",
+  "foundry_resource": "aif-meridian-ai103-2rnjgv",
+  "storage_account": "stmeridianai2rnjgv",
+  "blob_container": "meridian-multimodal-corpus",
+  "embedding_deployment": "text-embedding-3-large",
+  "embedding_dims": 3072,
+  "elapsed_s": 25.0,
+  "idle_cost_per_day_usd": 0.0,
+  "stage1_corpus": [
+    {
+      "name": "01_meridian_pump_p14_sop.pdf",
+      "content_type": "application/pdf",
+      "modality_label": "PDF (Text+Image)",
+      "bytes": 66897
+    },
+    {
+      "name": "02_scanned_inspection_sheet_p14.png",
+      "content_type": "image/png",
+      "modality_label": "Scanned PNG (OCR)",
+      "bytes": 82016
+    },
+    {
+      "name": "03_pump_p14_gauge_photo.png",
+      "content_type": "image/png",
+      "modality_label": "Gauge PNG (OCR)",
+      "bytes": 61485
+    },
+    {
+      "name": "04_pump_p14_diagram.png",
+      "content_type": "image/png",
+      "modality_label": "Diagram PNG (OCR)",
+      "bytes": 642440
+    },
+    {
+      "name": "05_radio_dispatch_transcript.json",
+      "content_type": "application/json",
+      "modality_label": "Audio Transcript JSON",
+      "bytes": 539
+    },
+    {
+      "name": "06_video_inspection_log.md",
+      "content_type": "text/markdown",
+      "modality_label": "Video Log Markdown",
+      "bytes": 639
+    }
+  ],
+  "stage2_foundry_iq": {
+    "index_name": "idx-meridian-multimodal-iq",
+    "skillset_name": "ss-meridian-multimodal",
+    "indexer_name": "ixr-meridian-multimodal",
+    "status": "success",
+    "items_processed": 6,
+    "items_failed": 0,
+    "warnings_count": 1,
+    "errors_count": 0,
+    "indexer_ms": 10988,
+    "projected_chunks": 7,
+    "query_ms": 283,
+    "top_hits": [
+      {
+        "chunk_id": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzAyX3NjYW5uZWRfaW5zcGVjdGlvbl9zaGVldF9wMTQucG5n0_pages_0",
+        "title": "02_scanned_inspection_sheet_p14.png",
+        "modality": "image/png",
+        "score": 0.0333,
+        "ocr_chars": 429,
+        "chunk_preview": "MERIDIAN FIELDOPS MAINTENANCE INSPECTION SHEET FORM ID: MF-INS-2026-P14 | SITE: NORTH PLANT BOOSTER BAY ASSET TAG: PUMP P-14 | ISOLATION BRE"
+      },
+      {
+        "chunk_id": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzAxX21lcmlkaWFuX3B1bXBfcDE0X3NvcC5wZGY1_pages_0",
+        "title": "01_meridian_pump_p14_sop.pdf",
+        "modality": "application/pdf",
+        "score": 0.0328,
+        "ocr_chars": 251,
+        "chunk_preview": "Meridian FieldOps SOP-104: Pump P-14 Overpressure & LOTO  Equipment ID: PUMP-P14 (North Plant East Manifold Booster)  Isolation Breaker: MCC"
+      },
+      {
+        "chunk_id": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzAzX3B1bXBfcDE0X2dhdWdlX3Bob3RvLnBuZw2_pages_0",
+        "title": "03_pump_p14_gauge_photo.png",
+        "modality": "image/png",
+        "score": 0.0315,
+        "ocr_chars": 251,
+        "chunk_preview": "MERIDIAN FIELDOPS PUMP P-14 DISCHARGE GAUGE EAST MANIFOLD STATION \u00b7 MAX SAFE OPERATING LIMIT: 120 PSI 80 60 100 40 PSI 120 20 140 0 160 138 "
+      },
+      {
+        "chunk_id": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzA0X3B1bXBfcDE0X2RpYWdyYW0ucG5n0_pages_0",
+        "title": "04_pump_p14_diagram.png",
+        "modality": "image/png",
+        "score": 0.0313,
+        "ocr_chars": 113,
+        "chunk_preview": "MERIDIAN PUMP P-14 - LOTO DIAGRAM VALVE V-14A B ON BREAKER B-402 PRESSURE GAUGE 12 -ID 85 STATUS: ACTIVE - 85 PSI"
+      },
+      {
+        "chunk_id": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzA2X3ZpZGVvX2luc3BlY3Rpb25fbG9nLm1k0_pages_0",
+        "title": "06_video_inspection_log.md",
+        "modality": "text/plain; charset=UTF-8",
+        "score": 0.031,
+        "ocr_chars": 0,
+        "chunk_preview": "# Meridian FieldOps Video Inspection Log \u2014 Pump P-14  - Source Video: `pump_p14_two_scene_clean.mp4` - Asset Tag: `PUMP-P14` | Breaker: `MCC"
+      }
+    ]
+  },
+  "stage3_custom_skill": {
+    "http_status": 200,
+    "skill_ms": 217,
+    "records_enriched": 7,
+    "errors_count": 0,
+    "loto_true_count": 5,
+    "critical_count": 6,
+    "auth_resource_id": "api://meridian-fieldops-custom-skill",
+    "batch_size": 4,
+    "degree_of_parallelism": 2,
+    "sample_records": [
+      {
+        "recordId": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzAxX21lcmlkaWFuX3B1bXBfcDE0X3NvcC5wZGY1_pages_0",
+        "title": "01_meridian_pump_p14_sop.pdf",
+        "asset_ids": [
+          "MCC-4B-P14",
+          "OSHA-1910.147",
+          "P14-MS-09",
+          "PUMP-P14",
+          "SOP-104"
+        ],
+        "loto_required": true,
+        "risk_tier": "CRITICAL",
+        "modality_class": "pdf_manual",
+        "max_psi": 130,
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "recordId": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzAxX21lcmlkaWFuX3B1bXBfcDE0X3NvcC5wZGY1_pages_1",
+        "title": "01_meridian_pump_p14_sop.pdf",
+        "asset_ids": [
+          "PUMP-P14"
+        ],
+        "loto_required": false,
+        "risk_tier": "CRITICAL",
+        "modality_class": "pdf_manual",
+        "max_psi": 138,
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "recordId": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzAyX3NjYW5uZWRfaW5zcGVjdGlvbl9zaGVldF9wMTQucG5n0_pages_0",
+        "title": "02_scanned_inspection_sheet_p14.png",
+        "asset_ids": [
+          "MCC-4B-P14",
+          "OSHA-1910.147",
+          "P14-MS-09",
+          "PUMP-P14"
+        ],
+        "loto_required": true,
+        "risk_tier": "CRITICAL",
+        "modality_class": "scanned_image",
+        "max_psi": 138,
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "recordId": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzAzX3B1bXBfcDE0X2dhdWdlX3Bob3RvLnBuZw2_pages_0",
+        "title": "03_pump_p14_gauge_photo.png",
+        "asset_ids": [
+          "PUMP-P14"
+        ],
+        "loto_required": false,
+        "risk_tier": "CRITICAL",
+        "modality_class": "scanned_image",
+        "max_psi": 138,
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "recordId": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzA0X3B1bXBfcDE0X2RpYWdyYW0ucG5n0_pages_0",
+        "title": "04_pump_p14_diagram.png",
+        "asset_ids": [
+          "PUMP-P14"
+        ],
+        "loto_required": true,
+        "risk_tier": "HIGH",
+        "modality_class": "diagram_image",
+        "max_psi": 85,
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "recordId": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzA1X3JhZGlvX2Rpc3BhdGNoX3RyYW5zY3JpcHQuanNvbg2_pages_0",
+        "title": "05_radio_dispatch_transcript.json",
+        "asset_ids": [
+          "MCC-4B-P14",
+          "OSHA-1910.147",
+          "PUMP-P14"
+        ],
+        "loto_required": true,
+        "risk_tier": "CRITICAL",
+        "modality_class": "audio_transcript",
+        "max_psi": 138,
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "recordId": "1f1e5a206060_aHR0cHM6Ly9zdG1lcmlkaWFuYWkycm5qZ3YuYmxvYi5jb3JlLndpbmRvd3MubmV0L21lcmlkaWFuLW11bHRpbW9kYWwtY29ycHVzLzA2X3ZpZGVvX2luc3BlY3Rpb25fbG9nLm1k0_pages_0",
+        "title": "06_video_inspection_log.md",
+        "asset_ids": [
+          "MCC-4B-P14",
+          "OSHA-1910.147",
+          "PUMP-P14"
+        ],
+        "loto_required": true,
+        "risk_tier": "CRITICAL",
+        "modality_class": "video_log",
+        "max_psi": 138,
+        "errors": 0,
+        "warnings": 0
+      }
+    ]
+  }
+}

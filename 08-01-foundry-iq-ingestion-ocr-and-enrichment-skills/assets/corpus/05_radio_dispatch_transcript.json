@@ -1,0 +1,10 @@
+{
+  "document_type": "audio_transcript",
+  "source_audio_file": "field_radio_call.wav",
+  "duration_seconds": 28.48,
+  "distinct_speakers": 2,
+  "asset_id": "PUMP-P14",
+  "breaker_id": "MCC-4B-P14",
+  "compliance": "OSHA 1910.147",
+  "diarized_transcript": "Dispatch, Technician Marcus at North Plant. Pressure on P14 hit 138 PSI on the mechanical seal. Copy Marcus, safety lead Elena here. Hold repair until breaker MCC-4B-P14 lockout tagout clears OSHA 1910.147 Understood Elena. Isolating valve E14 now and standing by for clearance."
+}

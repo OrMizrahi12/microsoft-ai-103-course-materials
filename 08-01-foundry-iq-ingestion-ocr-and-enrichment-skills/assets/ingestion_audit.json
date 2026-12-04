@@ -1,0 +1,47 @@
+{
+  "elapsed_s": 29.1,
+  "posture": {
+    "foundry_kind": "AIServices",
+    "foundry_sku": "S0",
+    "foundry_location": "eastus2",
+    "disable_local_auth": true,
+    "search_sku": "free",
+    "search_identity_type": "SystemAssigned",
+    "search_mi_roles": [
+      "Cognitive Services OpenAI User",
+      "Cognitive Services User",
+      "Storage Blob Data Reader"
+    ],
+    "indexes": [
+      "idx-meridian-multimodal-iq",
+      "idx-meridian-sops",
+      "idx-meridian-sops-rag"
+    ],
+    "idle_cost_per_day_usd": 0.0
+  },
+  "incremental": {
+    "history_runs": 11,
+    "incremental_status": "success",
+    "incremental_items_processed": 0,
+    "incremental_items_failed": 0,
+    "incremental_ms": 4591,
+    "indexed_chunks": 7
+  },
+  "ocr_probe": {
+    "probe_query": "REPLACE MECHANICAL SEAL KIT P14-MS-09",
+    "query_ms": 1122,
+    "top_title": "02_scanned_inspection_sheet_p14.png",
+    "top_score": 0.0333,
+    "ocr_contains_kit": true,
+    "ocr_chars": 429,
+    "equipment_tags": [
+      "MCC-4B-P14",
+      "OSHA-1910.147",
+      "P14-MS-09",
+      "PUMP-P14"
+    ],
+    "loto_required": true
+  },
+  "custom_skill_verified": true,
+  "verdict": "PASS"
+}
